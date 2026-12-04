@@ -15,4 +15,5 @@ fi
 
 git pull --quiet --ff-only
 install -D -m 644 index.html "$WEBROOT/index.html"
+install -D -m 644 robots.txt "$WEBROOT/robots.txt"
 echo "[$(date '+%F %T')] Da cap nhat -> $WEBROOT/index.html"

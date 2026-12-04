@@ -24,6 +24,11 @@ certbot --nginx -d lucky.oftbyohta.com
 
 Xong bước 4 là mở được `https://lucky.oftbyohta.com`.
 
+> **Lưu ý quan trọng:** sau khi chạy `certbot`, nó tự thêm phần cấu hình SSL vào
+> `/etc/nginx/sites-available/lucky.oftbyohta.com`. Từ lúc đó **không chép đè file
+> `deploy/lucky.oftbyohta.com.conf` lên nữa** — làm vậy sẽ xoá mất phần SSL và tắt HTTPS.
+> File trong repo chỉ dùng cho lần cài đầu tiên hoặc khi dựng lại máy chủ từ đầu.
+
 ## Cập nhật về sau
 
 Mỗi lần có bản mới trên GitHub, chạy trên VPS:
@@ -52,3 +57,4 @@ Từ đó, bản nào đẩy lên GitHub sẽ tự lên web sau tối đa 2 phú
 
 - Kết quả bốc thăm lưu trong trình duyệt của máy đang trình chiếu (localStorage), không lưu trên máy chủ. Tải lại trang không mất kết quả, nhưng mở trên máy khác sẽ là phiên bốc thăm riêng.
 - Danh sách giải nằm trong biến `PRIZES` ở cuối `index.html`.
+- `robots.txt` chặn công cụ tìm kiếm lập chỉ mục trang, vì đây là trang sự kiện nội bộ. Muốn cho Google tìm thấy thì sửa `Disallow: /` thành `Allow: /`.
