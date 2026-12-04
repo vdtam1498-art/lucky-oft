@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-04 09:44 UTC -->
+<!-- build: 2026-12-04 10:18 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bốc thăm trúng thưởng</title>
+<title>Bốc thăm trúng thưởng — Xuân Đinh Mùi 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <style>
-/* Design system: OLED dark + gold foil · Inter / Playfair Display · depth via multi-layer shadow */
+/* Modern Oriental Vietnamese Tet — sơn mài đỏ + vàng kim · Playfair Display / Be Vietnam Pro */
 :root{
-  --bg:#08080c;--bg2:#101018;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.085);
-  --line:rgba(232,196,106,.22);--line2:rgba(255,255,255,.1);
-  --gold:#e8c46a;--gold-hi:#fff2c8;--gold-lo:#a9843a;--ink:#f6f2e9;--mute:#a8a299;
-  --red:#e2384c;--red-lo:#9c1225;--ok:#6ee7a0;
-  --t1:#ffd34d;--t2:#d6dbe6;--t3:#e2994f;--t4:#7fb3e8;--t5:#8fd6a8;
-  --r:18px;--ease:cubic-bezier(.2,.7,.3,1);
+  --crimson-dk:#2B0101;--crimson:#4A0404;--crimson-lt:#7A0909;
+  --gold-hi:#FFF3B8;--gold:#F5C84C;--gold-lo:#C68B17;--gold-dp:#8A5D08;
+  --jade:#0F5247;--vermillion:#D91E18;--paper:#FDF6E2;
+  --ink:var(--paper);--mute:#D9BE93;
+  --r:16px;--ease:cubic-bezier(.2,.7,.3,1);
+  --t1:#FFD34D;--t2:#E8E2D0;--t3:#E2994F;--t4:#7FC9C0;--t5:#8FD6A8;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 600px at 50% -15%,#2a1f10 0,transparent 65%),radial-gradient(700px 500px at 100% 100%,#1a0d12 0,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--crimson-dk);overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 svg{display:block}
@@ -31,273 +31,525 @@ svg{display:block}
 <body>
 
 <style>
-.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
-  padding:11px 20px;border-bottom:1px solid var(--line);background:rgba(8,8,12,.72);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand .mark{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;color:#2a1c05;
-  background:linear-gradient(160deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));box-shadow:0 4px 14px rgba(232,196,106,.3),inset 0 -2px 0 rgba(0,0,0,.18)}
-.brand h1{margin:0;font-size:17px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
-.brand p{margin:1px 0 0;font-size:12px;color:var(--mute)}
-.seg{display:flex;gap:3px;padding:3px;background:rgba(0,0,0,.4);border:1px solid var(--line2);border-radius:12px}
-.seg button{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mute);transition:all .2s var(--ease);white-space:nowrap}
-.seg button:hover{color:var(--ink)}
-.seg button.on{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#1e1405;box-shadow:0 3px 10px -3px rgba(232,196,106,.6)}
-.stats{display:flex;gap:9px}
-.stat{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:6px 13px;text-align:center;min-width:82px}
-.stat b{display:block;font-size:19px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--gold)}
-.stat span{font-size:10.5px;color:var(--mute);letter-spacing:.3px}
-.tools{display:flex;gap:6px;flex-wrap:wrap}
-.tb{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);border-radius:11px;
-  padding:9px 12px;font-size:13px;font-weight:500;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
-.tb:hover{background:var(--panel2);border-color:var(--line);transform:translateY(-1px)}
-.tb.on{background:rgba(232,196,106,.16);border-color:var(--line);color:var(--gold)}
-.tb.armed{background:var(--red-lo);border-color:#ff8fa0;color:#fff}
-@media (max-width:1100px){.tb span{display:none}.tb{padding:9px 11px}}
-@media (max-width:620px){.brand p{display:none}}
+/* ---------- LỚP 1: nền sơn mài + vân gấm + vignette ---------- */
+.bg{position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 8%, var(--crimson-lt) 0%, var(--crimson) 42%, var(--crimson-dk) 100%);}
+.bg::after{content:"";position:absolute;inset:0;opacity:.08;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 18px, rgba(245,200,76,.9) 18px 19px),
+    repeating-linear-gradient(-45deg, transparent 0 18px, rgba(245,200,76,.55) 18px 19px),
+    radial-gradient(circle at 24px 24px, rgba(245,200,76,.6) 2px, transparent 2.6px);
+  background-size:auto,auto,48px 48px;}
+.bg::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(130% 100% at 50% 45%, transparent 48%, rgba(43,1,1,.86) 100%);}
+
+/* ---------- LỚP 2: trống đồng Đông Sơn xoay chậm ---------- */
+.drum{position:fixed;left:50%;top:48%;z-index:-2;pointer-events:none;
+  width:min(104vh,104vw);aspect-ratio:1;translate:-50% -50%;
+  color:var(--gold);opacity:.13;will-change:transform;animation:spin 60s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+body.nofx .drum,body.lowfx .drum{animation:none;will-change:auto}
+
+/* ---------- LỚP 3: đèn lồng, hoa đào/mai, câu đối ---------- */
+.decor{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.lantern{position:absolute;top:-10px;width:clamp(52px,6vw,84px);transform-origin:50% 0;
+  animation:swing 5.5s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(217,30,24,.55))}
+.lantern.l{left:clamp(8px,7vw,120px)}
+.lantern.r{right:clamp(8px,7vw,120px);animation-delay:-2.7s}
+.lantern.l2{left:clamp(90px,17vw,260px);width:clamp(40px,4.4vw,62px);animation-delay:-1.4s;opacity:.85}
+.lantern.r2{right:clamp(90px,17vw,260px);width:clamp(40px,4.4vw,62px);animation-delay:-4s;opacity:.85}
+@keyframes swing{0%,100%{rotate:-4.5deg}50%{rotate:4.5deg}}
+.branch{position:absolute;top:-6px;width:clamp(170px,26vw,420px);transform-origin:top center;
+  animation:sway 7s ease-in-out infinite}
+.branch.dao{left:-24px}
+.branch.mai{right:-24px;transform:scaleX(-1);animation-delay:-3.5s}
+@keyframes sway{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
+body.nofx .lantern,body.nofx .branch{animation:none}
+@media (max-width:760px){.lantern.l2,.lantern.r2{display:none}.branch{width:150px;opacity:.75}}
+
+.cauDoi{position:absolute;top:clamp(120px,19vh,230px);width:clamp(46px,3.6vw,62px);padding:16px 6px 20px;
+  text-align:center;border-radius:10px;background:linear-gradient(180deg,#B01612,#7F0D0A);
+  border:2px solid var(--gold);box-shadow:0 0 0 1px var(--gold-dp) inset,0 14px 34px -14px #000;
+  font-family:"Playfair Display",serif;font-weight:700;color:var(--gold-hi);
+  font-size:clamp(14px,1.25vw,20px);line-height:1.5;writing-mode:vertical-rl;letter-spacing:.14em}
+.cauDoi.l{left:clamp(6px,1.6vw,26px)}
+.cauDoi.r{right:clamp(6px,1.6vw,26px)}
+.cauDoi::before{content:"";position:absolute;left:50%;top:-11px;translate:-50% 0;width:13px;height:13px;
+  rotate:45deg;background:var(--gold);border-radius:2px}
+@media (max-width:1759px){.cauDoi{display:none}}
+
+/* ---------- LỚP 4: cánh hoa rơi ---------- */
+canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 </style>
+
+<div class="bg"></div>
+<div class="drum"><svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><polygon points="500.0,414.0 505.8,474.7 537.3,422.5 516.2,479.7 567.2,446.4 523.4,488.7 583.8,480.9 526.0,500.0 583.8,519.1 523.4,511.3 567.2,553.6 516.2,520.3 537.3,577.5 505.8,525.3 500.0,586.0 494.2,525.3 462.7,577.5 483.8,520.3 432.8,553.6 476.6,511.3 416.2,519.1 474.0,500.0 416.2,480.9 476.6,488.7 432.8,446.4 483.8,479.7 462.7,422.5 494.2,474.7" fill="currentColor" opacity=".9"/><circle cx="500" cy="500" r="20" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="500" cy="500" r="98" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="104" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="150" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="156" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="248" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="254" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="318" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="324" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="404" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="410" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="500" cy="500" r="452" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="500" cy="500" r="462" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="627.0" cy="500.0" r="5" fill="currentColor"/><circle cx="625.9" cy="516.6" r="5" fill="currentColor"/><circle cx="622.7" cy="532.9" r="5" fill="currentColor"/><circle cx="617.3" cy="548.6" r="5" fill="currentColor"/><circle cx="610.0" cy="563.5" r="5" fill="currentColor"/><circle cx="600.8" cy="577.3" r="5" fill="currentColor"/><circle cx="589.8" cy="589.8" r="5" fill="currentColor"/><circle cx="577.3" cy="600.8" r="5" fill="currentColor"/><circle cx="563.5" cy="610.0" r="5" fill="currentColor"/><circle cx="548.6" cy="617.3" r="5" fill="currentColor"/><circle cx="532.9" cy="622.7" r="5" fill="currentColor"/><circle cx="516.6" cy="625.9" r="5" fill="currentColor"/><circle cx="500.0" cy="627.0" r="5" fill="currentColor"/><circle cx="483.4" cy="625.9" r="5" fill="currentColor"/><circle cx="467.1" cy="622.7" r="5" fill="currentColor"/><circle cx="451.4" cy="617.3" r="5" fill="currentColor"/><circle cx="436.5" cy="610.0" r="5" fill="currentColor"/><circle cx="422.7" cy="600.8" r="5" fill="currentColor"/><circle cx="410.2" cy="589.8" r="5" fill="currentColor"/><circle cx="399.2" cy="577.3" r="5" fill="currentColor"/><circle cx="390.0" cy="563.5" r="5" fill="currentColor"/><circle cx="382.7" cy="548.6" r="5" fill="currentColor"/><circle cx="377.3" cy="532.9" r="5" fill="currentColor"/><circle cx="374.1" cy="516.6" r="5" fill="currentColor"/><circle cx="373.0" cy="500.0" r="5" fill="currentColor"/><circle cx="374.1" cy="483.4" r="5" fill="currentColor"/><circle cx="377.3" cy="467.1" r="5" fill="currentColor"/><circle cx="382.7" cy="451.4" r="5" fill="currentColor"/><circle cx="390.0" cy="436.5" r="5" fill="currentColor"/><circle cx="399.2" cy="422.7" r="5" fill="currentColor"/><circle cx="410.2" cy="410.2" r="5" fill="currentColor"/><circle cx="422.7" cy="399.2" r="5" fill="currentColor"/><circle cx="436.5" cy="390.0" r="5" fill="currentColor"/><circle cx="451.4" cy="382.7" r="5" fill="currentColor"/><circle cx="467.1" cy="377.3" r="5" fill="currentColor"/><circle cx="483.4" cy="374.1" r="5" fill="currentColor"/><circle cx="500.0" cy="373.0" r="5" fill="currentColor"/><circle cx="516.6" cy="374.1" r="5" fill="currentColor"/><circle cx="532.9" cy="377.3" r="5" fill="currentColor"/><circle cx="548.6" cy="382.7" r="5" fill="currentColor"/><circle cx="563.5" cy="390.0" r="5" fill="currentColor"/><circle cx="577.3" cy="399.2" r="5" fill="currentColor"/><circle cx="589.8" cy="410.2" r="5" fill="currentColor"/><circle cx="600.8" cy="422.7" r="5" fill="currentColor"/><circle cx="610.0" cy="436.5" r="5" fill="currentColor"/><circle cx="617.3" cy="451.4" r="5" fill="currentColor"/><circle cx="622.7" cy="467.1" r="5" fill="currentColor"/><circle cx="625.9" cy="483.4" r="5" fill="currentColor"/><path d="M660.0 500.0L680.8 509.5L659.1 516.7M659.1 516.7L678.8 528.3L656.5 533.3M656.5 533.3L674.8 546.8L652.2 549.4M652.2 549.4L669.0 564.9L646.2 565.1M646.2 565.1L661.3 582.2L638.6 580.0M638.6 580.0L651.8 598.6L629.4 594.0M629.4 594.0L640.7 613.9L618.9 607.1M618.9 607.1L628.0 628.0L607.1 618.9M607.1 618.9L613.9 640.7L594.0 629.4M594.0 629.4L598.6 651.8L580.0 638.6M580.0 638.6L582.2 661.3L565.1 646.2M565.1 646.2L564.9 669.0L549.4 652.2M549.4 652.2L546.8 674.8L533.3 656.5M533.3 656.5L528.3 678.8L516.7 659.1M516.7 659.1L509.5 680.8L500.0 660.0M500.0 660.0L490.5 680.8L483.3 659.1M483.3 659.1L471.7 678.8L466.7 656.5M466.7 656.5L453.2 674.8L450.6 652.2M450.6 652.2L435.1 669.0L434.9 646.2M434.9 646.2L417.8 661.3L420.0 638.6M420.0 638.6L401.4 651.8L406.0 629.4M406.0 629.4L386.1 640.7L392.9 618.9M392.9 618.9L372.0 628.0L381.1 607.1M381.1 607.1L359.3 613.9L370.6 594.0M370.6 594.0L348.2 598.6L361.4 580.0M361.4 580.0L338.7 582.2L353.8 565.1M353.8 565.1L331.0 564.9L347.8 549.4M347.8 549.4L325.2 546.8L343.5 533.3M343.5 533.3L321.2 528.3L340.9 516.7M340.9 516.7L319.2 509.5L340.0 500.0M340.0 500.0L319.2 490.5L340.9 483.3M340.9 483.3L321.2 471.7L343.5 466.7M343.5 466.7L325.2 453.2L347.8 450.6M347.8 450.6L331.0 435.1L353.8 434.9M353.8 434.9L338.7 417.8L361.4 420.0M361.4 420.0L348.2 401.4L370.6 406.0M370.6 406.0L359.3 386.1L381.1 392.9M381.1 392.9L372.0 372.0L392.9 381.1M392.9 381.1L386.1 359.3L406.0 370.6M406.0 370.6L401.4 348.2L420.0 361.4M420.0 361.4L417.8 338.7L434.9 353.8M434.9 353.8L435.1 331.0L450.6 347.8M450.6 347.8L453.2 325.2L466.7 343.5M466.7 343.5L471.7 321.2L483.3 340.9M483.3 340.9L490.5 319.2L500.0 340.0M500.0 340.0L509.5 319.2L516.7 340.9M516.7 340.9L528.3 321.2L533.3 343.5M533.3 343.5L546.8 325.2L549.4 347.8M549.4 347.8L564.9 331.0L565.1 353.8M565.1 353.8L582.2 338.7L580.0 361.4M580.0 361.4L598.6 348.2L594.0 370.6M594.0 370.6L613.9 359.3L607.1 381.1M607.1 381.1L628.0 372.0L618.9 392.9M618.9 392.9L640.7 386.1L629.4 406.0M629.4 406.0L651.8 401.4L638.6 420.0M638.6 420.0L661.3 417.8L646.2 434.9M646.2 434.9L669.0 435.1L652.2 450.6M652.2 450.6L674.8 453.2L656.5 466.7M656.5 466.7L678.8 471.7L659.1 483.3M659.1 483.3L680.8 490.5L660.0 500.0" fill="none" stroke="currentColor" stroke-width="2.5"/><g transform="translate(705.0 500.0) rotate(90.0) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(684.7 588.9) rotate(115.7) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(627.8 660.3) rotate(141.4) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(545.6 699.9) rotate(167.1) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(454.4 699.9) rotate(192.9) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(372.2 660.3) rotate(218.6) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(315.3 588.9) rotate(244.3) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(295.0 500.0) rotate(270.0) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(315.3 411.1) rotate(295.7) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(372.2 339.7) rotate(321.4) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(454.4 300.1) rotate(347.1) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(545.6 300.1) rotate(372.9) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(627.8 339.7) rotate(398.6) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><g transform="translate(684.7 411.1) rotate(424.3) scale(.78)"><path d="M-46 4 L-30 -2 L-12 -3 C-2 -10 14 -12 26 -4 C34 1 40 8 44 16 L30 14 L36 26 L22 20 L26 32 L10 22 C-4 20 -18 16 -30 10 Z" fill="currentColor"/><path d="M2 -6 C10 -22 26 -28 38 -22 C28 -14 16 -8 6 -4 Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M-6 -8 L-14 -18 M-1 -9 L-6 -21 M4 -9 L1 -22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M-2 14 L-6 28 M-8 26 L2 29 M10 16 L8 30 M4 28 L14 30" fill="none" stroke="currentColor" stroke-width="2"/></g><circle cx="786.0" cy="500.0" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="786.0" cy="500.0" r="4" fill="currentColor"/><circle cx="780.5" cy="555.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="780.5" cy="555.8" r="4" fill="currentColor"/><circle cx="764.2" cy="609.4" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="764.2" cy="609.4" r="4" fill="currentColor"/><circle cx="737.8" cy="658.9" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="737.8" cy="658.9" r="4" fill="currentColor"/><circle cx="702.2" cy="702.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="702.2" cy="702.2" r="4" fill="currentColor"/><circle cx="658.9" cy="737.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="658.9" cy="737.8" r="4" fill="currentColor"/><circle cx="609.4" cy="764.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="609.4" cy="764.2" r="4" fill="currentColor"/><circle cx="555.8" cy="780.5" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="555.8" cy="780.5" r="4" fill="currentColor"/><circle cx="500.0" cy="786.0" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="500.0" cy="786.0" r="4" fill="currentColor"/><circle cx="444.2" cy="780.5" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="444.2" cy="780.5" r="4" fill="currentColor"/><circle cx="390.6" cy="764.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="390.6" cy="764.2" r="4" fill="currentColor"/><circle cx="341.1" cy="737.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="341.1" cy="737.8" r="4" fill="currentColor"/><circle cx="297.8" cy="702.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="297.8" cy="702.2" r="4" fill="currentColor"/><circle cx="262.2" cy="658.9" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="262.2" cy="658.9" r="4" fill="currentColor"/><circle cx="235.8" cy="609.4" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="235.8" cy="609.4" r="4" fill="currentColor"/><circle cx="219.5" cy="555.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="219.5" cy="555.8" r="4" fill="currentColor"/><circle cx="214.0" cy="500.0" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="214.0" cy="500.0" r="4" fill="currentColor"/><circle cx="219.5" cy="444.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="219.5" cy="444.2" r="4" fill="currentColor"/><circle cx="235.8" cy="390.6" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="235.8" cy="390.6" r="4" fill="currentColor"/><circle cx="262.2" cy="341.1" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="262.2" cy="341.1" r="4" fill="currentColor"/><circle cx="297.8" cy="297.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="297.8" cy="297.8" r="4" fill="currentColor"/><circle cx="341.1" cy="262.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="341.1" cy="262.2" r="4" fill="currentColor"/><circle cx="390.6" cy="235.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="390.6" cy="235.8" r="4" fill="currentColor"/><circle cx="444.2" cy="219.5" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="444.2" cy="219.5" r="4" fill="currentColor"/><circle cx="500.0" cy="214.0" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="500.0" cy="214.0" r="4" fill="currentColor"/><circle cx="555.8" cy="219.5" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="555.8" cy="219.5" r="4" fill="currentColor"/><circle cx="609.4" cy="235.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="609.4" cy="235.8" r="4" fill="currentColor"/><circle cx="658.9" cy="262.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="658.9" cy="262.2" r="4" fill="currentColor"/><circle cx="702.2" cy="297.8" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="702.2" cy="297.8" r="4" fill="currentColor"/><circle cx="737.8" cy="341.1" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="737.8" cy="341.1" r="4" fill="currentColor"/><circle cx="764.2" cy="390.6" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="764.2" cy="390.6" r="4" fill="currentColor"/><circle cx="780.5" cy="444.2" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="780.5" cy="444.2" r="4" fill="currentColor"/><path d="M836.0 500.0C865.4 520.1 864.1 537.3 893.1 562.3M831.9 552.6C857.8 577.0 853.8 593.8 878.5 623.0M819.6 603.8C841.3 632.1 834.7 648.0 854.6 680.7M799.4 652.5C816.5 683.8 807.5 698.5 822.0 733.9M771.8 697.5C783.8 731.1 772.6 744.2 781.4 781.4M737.6 737.6C744.2 772.6 731.1 783.8 733.9 822.0M697.5 771.8C698.5 807.5 683.8 816.5 680.7 854.6M652.5 799.4C648.0 834.7 632.1 841.3 623.0 878.5M603.8 819.6C593.8 853.8 577.0 857.8 562.3 893.1M552.6 831.9C537.3 864.1 520.1 865.4 500.0 898.0M500.0 836.0C479.9 865.4 462.7 864.1 437.7 893.1M447.4 831.9C423.0 857.8 406.2 853.8 377.0 878.5M396.2 819.6C367.9 841.3 352.0 834.7 319.3 854.6M347.5 799.4C316.2 816.5 301.5 807.5 266.1 822.0M302.5 771.8C268.9 783.8 255.8 772.6 218.6 781.4M262.4 737.6C227.4 744.2 216.2 731.1 178.0 733.9M228.2 697.5C192.5 698.5 183.5 683.8 145.4 680.7M200.6 652.5C165.3 648.0 158.7 632.1 121.5 623.0M180.4 603.8C146.2 593.8 142.2 577.0 106.9 562.3M168.1 552.6C135.9 537.3 134.6 520.1 102.0 500.0M164.0 500.0C134.6 479.9 135.9 462.7 106.9 437.7M168.1 447.4C142.2 423.0 146.2 406.2 121.5 377.0M180.4 396.2C158.7 367.9 165.3 352.0 145.4 319.3M200.6 347.5C183.5 316.2 192.5 301.5 178.0 266.1M228.2 302.5C216.2 268.9 227.4 255.8 218.6 218.6M262.4 262.4C255.8 227.4 268.9 216.2 266.1 178.0M302.5 228.2C301.5 192.5 316.2 183.5 319.3 145.4M347.5 200.6C352.0 165.3 367.9 158.7 377.0 121.5M396.2 180.4C406.2 146.2 423.0 142.2 437.7 106.9M447.4 168.1C462.7 135.9 479.9 134.6 500.0 102.0M500.0 164.0C520.1 134.6 537.3 135.9 562.3 106.9M552.6 168.1C577.0 142.2 593.8 146.2 623.0 121.5M603.8 180.4C632.1 158.7 648.0 165.3 680.7 145.4M652.5 200.6C683.8 183.5 698.5 192.5 733.9 178.0M697.5 228.2C731.1 216.2 744.2 227.4 781.4 218.6M737.6 262.4C772.6 255.8 783.8 268.9 822.0 266.1M771.8 302.5C807.5 301.5 816.5 316.2 854.6 319.3M799.4 347.5C834.7 352.0 841.3 367.9 878.5 377.0M819.6 396.2C853.8 406.2 857.8 423.0 893.1 437.7M831.9 447.4C864.1 462.7 865.4 479.9 898.0 500.0" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M916.0 500.0L946.0 500.0M915.1 527.2L945.0 529.2M912.4 554.3L942.2 558.2M908.0 581.2L937.4 587.0M901.8 607.7L930.8 615.4M893.9 633.7L922.3 643.4M884.3 659.2L912.1 670.7M873.1 684.0L900.0 697.3M860.3 708.0L886.2 723.0M845.9 731.1L870.8 747.8M830.0 753.2L853.8 771.5M812.8 774.3L835.3 794.1M794.2 794.2L815.4 815.4M774.3 812.8L794.1 835.3M753.2 830.0L771.5 853.8M731.1 845.9L747.8 870.8M708.0 860.3L723.0 886.2M684.0 873.1L697.3 900.0M659.2 884.3L670.7 912.1M633.7 893.9L643.4 922.3M607.7 901.8L615.4 930.8M581.2 908.0L587.0 937.4M554.3 912.4L558.2 942.2M527.2 915.1L529.2 945.0M500.0 916.0L500.0 946.0M472.8 915.1L470.8 945.0M445.7 912.4L441.8 942.2M418.8 908.0L413.0 937.4M392.3 901.8L384.6 930.8M366.3 893.9L356.6 922.3M340.8 884.3L329.3 912.1M316.0 873.1L302.7 900.0M292.0 860.3L277.0 886.2M268.9 845.9L252.2 870.8M246.8 830.0L228.5 853.8M225.7 812.8L205.9 835.3M205.8 794.2L184.6 815.4M187.2 774.3L164.7 794.1M170.0 753.2L146.2 771.5M154.1 731.1L129.2 747.8M139.7 708.0L113.8 723.0M126.9 684.0L100.0 697.3M115.7 659.2L87.9 670.7M106.1 633.7L77.7 643.4M98.2 607.7L69.2 615.4M92.0 581.2L62.6 587.0M87.6 554.3L57.8 558.2M84.9 527.2L55.0 529.2M84.0 500.0L54.0 500.0M84.9 472.8L55.0 470.8M87.6 445.7L57.8 441.8M92.0 418.8L62.6 413.0M98.2 392.3L69.2 384.6M106.1 366.3L77.7 356.6M115.7 340.8L87.9 329.3M126.9 316.0L100.0 302.7M139.7 292.0L113.8 277.0M154.1 268.9L129.2 252.2M170.0 246.8L146.2 228.5M187.2 225.7L164.7 205.9M205.8 205.8L184.6 184.6M225.7 187.2L205.9 164.7M246.8 170.0L228.5 146.2M268.9 154.1L252.2 129.2M292.0 139.7L277.0 113.8M316.0 126.9L302.7 100.0M340.8 115.7L329.3 87.9M366.3 106.1L356.6 77.7M392.3 98.2L384.6 69.2M418.8 92.0L413.0 62.6M445.7 87.6L441.8 57.8M472.8 84.9L470.8 55.0M500.0 84.0L500.0 54.0M527.2 84.9L529.2 55.0M554.3 87.6L558.2 57.8M581.2 92.0L587.0 62.6M607.7 98.2L615.4 69.2M633.7 106.1L643.4 77.7M659.2 115.7L670.7 87.9M684.0 126.9L697.3 100.0M708.0 139.7L723.0 113.8M731.1 154.1L747.8 129.2M753.2 170.0L771.5 146.2M774.3 187.2L794.1 164.7M794.2 205.8L815.4 184.6M812.8 225.7L835.3 205.9M830.0 246.8L853.8 228.5M845.9 268.9L870.8 252.2M860.3 292.0L886.2 277.0M873.1 316.0L900.0 302.7M884.3 340.8L912.1 329.3M893.9 366.3L922.3 356.6M901.8 392.3L930.8 384.6M908.0 418.8L937.4 413.0M912.4 445.7L942.2 441.8M915.1 472.8L945.0 470.8" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+
+<div class="decor" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="lt" viewBox="0 0 100 190">
+      <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8E0F0C"/>
+        <stop offset=".38" stop-color="#E8322B"/><stop offset=".62" stop-color="#F2554C"/><stop offset="1" stop-color="#8E0F0C"/></linearGradient>
+        <linearGradient id="lgo" x1="0" x2="1"><stop offset="0" stop-color="#C68B17"/><stop offset=".5" stop-color="#FFF3B8"/><stop offset="1" stop-color="#C68B17"/></linearGradient></defs>
+      <path d="M50 0v22" stroke="#C68B17" stroke-width="3"/>
+      <rect x="28" y="20" width="44" height="11" rx="3" fill="url(#lgo)"/>
+      <ellipse cx="50" cy="78" rx="42" ry="47" fill="url(#lg)"/>
+      <g stroke="#7A0909" stroke-width="1.6" opacity=".5" fill="none">
+        <ellipse cx="50" cy="78" rx="13" ry="47"/><ellipse cx="50" cy="78" rx="27" ry="47"/></g>
+      <ellipse cx="50" cy="78" rx="42" ry="47" fill="none" stroke="#FFD98A" stroke-width="2" opacity=".55"/>
+      <text x="50" y="90" text-anchor="middle" font-family="Playfair Display,serif" font-size="34" font-weight="700" fill="#FFE9A8">福</text>
+      <rect x="28" y="124" width="44" height="11" rx="3" fill="url(#lgo)"/>
+      <g stroke="#F5C84C" stroke-width="2.4" stroke-linecap="round">
+        <path d="M38 136v34M46 136v42M54 136v42M62 136v34M50 136v48"/></g>
+      <circle cx="50" cy="186" r="4" fill="#F5C84C"/>
+    </symbol>
+  </svg>
+  <svg class="branch dao" viewBox="0 0 420 260">
+    <defs>
+      <symbol id="bd" viewBox="-10 -10 20 20">
+        <g><circle r="3.1" cy="-5.1" fill="#FF9FC0"/><circle r="3.1" cx="4.85" cy="-1.58" fill="#FF8FB6"/>
+        <circle r="3.1" cx="3" cy="4.13" fill="#FFB3D0"/><circle r="3.1" cx="-3" cy="4.13" fill="#FF8FB6"/>
+        <circle r="3.1" cx="-4.85" cy="-1.58" fill="#FFB3D0"/><circle r="1.7" fill="#FFE9B0"/></g>
+      </symbol>
+    </defs>
+    <path d="M-6 6C48 18 96 44 130 78C162 110 186 148 206 192" fill="none" stroke="#5B3A22" stroke-width="9" stroke-linecap="round"/>
+    <path d="M58 22C84 36 102 62 112 92M130 78C158 72 186 80 208 98M166 130C192 126 214 134 232 150M96 60C104 38 120 22 142 14" fill="none" stroke="#6B4529" stroke-width="5.5" stroke-linecap="round"/>
+    <g>
+      <use href="#bd" x="104" y="84" width="30" height="30"/><use href="#bd" x="138" y="6" width="26" height="26"/>
+      <use href="#bd" x="196" y="86" width="28" height="28"/><use href="#bd" x="222" y="138" width="24" height="24"/>
+      <use href="#bd" x="52" y="10" width="24" height="24"/><use href="#bd" x="156" y="118" width="22" height="22"/>
+      <use href="#bd" x="186" y="176" width="26" height="26"/><use href="#bd" x="80" y="46" width="20" height="20"/>
+      <use href="#bd" x="118" y="40" width="18" height="18"/><use href="#bd" x="208" y="52" width="20" height="20"/>
+    </g>
+  </svg>
+  <svg class="branch mai" viewBox="0 0 420 260">
+    <defs>
+      <symbol id="bm" viewBox="-10 -10 20 20">
+        <g><circle r="3.1" cy="-5.1" fill="#FFD84A"/><circle r="3.1" cx="4.85" cy="-1.58" fill="#FFC51F"/>
+        <circle r="3.1" cx="3" cy="4.13" fill="#FFE37A"/><circle r="3.1" cx="-3" cy="4.13" fill="#FFC51F"/>
+        <circle r="3.1" cx="-4.85" cy="-1.58" fill="#FFE37A"/><circle r="1.7" fill="#B4590A"/></g>
+      </symbol>
+    </defs>
+    <path d="M-6 6C48 18 96 44 130 78C162 110 186 148 206 192" fill="none" stroke="#4E3520" stroke-width="9" stroke-linecap="round"/>
+    <path d="M58 22C84 36 102 62 112 92M130 78C158 72 186 80 208 98M166 130C192 126 214 134 232 150M96 60C104 38 120 22 142 14" fill="none" stroke="#5E4026" stroke-width="5.5" stroke-linecap="round"/>
+    <g>
+      <use href="#bm" x="104" y="84" width="30" height="30"/><use href="#bm" x="138" y="6" width="26" height="26"/>
+      <use href="#bm" x="196" y="86" width="28" height="28"/><use href="#bm" x="222" y="138" width="24" height="24"/>
+      <use href="#bm" x="52" y="10" width="24" height="24"/><use href="#bm" x="156" y="118" width="22" height="22"/>
+      <use href="#bm" x="186" y="176" width="26" height="26"/><use href="#bm" x="80" y="46" width="20" height="20"/>
+      <use href="#bm" x="118" y="40" width="18" height="18"/><use href="#bm" x="208" y="52" width="20" height="20"/>
+    </g>
+  </svg>
+
+  <svg class="lantern l" viewBox="0 0 100 190"><use href="#lt"/></svg>
+  <svg class="lantern r" viewBox="0 0 100 190"><use href="#lt"/></svg>
+  <svg class="lantern l2" viewBox="0 0 100 190"><use href="#lt"/></svg>
+  <svg class="lantern r2" viewBox="0 0 100 190"><use href="#lt"/></svg>
+
+  <div class="cauDoi l">Tân niên hạnh phúc bình an tiến</div>
+  <div class="cauDoi r">Xuân nhật vinh hoa phú quý lai</div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+/* ---------- THANH TRÊN ---------- */
+.topbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+  justify-content:space-between;padding:9px 18px;
+  background:linear-gradient(180deg,#1E0101 0%,rgba(30,1,1,.95) 100%);
+  border-bottom:1px solid rgba(245,200,76,.38);box-shadow:0 1px 0 rgba(245,200,76,.14)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .sealmini{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));color:#4A0404;
+  font-family:"Playfair Display",serif;font-weight:800;font-size:19px;line-height:1;
+  box-shadow:0 3px 12px rgba(245,200,76,.35),inset 0 -2px 0 rgba(0,0,0,.2)}
+.brand b{font-size:15.5px;font-weight:700;white-space:nowrap;letter-spacing:.2px}
+.stats{display:flex;gap:8px}
+.stat{min-width:78px;text-align:center;padding:5px 12px;border-radius:11px;
+  background:rgba(255,243,184,.07);border:1px solid rgba(245,200,76,.3)}
+.stat b{display:block;font-size:18px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+.stat span{font-size:10px;color:var(--mute);letter-spacing:.4px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:500;
+  background:rgba(255,243,184,.06);border:1px solid rgba(245,200,76,.26);color:var(--ink);
+  transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.tb:hover{background:rgba(255,243,184,.14);border-color:var(--gold);transform:translateY(-1px)}
+.tb.on{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;border-color:var(--gold-hi);font-weight:700}
+.tb.armed{background:var(--vermillion);border-color:#FFC9C5;color:#fff}
+@media (max-width:1150px){.tb span{display:none}.tb{padding:8px 10px}}
+
+/* ---------- HERO ---------- */
+.hero{text-align:center;padding:6px 16px 2px;position:relative}
+.badge{width:clamp(76px,7.4vw,102px);margin:0 auto;filter:drop-shadow(0 10px 26px rgba(245,200,76,.4))}
+.title{margin:6px 0 0;font-family:"Playfair Display",serif;font-weight:800;letter-spacing:.055em;
+  font-size:clamp(24px,3.9vw,46px);line-height:1.05;
+  background:linear-gradient(180deg,#FFFBE8 6%,var(--gold-hi) 26%,var(--gold) 52%,var(--gold-lo) 74%,#F7DE92 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 #6B4A09) drop-shadow(0 3px 0 rgba(90,60,6,.5)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.ribbon{display:inline-block;margin-top:9px;padding:6px 30px;position:relative;
+  background:linear-gradient(180deg,#C9201A,#8E0F0C);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  color:var(--gold-hi);font-weight:600;letter-spacing:.14em;font-size:clamp(10px,1.14vw,13.5px)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:0;bottom:0;width:17px;background:#6E0A08}
+.ribbon::before{left:-17px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
+.ribbon::after{right:-17px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+
+/* ---------- TAB CHỌN CHẾ ĐỘ ---------- */
+.seg{display:flex;gap:4px;margin:10px auto 0;padding:5px;width:max-content;max-width:94vw;border-radius:999px;
+  background:rgba(18,1,1,.9);border:1px solid rgba(245,200,76,.42);
+  box-shadow:0 10px 30px -14px #000,inset 0 1px 0 rgba(255,243,184,.12)}
+.seg button{padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mute);
+  white-space:nowrap;transition:all .22s var(--ease)}
+.seg button:hover:not(:disabled){color:var(--gold-hi)}
+.seg button.on{color:#4A0404;font-weight:800;
+  background:linear-gradient(170deg,#FFFBE8,var(--gold-hi) 32%,var(--gold) 68%,var(--gold-lo));
+  box-shadow:0 4px 14px -4px rgba(245,200,76,.75),inset 0 -2px 0 rgba(0,0,0,.14)}
+@media (max-width:520px){.seg button{padding:8px 13px;font-size:12px}}
+</style>
+
 <header class="topbar">
-  <div class="brand">
-    <div class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8C12 8 11 3 8 3a2.5 2.5 0 0 0 0 5zM12 8s1-5 4-5a2.5 2.5 0 0 1 0 5z"/></svg></div>
-    <div><h1>Bốc thăm trúng thưởng</h1><p>36 số dự thưởng · 36 suất quà · 19 hạng giải</p></div>
-  </div>
-  <div class="seg" id="seg">
-    <button data-mode="round">6 lượt × 6 số</button>
-    <button data-mode="prize">Bốc theo từng giải</button>
-  </div>
+  <div class="brand"><div class="sealmini">福</div><b>Bốc thăm trúng thưởng</b></div>
   <div class="stats">
     <div class="stat"><b id="left">36</b><span>SỐ CÒN LẠI</span></div>
     <div class="stat"><b id="given">0</b><span>SUẤT ĐÃ PHÁT</span></div>
   </div>
   <div class="tools">
-    <button class="tb" id="bSound" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sOn" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/><path id="sOff" d="m22 9-6 6m0-6 6 6"/></svg><span id="sTxt">Âm thanh</span></button>
-    <button class="tb" id="bShow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Trình chiếu</span></button>
-    <button class="tb" id="bFull"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/></svg><span>Toàn màn hình</span></button>
-    <button class="tb" id="bExport"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Kết quả</span></button>
-    <button class="tb" id="bReset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"/><path d="M3.5 13a9 9 0 1 0 2.6-6.4L3 9"/></svg><span>Làm lại</span></button>
+    <button class="tb" id="bSound" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sOn" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/><path id="sOff" d="m22 9-6 6m0-6 6 6"/></svg><span id="sTxt">Âm thanh</span></button>
+    <button class="tb on" id="bFx" aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>Hiệu ứng</span></button>
+    <button class="tb" id="bShow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Trình chiếu</span></button>
+    <button class="tb" id="bFull"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/></svg><span>Toàn màn hình</span></button>
+    <button class="tb" id="bExport"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Kết quả</span></button>
+    <button class="tb" id="bReset"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"/><path d="M3.5 13a9 9 0 1 0 2.6-6.4L3 9"/></svg><span>Làm lại</span></button>
   </div>
 </header>
 
+<section class="hero">
+  <div class="badge"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFF3B8"/><stop offset=".45" stop-color="#F5C84C"/><stop offset="1" stop-color="#C68B17"/>
+</linearGradient>
+<linearGradient id="gh" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FFF3B8"/><stop offset=".55" stop-color="#E8B63C"/><stop offset="1" stop-color="#A8720F"/>
+</linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#F5C84C" stop-opacity=".55"/><stop offset="1" stop-color="#F5C84C" stop-opacity="0"/></radialGradient>
+</defs><circle cx="200" cy="196" r="176" fill="url(#glow)"/><path d="M304.0 193.1L368.0 196.0L304.0 198.9ZM302.9 211.2L365.4 225.2L301.9 216.9ZM298.7 228.8L357.9 253.5L296.7 234.3ZM291.5 245.5L345.5 280.0L288.6 250.5ZM281.5 260.6L328.7 304.0L277.8 265.0ZM269.0 273.8L308.0 324.7L264.6 277.5ZM254.5 284.6L284.0 341.5L249.5 287.5ZM238.3 292.7L257.5 353.9L232.8 294.7ZM220.9 297.9L229.2 361.4L215.2 298.9ZM202.9 300.0L200.0 364.0L197.1 300.0ZM184.8 298.9L170.8 361.4L179.1 297.9ZM167.2 294.7L142.5 353.9L161.7 292.7ZM150.5 287.5L116.0 341.5L145.5 284.6ZM135.4 277.5L92.0 324.7L131.0 273.8ZM122.2 265.0L71.3 304.0L118.5 260.6ZM111.4 250.5L54.5 280.0L108.5 245.5ZM103.3 234.3L42.1 253.5L101.3 228.8ZM98.1 216.9L34.6 225.2L97.1 211.2ZM96.0 198.9L32.0 196.0L96.0 193.1ZM97.1 180.8L34.6 166.8L98.1 175.1ZM101.3 163.2L42.1 138.5L103.3 157.7ZM108.5 146.5L54.5 112.0L111.4 141.5ZM118.5 131.4L71.3 88.0L122.2 127.0ZM131.0 118.2L92.0 67.3L135.4 114.5ZM145.5 107.4L116.0 50.5L150.5 104.5ZM161.7 99.3L142.5 38.1L167.2 97.3ZM179.1 94.1L170.8 30.6L184.8 93.1ZM197.1 92.0L200.0 28.0L202.9 92.0ZM215.2 93.1L229.2 30.6L220.9 94.1ZM232.8 97.3L257.5 38.1L238.3 99.3ZM249.5 104.5L284.0 50.5L254.5 107.4ZM264.6 114.5L308.0 67.3L269.0 118.2ZM277.8 127.0L328.7 88.0L281.5 131.4ZM288.6 141.5L345.5 112.0L291.5 146.5ZM296.7 157.7L357.9 138.5L298.7 163.2ZM301.9 175.1L365.4 166.8L302.9 180.8Z" fill="#F5C84C" opacity=".22"/><circle cx="200" cy="196" r="162" fill="none" stroke="url(#gg)" stroke-width="7"/><circle cx="200" cy="196" r="150" fill="none" stroke="#F5C84C" stroke-width="2" opacity=".65"/><circle cx="356.0" cy="196.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="354.7" cy="216.4" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="350.7" cy="236.4" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="344.1" cy="255.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="335.1" cy="274.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="323.8" cy="291.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="310.3" cy="306.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="295.0" cy="319.8" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="278.0" cy="331.1" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="259.7" cy="340.1" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="240.4" cy="346.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="220.4" cy="350.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="200.0" cy="352.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="179.6" cy="350.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="159.6" cy="346.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="140.3" cy="340.1" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="122.0" cy="331.1" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="105.0" cy="319.8" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="89.7" cy="306.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="76.2" cy="291.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="64.9" cy="274.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="55.9" cy="255.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="49.3" cy="236.4" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="45.3" cy="216.4" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="44.0" cy="196.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="45.3" cy="175.6" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="49.3" cy="155.6" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="55.9" cy="136.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="64.9" cy="118.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="76.2" cy="101.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="89.7" cy="85.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="105.0" cy="72.2" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="122.0" cy="60.9" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="140.3" cy="51.9" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="159.6" cy="45.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="179.6" cy="41.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="200.0" cy="40.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="220.4" cy="41.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="240.4" cy="45.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="259.7" cy="51.9" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="278.0" cy="60.9" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="295.0" cy="72.2" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="310.3" cy="85.7" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="323.8" cy="101.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="335.1" cy="118.0" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="344.1" cy="136.3" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="350.7" cy="155.6" r="2.4" fill="#F5C84C" opacity=".7"/><circle cx="354.7" cy="175.6" r="2.4" fill="#F5C84C" opacity=".7"/><path d="M156 118 C104 96 54 118 50 168 C46 214 80 248 114 246 C90 230 74 206 76 180 C79 146 114 136 148 150 Z" fill="url(#gh)" stroke="#8A5D08" stroke-width="2.5" stroke-linejoin="round"/><path d="M140.0 124.0Q132.0 137.0 142.0 150.0" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M124.4 130.3Q117.6 143.9 128.8 157.4" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M108.8 137.3Q103.2 151.7 115.6 166.2" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M93.2 144.9Q88.8 160.5 102.4 176.2" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M77.6 153.1Q74.4 170.3 89.2 187.4" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M62.0 162.0Q60.0 181.0 76.0 200.0" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M244 118 C296 96 346 118 350 168 C354 214 320 248 286 246 C310 230 326 206 324 180 C321 146 286 136 252 150 Z" fill="url(#gh)" stroke="#8A5D08" stroke-width="2.5" stroke-linejoin="round"/><path d="M260.0 124.0Q268.0 137.0 258.0 150.0" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M275.6 130.3Q282.4 143.9 271.2 157.4" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M291.2 137.3Q296.8 151.7 284.4 166.2" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M306.8 144.9Q311.2 160.5 297.6 176.2" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M322.4 153.1Q325.6 170.3 310.8 187.4" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M338.0 162.0Q340.0 181.0 324.0 200.0" fill="none" stroke="#8A5D08" stroke-width="2" opacity=".55"/><path d="M158 166C132 154 104 158 92 174C108 192 140 196 160 182Z" fill="url(#gh)" stroke="#8A5D08" stroke-width="2.5" stroke-linejoin="round"/><path d="M242 166C268 154 296 158 308 174C292 192 260 196 240 182Z" fill="url(#gh)" stroke="#8A5D08" stroke-width="2.5" stroke-linejoin="round"/><path d="M200 126C172 126 154 146 151 176C148 208 158 240 172 262C183 279 193 288 200 288C207 288 217 279 228 262C242 240 252 208 249 176C246 146 228 126 200 126Z" fill="url(#gg)" stroke="#8A5D08" stroke-width="3" stroke-linejoin="round"/><path d="M200 126C188 118 182 104 186 92C194 100 200 104 200 104C200 104 206 100 214 92C218 104 212 118 200 126Z" fill="url(#gh)" stroke="#8A5D08" stroke-width="2"/><ellipse cx="178" cy="188" rx="12" ry="9" fill="#FDF6E2" stroke="#8A5D08" stroke-width="2.2"/><ellipse cx="178" cy="188" rx="4.6" ry="7" fill="#3B2405"/><ellipse cx="222" cy="188" rx="12" ry="9" fill="#FDF6E2" stroke="#8A5D08" stroke-width="2.2"/><ellipse cx="222" cy="188" rx="4.6" ry="7" fill="#3B2405"/><path d="M200 236C186 236 177 244 177 254C177 266 188 274 200 274C212 274 223 266 223 254C223 244 214 236 200 236Z" fill="#FDF6E2" opacity=".92" stroke="#8A5D08" stroke-width="2.2"/><path d="M192 250a3.4 3.4 0 1 0 .1 0M208 250a3.4 3.4 0 1 0 .1 0" fill="#8A5D08"/><path d="M200 258v8M200 266c-5 0-8-2-9-5M200 266c5 0 8-2 9-5" fill="none" stroke="#8A5D08" stroke-width="2.2" stroke-linecap="round"/><path d="M116 292C116 324 152 341 200 341C248 341 284 324 284 292Z" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5" stroke-linejoin="round"/><circle cx="134" cy="294" r="21" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5"/><circle cx="166" cy="294" r="26" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5"/><circle cx="200" cy="294" r="24" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5"/><circle cx="234" cy="294" r="26" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5"/><circle cx="266" cy="294" r="21" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5"/><path d="M187 272C183 298 190 324 200 338C210 324 217 298 213 272C208 282 192 282 187 272Z" fill="url(#gh)" stroke="#8A5D08" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(88 286)"><circle r="21" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5"/><rect x="-7" y="-7" width="14" height="14" fill="#4A0404" stroke="#8A5D08" stroke-width="1.6"/></g><g transform="translate(312 286)"><circle r="21" fill="url(#gg)" stroke="#8A5D08" stroke-width="2.5"/><rect x="-7" y="-7" width="14" height="14" fill="#4A0404" stroke="#8A5D08" stroke-width="1.6"/></g></svg></div>
+  <h1 class="title">XUÂN ĐINH MÙI 2027</h1>
+  <div><span class="ribbon">KHAI XUÂN ĐÓN LỘC · VẠN SỰ HANH THÔNG</span></div>
+  <div class="seg" id="seg">
+    <button data-mode="round" type="button">Lồng quay số · 6 lượt × 6 số</button>
+    <button data-mode="prize" type="button">Bốc theo từng giải</button>
+  </div>
+</section>
+
 <style>
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:16px;padding:16px 20px 28px;max-width:1800px;margin:0 auto;align-items:start}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:15px;padding:15px 18px 26px;max-width:1560px;margin:0 auto;align-items:start}
 @media (max-width:1180px){.layout{grid-template-columns:1fr;padding:12px}}
-.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);
-  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 48px -24px rgba(0,0,0,.9)}
+.panel{position:relative;border-radius:var(--r);
+  background:linear-gradient(170deg,rgba(104,8,8,.78),rgba(38,1,1,.86));
+  border:1px solid rgba(245,200,76,.34);
+  box-shadow:0 0 0 1px rgba(255,243,184,.07) inset,0 20px 52px -26px #000}
+/* bốn góc chạm vàng */
+.panel::before,.panel::after{content:"";position:absolute;width:19px;height:19px;pointer-events:none;
+  border:2px solid var(--gold);opacity:.65}
+.panel::before{left:7px;top:7px;border-right:0;border-bottom:0;border-radius:7px 0 0 0}
+.panel::after{right:7px;bottom:7px;border-left:0;border-top:0;border-radius:0 0 7px 0}
 
-/* ---------- STAGE (hero-centric) ---------- */
-.stage{position:relative;overflow:hidden;padding:24px 22px 22px;text-align:center;border-color:var(--line)}
-.stage::before{content:"";position:absolute;left:50%;top:-240px;width:760px;height:460px;transform:translateX(-50%);
-  background:radial-gradient(closest-side,rgba(232,196,106,.17),transparent 72%);pointer-events:none}
-.tier{display:inline-flex;align-items:center;gap:7px;padding:5px 15px;border-radius:999px;
-  font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#120d04;background:var(--tc,var(--gold))}
-.tier i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.42);flex:none}
-.pname{position:relative;font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.16;
-  font-size:clamp(26px,3.6vw,50px);margin:14px auto 0;max-width:18ch;text-wrap:balance}
-.pmeta{position:relative;margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.pill{background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:4px 13px;font-size:13px;color:var(--mute)}
-.pill b{color:var(--ink);font-weight:600}
+/* ---------- SÂN KHẤU ---------- */
+.stage{padding:15px 18px 15px;text-align:center;overflow:hidden}
+.tier{display:inline-flex;align-items:center;gap:7px;padding:5px 17px;border-radius:999px;
+  font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#2B0101;
+  background:linear-gradient(170deg,#fff,var(--tc,var(--gold)));box-shadow:0 3px 12px -4px rgba(0,0,0,.7)}
+.tier i{width:6px;height:6px;border-radius:50%;background:rgba(43,1,1,.5);flex:none}
+.pname{font-family:"Playfair Display",serif;font-weight:700;line-height:1.16;margin:9px auto 0;max-width:19ch;
+  font-size:clamp(22px,2.7vw,37px);text-wrap:balance;color:var(--gold-hi);
+  text-shadow:0 1px 0 #6B4A09,0 3px 14px rgba(0,0,0,.6)}
+.pmeta{margin-top:10px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.pill{padding:4px 13px;border-radius:999px;font-size:12.5px;color:var(--mute);
+  background:rgba(255,243,184,.06);border:1px solid rgba(245,200,76,.25)}
+.pill b{color:var(--gold-hi);font-weight:700}
 
-/* ---------- Reels (chế độ bốc theo giải) ---------- */
-.reels{position:relative;display:flex;gap:clamp(12px,2.2vw,30px);justify-content:center;flex-wrap:wrap;margin:26px 0 22px}
-.slot{position:relative;border-radius:22px;overflow:hidden;
-  background:linear-gradient(170deg,#fff7dc,var(--gold) 42%,var(--gold-lo));
-  box-shadow:0 18px 40px -18px rgba(232,196,106,.55),0 6px 0 rgba(0,0,0,.35),inset 0 -7px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.65)}
-.reels .slot{width:clamp(118px,15vw,178px);aspect-ratio:1/1.08}
-.slot::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:22px;
-  background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 26%,transparent 72%,rgba(0,0,0,.2))}
-.slot.blank{background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 2px var(--line2)}
-.slot.blank::after{display:none}
+/* ô số kiểu trụ quay, nền đỏ thẫm chữ vàng */
+.slot{position:relative;border-radius:12px;overflow:hidden;
+  background:linear-gradient(180deg,#120000 0%,#3A0303 15%,#7E0A0A 50%,#3A0303 85%,#120000 100%);
+  box-shadow:0 0 0 3px var(--gold-lo),0 0 0 5px var(--gold-hi),0 14px 32px -14px #000,
+    inset 0 0 30px rgba(0,0,0,.75)}
 .strip{position:absolute;inset:0;will-change:transform}
-.cell{display:flex;align-items:center;justify-content:center;font-weight:800;font-variant-numeric:tabular-nums;color:#1e1405;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.reels .cell{font-size:clamp(54px,7.6vw,96px)}
-.slot.blank .cell{color:rgba(255,255,255,.2);text-shadow:none}
+.cell{display:flex;align-items:center;justify-content:center;font-weight:800;font-variant-numeric:tabular-nums;
+  color:var(--gold-hi);text-shadow:0 0 18px rgba(245,200,76,.55),0 2px 0 #6B4A09}
+.slot.blank{background:rgba(255,243,184,.045);box-shadow:0 0 0 2px rgba(245,200,76,.3)}
+.slot.blank .cell{color:rgba(245,200,76,.25);text-shadow:none}
 .land{animation:land .55s var(--ease)}
-@keyframes land{0%{transform:scale(1)}30%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes land{0%{transform:scale(1)}30%{transform:scale(1.08)}100%{transform:scale(1)}}
 
-/* ---------- Grid 6 thẻ (chế độ 6 lượt) ---------- */
-.pgrid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px;margin:22px 0}
-@media (max-width:560px){.pgrid{grid-template-columns:1fr}}
-.pcard{display:flex;flex-direction:column;border-radius:17px;overflow:hidden;background:rgba(255,255,255,.05);
-  border:1px solid var(--line2);box-shadow:0 14px 36px -20px rgba(0,0,0,.9)}
-.pcard .slot{border-radius:0;height:clamp(96px,11vw,136px);box-shadow:inset 0 -5px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.6)}
-.pcard .slot::after{border-radius:0}
-.pcard .cell{font-size:clamp(46px,6.2vw,80px)}
-.pbody{flex:1;padding:12px 13px 14px;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:104px;justify-content:center}
-.pbody .nm{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(15px,1.45vw,19px);line-height:1.3;text-wrap:balance}
-.pbody .sub{font-size:11.5px;color:var(--mute);line-height:1.35}
+.reels{display:flex;gap:clamp(11px,2vw,26px);justify-content:center;flex-wrap:wrap;margin:18px 0 15px}
+.reels .slot{width:clamp(112px,14.5vw,172px);aspect-ratio:1/1.08}
+.reels .cell{font-size:clamp(52px,7.4vw,92px)}
+
+/* thẻ kết quả: khung sơn son thếp vàng, chữ trên nền giấy dó */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:15px 0 14px}
+@media (max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:580px){.pgrid{grid-template-columns:1fr}}
+.pcard{border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#5E0707,#300202);
+  border:2px solid rgba(245,200,76,.5);box-shadow:0 16px 38px -20px #000,inset 0 1px 0 rgba(255,243,184,.16)}
+.pcard .slot{border-radius:0;height:clamp(80px,8.4vw,106px);box-shadow:inset 0 0 26px rgba(0,0,0,.8);
+  border-bottom:3px solid var(--gold)}
+.pcard .cell{font-size:clamp(44px,6vw,78px)}
+.pbody{background:var(--paper);color:#4A0404;padding:9px 11px 11px;min-height:78px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pbody .nm{font-family:"Playfair Display",serif;font-weight:700;line-height:1.28;font-size:clamp(14px,1.4vw,18.5px);text-wrap:balance}
+.pbody .sub{font-size:11px;color:#8A5D08;line-height:1.35}
 .pcard.hid .pbody{opacity:0}
 .pcard .pbody{transition:opacity .45s var(--ease)}
-.pcard.blank{border-style:dashed}
-.pcard.blank .pbody .nm{color:rgba(255,255,255,.22)}
+.pcard.blank{border-style:dashed;border-color:rgba(245,200,76,.28)}
+.pcard.blank .pbody{background:rgba(253,246,226,.08);color:rgba(245,200,76,.3);min-height:78px}
 
-.cta{position:relative;display:inline-flex;align-items:center;gap:11px;padding:16px 46px;border-radius:16px;
-  font-size:clamp(17px,1.9vw,23px);font-weight:800;letter-spacing:1.2px;color:#fff;
-  background:linear-gradient(180deg,#ff5567,var(--red) 52%,#b81c30);
-  box-shadow:0 6px 0 var(--red-lo),0 20px 38px -14px rgba(226,56,76,.65);
-  transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s var(--ease)}
-.cta:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 0 var(--red-lo),0 24px 44px -14px rgba(226,56,76,.7)}
-.cta:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--red-lo)}
-.cta:disabled{opacity:.42;cursor:not-allowed;box-shadow:0 6px 0 var(--red-lo)}
-.cta.done{background:linear-gradient(180deg,#3a3f3b,#232825);box-shadow:0 6px 0 #141715;color:var(--ok)}
-.undo{display:inline-flex;align-items:center;gap:7px;margin:14px auto 0;font-size:13px;color:var(--mute);
-  border:1px solid var(--line2);border-radius:10px;padding:8px 14px;transition:all .2s var(--ease)}
-.undo:hover{color:var(--ink);border-color:var(--line)}
+/* ẤN TRIỆN — nút quay chính */
+.seal{position:relative;width:clamp(128px,13.5vw,162px);aspect-ratio:1;border-radius:50%;margin:4px auto 0;
+  display:grid;place-items:center;isolation:isolate;
+  background:
+    radial-gradient(circle at 50% 34%,#FFFBE8 0%,var(--gold-hi) 22%,var(--gold) 52%,var(--gold-lo) 78%,#7A5206 100%);
+  box-shadow:0 0 0 4px #7A5206,0 0 0 7px var(--gold),0 14px 0 -2px #6B4A09,
+    0 26px 48px -16px rgba(0,0,0,.85),inset 0 -10px 22px rgba(0,0,0,.3),inset 0 8px 18px rgba(255,255,255,.55);
+  transition:transform .18s var(--ease),filter .18s var(--ease),box-shadow .18s var(--ease);
+  animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 4px #7A5206,0 0 0 7px var(--gold),0 14px 0 -2px #6B4A09,0 26px 48px -16px rgba(0,0,0,.85),0 0 0 7px rgba(245,200,76,.5),inset 0 -10px 22px rgba(0,0,0,.3),inset 0 8px 18px rgba(255,255,255,.55)}
+  50%{box-shadow:0 0 0 4px #7A5206,0 0 0 7px var(--gold),0 14px 0 -2px #6B4A09,0 26px 48px -16px rgba(0,0,0,.85),0 0 0 22px rgba(245,200,76,0),inset 0 -10px 22px rgba(0,0,0,.3),inset 0 8px 18px rgba(255,255,255,.55)}}
+body.nofx .seal{animation:none}
+.seal .face{width:72%;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;text-align:center;
+  background:linear-gradient(170deg,#C9201A,#7F0D0A);box-shadow:inset 0 0 0 2px rgba(255,243,184,.75),inset 0 6px 16px rgba(0,0,0,.5)}
+.seal .face span{font-family:"Playfair Display",serif;font-weight:800;color:var(--gold-hi);
+  font-size:clamp(17px,2.05vw,26px);letter-spacing:.07em;line-height:1.14;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.seal::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;overflow:hidden;
+  background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.62) 48%,transparent 60%);
+  background-size:260% 100%;animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{0%{background-position:160% 0}100%{background-position:-60% 0}}
+body.nofx .seal::after{animation:none;opacity:0}
+.seal:hover:not(:disabled){transform:translateY(-3px) scale(1.025)}
+.seal:active:not(:disabled){transform:translateY(5px) scale(.985)}
+.seal:disabled{cursor:not-allowed;filter:grayscale(.45) brightness(.75);animation:none}
+.seal:disabled::after{animation:none;opacity:0}
+.seal.done .face{background:linear-gradient(170deg,#1C4F3C,#0F5247)}
+
+.undo{display:inline-flex;align-items:center;gap:7px;margin:12px auto 0;font-size:12.5px;color:var(--mute);
+  border:1px solid rgba(245,200,76,.28);border-radius:10px;padding:8px 14px;transition:all .2s var(--ease)}
+.undo:hover{color:var(--gold-hi);border-color:var(--gold)}
 .undo[hidden]{display:none}
-.undo.armed{background:var(--red-lo);border-color:#ff8fa0;color:#fff}
-.hint{position:relative;margin-top:12px;font-size:13px;color:var(--mute);min-height:19px}
-.hint kbd{background:var(--panel2);border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font:inherit;font-size:12px}
+.undo.armed{background:var(--vermillion);border-color:#FFC9C5;color:#fff}
+.hint{margin-top:11px;font-size:12.5px;color:var(--mute);min-height:18px}
+.hint b{color:var(--gold-hi)}
+.hint kbd{background:rgba(255,243,184,.1);border:1px solid rgba(245,200,76,.3);border-bottom-width:2px;
+  border-radius:5px;padding:1px 7px;font:inherit;font-size:11.5px}
+
+/* ---------- BẢNG SỐ ---------- */
+.board{margin-top:15px;padding:15px 17px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.shead h3{margin:0;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.shead em{font-style:normal;font-size:11.5px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:7px}
+.tile{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:18px;
+  font-variant-numeric:tabular-nums;color:var(--gold-hi);
+  background:linear-gradient(180deg,#5A0606,#2E0202);border:1px solid rgba(245,200,76,.42);
+  transition:all .25s var(--ease)}
+.tile.won{background:transparent;color:rgba(245,200,76,.2);border-style:dashed;border-color:rgba(245,200,76,.16)}
+.tile.cur{background:linear-gradient(170deg,#FFFBE8,var(--gold-hi) 35%,var(--gold));color:#4A0404;border-color:#fff;
+  box-shadow:0 0 0 3px rgba(245,200,76,.28),0 8px 18px -8px rgba(245,200,76,.9);transform:scale(1.07)}
+
+/* ---------- CỘT PHẢI ---------- */
+.rail{padding:13px;max-height:calc(100vh - 86px);overflow:auto;position:sticky;top:70px;scrollbar-width:thin}
+@media (max-width:1180px){.rail{position:static;max-height:none}}
+.item{display:block;width:100%;text-align:left;border-radius:11px;padding:10px 12px 10px 14px;margin-bottom:6px;
+  background:rgba(255,243,184,.045);border:1px solid transparent;border-left:4px solid var(--tc,var(--gold));
+  transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.item:hover:not(:disabled){background:rgba(255,243,184,.11);transform:translateX(2px)}
+.item.sel{background:rgba(245,200,76,.15);border-color:rgba(245,200,76,.5)}
+.item.sel .r2{color:var(--gold-hi)}
+.r1{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.07em;color:var(--mute);text-transform:uppercase}
+.r2{font-size:13.5px;font-weight:600;line-height:1.35;margin-top:3px}
+.r3{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;font-weight:800;font-size:12px;
+  font-variant-numeric:tabular-nums;border-radius:6px;padding:1px 8px}
+.pair{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;line-height:1.3}
+.pair .chip{flex:none;min-width:32px;text-align:center}
+.pair span{color:var(--mute)}
+.ok{color:#8FD6A8;font-weight:700}
+.t1{--tc:var(--t1)}.t2{--tc:var(--t2)}.t3{--tc:var(--t3)}.t4{--tc:var(--t4)}.t5{--tc:var(--t5)}.tr{--tc:var(--gold)}
 </style>
+
 <main class="layout">
  <div>
-  <section class="stage card" aria-live="polite">
+  <section class="stage panel" aria-live="polite">
     <span class="tier" id="sTier"><i></i><span id="sTierT"></span></span>
     <h2 class="pname" id="sName"></h2>
     <div class="pmeta" id="sMeta"></div>
     <div class="reels" id="reels" hidden></div>
     <div class="pgrid" id="pgrid" hidden></div>
-    <button class="cta" id="bDraw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg><span id="bDrawT">BỐC THĂM</span></button>
-    <div><button class="undo" id="bUndo" hidden>Hủy kết quả</button></div>
+    <button class="seal" id="bDraw" type="button"><span class="face"><span id="bDrawT">QUAY SỐ</span></span></button>
+    <div><button class="undo" id="bUndo" type="button" hidden>Hủy kết quả</button></div>
     <p class="hint" id="hint"></p>
   </section>
-
-<style>
-.board{margin-top:16px;padding:16px 18px}
-.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
-.shead h3{margin:0;font-size:13px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--gold)}
-.shead em{font-style:normal;font-size:12px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px}
-.tile{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums;
-  background:var(--panel2);border:1px solid var(--line2);transition:all .25s var(--ease)}
-.tile.won{background:transparent;color:rgba(255,255,255,.2);border-style:dashed;border-color:rgba(255,255,255,.14)}
-.tile.cur{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#1e1405;border-color:#fff;
-  box-shadow:0 0 0 3px rgba(232,196,106,.25),0 8px 20px -8px rgba(232,196,106,.8);transform:scale(1.06)}
-</style>
-  <section class="board card">
-    <div class="shead"><h3>Bảng số dự thưởng</h3><em>Số mờ &amp; gạch nét đứt = đã trúng, không quay lại</em></div>
+  <section class="board panel">
+    <div class="shead"><h3>Bảng số dự thưởng</h3><em>Số mờ &amp; nét đứt = đã trúng</em></div>
     <div class="grid" id="grid"></div>
   </section>
  </div>
-
-<style>
-.rail{padding:14px;max-height:calc(100vh - 92px);overflow:auto;position:sticky;top:76px;scrollbar-width:thin}
-@media (max-width:1180px){.rail{position:static;max-height:none}}
-.item{display:block;width:100%;text-align:left;border-radius:13px;padding:11px 13px 11px 15px;margin-bottom:7px;
-  background:rgba(255,255,255,.035);border:1px solid transparent;border-left:4px solid var(--tc,#777);
-  transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
-.item:hover{background:var(--panel2);transform:translateX(2px)}
-.item.sel{background:rgba(232,196,106,.13);border-color:var(--line);border-left-color:var(--tc)}
-.item.sel .r2{color:var(--gold)}
-.r1{display:flex;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.4px;color:var(--mute);text-transform:uppercase}
-.r2{font-size:14px;font-weight:600;line-height:1.35;margin-top:4px}
-.r3{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}
-.chip{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#1e1405;font-weight:800;font-size:12.5px;
-  font-variant-numeric:tabular-nums;border-radius:7px;padding:2px 9px}
-.pair{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12.5px;line-height:1.3}
-.pair .chip{flex:none;min-width:34px;text-align:center}
-.pair span{color:var(--mute)}
-.ok{color:var(--ok);font-weight:700}
-.t1{--tc:var(--t1)}.t2{--tc:var(--t2)}.t3{--tc:var(--t3)}.t4{--tc:var(--t4)}.t5{--tc:var(--t5)}
-.tr{--tc:var(--gold)}
-</style>
-  <aside class="rail card">
-    <div class="shead"><h3 id="railH">Các lượt quay</h3><em>bấm để xem</em></div>
-    <div id="list"></div>
-  </aside>
+ <aside class="rail panel">
+   <div class="shead"><h3 id="railH">Các lượt quay</h3><em>bấm để xem</em></div>
+   <div id="list"></div>
+ </aside>
 </main>
 
 <style>
-/* ---------- Presentation mode ---------- */
-body.show .rail,body.show .board,body.show .brand p,body.show .stats,body.show .seg{display:none}
-body.show .layout{grid-template-columns:1fr;padding:0;max-width:none}
-body.show .stage{border-radius:0;border-left:0;border-right:0;min-height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:center;align-items:center}
-body.show .pname,body.show .hint{max-width:min(22ch,92vw)}
+/* ---------- CHẾ ĐỘ TRÌNH CHIẾU ---------- */
+body.show .rail,body.show .board,body.show .hero .badge,body.show .ribbon,body.show .stats,body.show .cauDoi{display:none}
+body.show .hero{padding:8px 16px 0}
+body.show .title{font-size:clamp(22px,3.4vh,40px)}
+body.show .seg{margin-top:9px}
+body.show .layout{grid-template-columns:1fr;padding:10px 14px;max-width:none}
+body.show .stage{min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:safe center;align-items:center}
+body.show .pname,body.show .hint{max-width:min(24ch,92vw)}
 body.show .reels,body.show .pgrid{width:100%}
-body.show .pname{font-size:clamp(34px,5.6vw,78px)}
-body.show .reels .slot{width:clamp(150px,20vw,260px)}
-body.show .reels .cell{font-size:clamp(70px,11vw,150px)}
-/* 6 thẻ phải lọt trong 1 màn hình -> đo theo chiều cao viewport */
-body.show .stage{justify-content:safe center;padding:14px 18px 16px}
-body.show.m-round .pname{font-size:clamp(17px,2.7vh,32px);margin:8px auto 0}
-body.show.m-round .pmeta{margin-top:7px}
-body.show.m-round .pmeta .pill{font-size:clamp(11px,1.5vh,14px);padding:3px 11px}
-body.show.m-round .cta{padding:clamp(10px,1.6vh,16px) 42px}
-body.show.m-round .hint,body.show.m-round .undo{margin-top:8px}
-body.show .pgrid{grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.4vh,14px);margin:clamp(10px,1.8vh,22px) 0}
+body.show .reels .slot{width:clamp(140px,19vw,250px)}
+body.show .reels .cell{font-size:clamp(66px,10.5vw,142px)}
+body.show.m-round .pname{font-size:clamp(17px,2.5vh,30px);margin-top:7px}
+body.show.m-round .pmeta{margin-top:6px}
+body.show.m-round .pmeta .pill{font-size:clamp(10.5px,1.4vh,13px);padding:3px 10px}
+body.show .pgrid{grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.3vh,13px);margin:clamp(9px,1.6vh,20px) 0}
 @media (max-width:900px){body.show .pgrid{grid-template-columns:repeat(2,1fr)}}
-body.show .pcard .slot{height:clamp(56px,13.4vh,146px)}
-body.show .pcard .cell{font-size:clamp(34px,8.6vh,100px)}
-body.show .pbody{min-height:0;padding:clamp(6px,1.05vh,13px) 10px;gap:clamp(3px,.6vh,7px)}
-body.show .pbody .tier{font-size:clamp(8.5px,1.15vh,12.5px);padding:2px 10px}
-body.show .pbody .nm{font-size:clamp(12.5px,1.85vh,23px)}
-body.show .pbody .sub{font-size:clamp(9px,1.15vh,12px)}
+body.show .pcard .slot{height:clamp(54px,12.6vh,140px)}
+body.show .pcard .cell{font-size:clamp(32px,8.2vh,96px)}
+body.show .pbody{min-height:0;padding:clamp(6px,1vh,12px) 10px;gap:clamp(3px,.55vh,6px)}
+body.show .pbody .tier{font-size:clamp(8px,1.1vh,12px);padding:2px 9px}
+body.show .pbody .nm{font-size:clamp(12px,1.75vh,21px)}
+body.show .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
+body.show .seal{width:clamp(96px,13vh,170px)}
+body.show .hint{display:none}
+body.show .stage{padding:10px 14px 12px}
+body.show .title{font-size:clamp(20px,2.9vh,34px)}
+body.show .seg{margin-top:8px}
+body.show .seg button{padding:7px 16px;font-size:12.5px}
+body.show .pcard .slot{height:clamp(50px,11.4vh,132px)}
+body.show .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
 @media (max-height:880px){body.show .pbody .sub{display:none}}
-@media (max-height:720px){body.show.m-round .pmeta{display:none}}
+@media (max-height:900px){body.show.m-round .pmeta{display:none}}
 
-/* ---------- Modal ---------- */
-.modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,4,8,.78);backdrop-filter:blur(6px)}
+/* ---------- MODAL CHÚC MỪNG (bao lì xì) ---------- */
+.cele{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(14,0,0,.82);backdrop-filter:blur(7px)}
+.cele[open]{display:flex}
+.celeWrap{position:relative;display:grid;place-items:center;animation:pop .5s var(--ease)}
+@keyframes pop{0%{transform:scale(.72);opacity:0}100%{transform:scale(1);opacity:1}}
+.sun{position:absolute;width:min(168vh,168vw);aspect-ratio:1;pointer-events:none;opacity:.42;
+  background:repeating-conic-gradient(from 0deg,rgba(245,200,76,.85) 0deg 5deg,transparent 5deg 13deg);
+  mask-image:radial-gradient(circle,#000 18%,transparent 62%);
+  -webkit-mask-image:radial-gradient(circle,#000 18%,transparent 62%);
+  animation:spin 26s linear infinite}
+body.nofx .sun{animation:none}
+.lixi{position:relative;width:min(640px,95vw);border-radius:18px;padding:26px 24px 22px;text-align:center;
+  background:linear-gradient(170deg,#C9201A 0%,#9A1310 45%,#700B09 100%);
+  border:3px solid var(--gold);
+  box-shadow:0 0 0 1px #7A5206 inset,0 0 44px rgba(245,200,76,.3),0 36px 80px -26px #000}
+.lixi::before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,243,184,.42);border-radius:11px;pointer-events:none}
+.lixi .cm{font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--gold-hi);opacity:.9}
+.lixi .nums{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 4px}
+.lixi .nums b{min-width:clamp(48px,7vw,74px);padding:5px 8px;border-radius:11px;
+  font-size:clamp(30px,5vw,50px);font-weight:800;font-variant-numeric:tabular-nums;color:#4A0404;
+  background:linear-gradient(170deg,#FFFBE8,var(--gold-hi) 35%,var(--gold));
+  box-shadow:0 7px 18px -7px rgba(0,0,0,.8),inset 0 -3px 0 rgba(0,0,0,.14)}
+.lixi .what{margin-top:8px;font-size:13.5px;color:#FFE9B8;line-height:1.45}
+.lixi .greet{margin:14px 0 4px;font-family:"Playfair Display",serif;font-weight:700;font-style:italic;
+  font-size:clamp(21px,3.3vw,33px);color:var(--gold-hi);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.btn-gold{margin-top:14px;padding:12px 38px;border-radius:12px;font-weight:800;letter-spacing:.09em;color:#4A0404;
+  font-size:15px;background:linear-gradient(170deg,#FFFBE8,var(--gold-hi) 32%,var(--gold) 70%,var(--gold-lo));
+  box-shadow:0 6px 0 #7A5206,0 18px 32px -12px rgba(0,0,0,.8);transition:transform .16s var(--ease)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-gold:active{transform:translateY(4px);box-shadow:0 2px 0 #7A5206}
+.nomore{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:13px;font-size:12px;color:#F2D9A8;cursor:pointer}
+.nomore input{width:15px;height:15px;accent-color:var(--gold)}
+
+/* ---------- MODAL KẾT QUẢ ---------- */
+.modal{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(14,0,0,.8);backdrop-filter:blur(6px)}
 .modal[open]{display:flex}
-.mbox{width:min(720px,100%);max-height:88vh;display:flex;flex-direction:column;gap:12px;padding:20px;
-  background:#14141c;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 40px 90px -30px #000}
-.mbox h3{margin:0;font-size:16px;color:var(--gold)}
-.mbox textarea{flex:1;min-height:320px;width:100%;resize:vertical;background:#0b0b11;color:var(--ink);
-  border:1px solid var(--line2);border-radius:12px;padding:12px;font:13px/1.6 ui-monospace,Consolas,monospace}
+.mbox{width:min(720px,100%);max-height:88vh;display:flex;flex-direction:column;gap:11px;padding:19px;
+  background:linear-gradient(170deg,#4A0404,#2B0101);border:2px solid var(--gold);border-radius:var(--r);
+  box-shadow:0 40px 90px -30px #000}
+.mbox h3{margin:0;font-size:15px;color:var(--gold-hi);font-family:"Playfair Display",serif}
+.mbox textarea{flex:1;min-height:300px;width:100%;resize:vertical;background:#1A0000;color:var(--paper);
+  border:1px solid rgba(245,200,76,.3);border-radius:10px;padding:11px;font:12.5px/1.6 ui-monospace,Consolas,monospace}
 .mrow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.msg{font-size:12.5px;color:var(--mute);margin:0}
-canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.msg{font-size:12px;color:var(--mute);margin:0}
 </style>
+
+<div class="cele" id="cele" role="dialog" aria-modal="true" aria-label="Chúc mừng trúng thưởng">
+  <div class="celeWrap">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="lixi">
+      <div class="cm">CHÚC MỪNG</div>
+      <div class="nums" id="celeNums"></div>
+      <div class="what" id="celeWhat"></div>
+      <div class="greet" id="celeGreet"></div>
+      <button class="btn-gold" id="celeOk" type="button">NHẬN LỘC</button>
+      <label class="nomore"><input type="checkbox" id="celeOff"> Không hiện lại bảng này</label>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Kết quả bốc thăm">
   <div class="mbox">
     <h3>Kết quả bốc thăm</h3>
     <textarea id="out" readonly></textarea>
     <p class="msg" id="mmsg">Nếu nút tải file không chạy (khi xem bản trên web), hãy dùng nút Sao chép.</p>
     <div class="mrow">
-      <button class="tb" id="bCopy">Sao chép</button>
-      <button class="tb" id="bCsv">Tải .csv</button>
-      <button class="tb" id="bClose">Đóng</button>
+      <button class="tb" id="bCopy" type="button">Sao chép</button>
+      <button class="tb" id="bCsv" type="button">Tải .csv</button>
+      <button class="tb" id="bClose" type="button">Đóng</button>
     </div>
   </div>
 </div>
-<canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
 const N = 36, ROUNDS = 6, PER = 6;
 const PRIZES = [
- {id:1,name:"Máy lọc không khí Xiaomi Air Purifier 4 Pro",tier:"Giải Nhất",qty:1,info:["Máy lọc không khí 1 cái (x1)"]},
- {id:2,name:"Tai nghe Bluetooth chụp tai Sony WH-CH720N",tier:"Giải Nhì",qty:1,info:["Tai nghe 1 cái (x1)"]},
- {id:3,name:"Ghế công thái học Xpanse T8",tier:"Giải Nhì",qty:1,info:["Ghế công thái học 1 cái (x1)"]},
- {id:4,name:"Lò vi sóng Bluestone MOB-7708B",tier:"Giải Ba",qty:1,info:["Lò vi sóng 1 cái (x1)"]},
- {id:5,name:"Bàn phím cơ không dây Ziyou Attack Shark X98 PRO MAX",tier:"Giải Ba",qty:1,info:["Bàn phím 1 cái (x1)"]},
- {id:6,name:"Bộ nồi phủ Nano đáy từ Sunhouse SHG7979MP3",tier:"Giải Ba",qty:1,info:["Bộ nồi 1 cái (x1)"]},
- {id:7,name:"Bàn chải điện làm trắng răng Halio Sonic Whitening Toothbrush Pro",tier:"Giải Khuyến Khích",qty:2,info:["Bàn chải điện 1 cái (x2)"]},
- {id:8,name:"Máy tăm nước H2ofloss HF-9P",tier:"Giải Khuyến Khích",qty:2,info:["Tăm nước 1 cái (x2)"]},
- {id:9,name:"Máy rửa mặt dành cho da nhạy cảm Halio Sensitive Facial Cleansing & Massaging Device",tier:"Giải Khuyến Khích",qty:1,info:["Máy rửa mặt 1 cái (x1)"]},
- {id:10,name:"Giày đá bóng cỏ nhân tạo Kamito Velocidad Pro TF Fire Back Xanh Cổ Vịt KMTF240229",tier:"Giải Khuyến Khích",qty:2,info:["Giày đá bóng 1 đôi (x2)"]},
- {id:11,name:"Máy sấy tóc Philips BHC010/10",tier:"Giải Khuyến Khích",qty:2,info:["Máy sấy 1 cái (x2)"]},
- {id:12,name:"Máy cạo râu mini DOCO RA001 Z010",tier:"Giải Khuyến Khích",qty:1,info:["Máy cạo râu 1 cái (x1)"]},
+ {id:1,name:"Máy lọc không khí Xiaomi Air Purifier 4 Pro",tier:"Giải Nhất",qty:1,info:["Máy lọc không khí 1 cái"]},
+ {id:2,name:"Tai nghe Bluetooth chụp tai Sony WH-CH720N",tier:"Giải Nhì",qty:1,info:["Tai nghe 1 cái"]},
+ {id:3,name:"Ghế công thái học Xpanse T8",tier:"Giải Nhì",qty:1,info:["Ghế công thái học 1 cái"]},
+ {id:4,name:"Lò vi sóng Bluestone MOB-7708B",tier:"Giải Ba",qty:1,info:["Lò vi sóng 1 cái"]},
+ {id:5,name:"Bàn phím cơ không dây Ziyou Attack Shark X98 PRO MAX",tier:"Giải Ba",qty:1,info:["Bàn phím 1 cái"]},
+ {id:6,name:"Bộ nồi phủ Nano đáy từ Sunhouse SHG7979MP3",tier:"Giải Ba",qty:1,info:["Bộ nồi 1 bộ"]},
+ {id:7,name:"Bàn chải điện làm trắng răng Halio Sonic Whitening Toothbrush Pro",tier:"Giải Khuyến Khích",qty:2,info:["Bàn chải điện 1 cái"]},
+ {id:8,name:"Máy tăm nước H2ofloss HF-9P",tier:"Giải Khuyến Khích",qty:2,info:["Tăm nước 1 cái"]},
+ {id:9,name:"Máy rửa mặt da nhạy cảm Halio Sensitive Facial Cleansing & Massaging Device",tier:"Giải Khuyến Khích",qty:1,info:["Máy rửa mặt 1 cái"]},
+ {id:10,name:"Giày đá bóng cỏ nhân tạo Kamito Velocidad Pro TF Fire Back Xanh Cổ Vịt KMTF240229",tier:"Giải Khuyến Khích",qty:2,info:["Giày đá bóng 1 đôi"]},
+ {id:11,name:"Máy sấy tóc Philips BHC010/10",tier:"Giải Khuyến Khích",qty:2,info:["Máy sấy 1 cái"]},
+ {id:12,name:"Máy cạo râu mini DOCO RA001 Z010",tier:"Giải Khuyến Khích",qty:1,info:["Máy cạo râu 1 cái"]},
  {id:13,name:"Combo Tam bảo dưỡng nhan",tier:"Giải an ủi",qty:2,info:["Sữa rửa mặt 2 tuýp","Xịt khử mùi 1 chai","Mặt nạ 10 tấm"]},
  {id:14,name:"Combo Thanh tẩy nghiệp y",tier:"Giải an ủi",qty:3,info:["Nước giặt xả quần áo 3 can"]},
  {id:15,name:"Combo Cứu tế chúng sinh",tier:"Giải an ủi",qty:3,info:["Gạo ST25 5kg 2 bịch"]},
  {id:16,name:"Combo Song bảo trần bếp",tier:"Giải an ủi",qty:3,info:["Nước mắm 1 can","Dầu ăn 1 can"]},
- {id:17,name:"Combo Thanh tẩy khẩu nghiệp",tier:"Giải an ủi",qty:3,info:["Kem đánh răng lốc 2","Nước súc miệng lốc 2","Bàn chải đánh răng lốc 2"]},
+ {id:17,name:"Combo Thanh tẩy khẩu nghiệp",tier:"Giải an ủi",qty:3,info:["Kem đánh răng lốc 2","Nước súc miệng lốc 2","Bàn chải lốc 2"]},
  {id:18,name:"Combo Thanh tẩy phàm trần",tier:"Giải an ủi",qty:3,info:["Nước rửa tay 1 chai","Dầu gội 1 chai","Sữa tắm 1 chai"]},
  {id:19,name:"Bình đun siêu tốc Besico WEY-SH718 1.8 lít",tier:"Giải an ủi",qty:3,info:["Bình siêu tốc 1 bình"]},
 ];
 /* 36 suất quà = tổng số lượng của 19 giải */
 const UNITS = []; PRIZES.forEach(p => { for(let i=0;i<p.qty;i++) UNITS.push({uid:UNITS.length, pid:p.id}); });
-
+const GREET = ["Mã Đáo Thành Công","Tài Lộc Đầy Nhà","An Khang Thịnh Vượng","Vạn Sự Như Ý",
+  "Phúc Lộc Song Toàn","Cung Hỷ Phát Tài","Xuân Sang Phú Quý","Niên Niên Hữu Dư",
+  "Kim Ngân Mãn Ốc","Như Ý Cát Tường","Tấn Tài Tấn Lộc","Hỷ Khí Dương Dương"];
 const TC = {"Giải Nhất":"t1","Giải Nhì":"t2","Giải Ba":"t3","Giải Khuyến Khích":"t4","Giải an ủi":"t5"};
-const KA = "boc-tham-36-v1", KB = "boc-tham-rounds-v1", KM = "boc-tham-mode", KS = "boc-tham-sound";
+const KA="boc-tham-36-v1", KB="boc-tham-rounds-v1", KM="boc-tham-mode", KS="boc-tham-sound",
+      KF="boc-tham-fx", KC="boc-tham-cele";
 const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const prizeOf = id => PRIZES.find(p => p.id === id);
 const esc = s => String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
-const read = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v || d; }catch(e){ return d; } };
-let A = read(KA, {draws:{}});            // chế độ theo giải: {prizeId: [số]}
-let B = read(KB, {rounds:{}});           // chế độ 6 lượt: {lượt: {nums:[6], uids:[6]}}
+const read = (k,d) => { try{ return JSON.parse(localStorage.getItem(k)) || d; }catch(e){ return d; } };
+let A = read(KA,{draws:{}}), B = read(KB,{rounds:{}});
 if(!A.draws) A = {draws:{}};
 if(!B.rounds) B = {rounds:{}};
 let mode = localStorage.getItem(KM) === "prize" ? "prize" : "round";
 let sound = localStorage.getItem(KS) === "1";
+let fxOn  = localStorage.getItem(KF) !== "0";
+let celeOn = localStorage.getItem(KC) !== "0";
 let selPrize = PRIZES[0].id, selRound = 1, busy = false;
 const saveA = () => { try{ localStorage.setItem(KA, JSON.stringify(A)); }catch(e){} };
 const saveB = () => { try{ localStorage.setItem(KB, JSON.stringify(B)); }catch(e){} };
@@ -305,11 +557,10 @@ const saveB = () => { try{ localStorage.setItem(KB, JSON.stringify(B)); }catch(e
 /* Số ngẫu nhiên không thiên lệch (rejection sampling trên crypto) */
 function rnd(n){ const a = new Uint32Array(1), lim = Math.floor(4294967296/n)*n; let x;
   do{ crypto.getRandomValues(a); x = a[0]; }while(x >= lim); return x % n; }
-const pick = arr => arr.splice(rnd(arr.length), 1)[0];
+const pick = arr => arr.splice(rnd(arr.length),1)[0];
 
 const usedNums = () => new Set(mode === "prize"
-  ? Object.values(A.draws).flat()
-  : Object.values(B.rounds).flatMap(r => r.nums));
+  ? Object.values(A.draws).flat() : Object.values(B.rounds).flatMap(r => r.nums));
 const usedUids = () => new Set(Object.values(B.rounds).flatMap(r => r.uids));
 const freeNums = () => { const u = usedNums(), a = []; for(let i=1;i<=N;i++) if(!u.has(i)) a.push(i); return a; };
 const freeUids = () => { const u = usedUids(); return UNITS.filter(x => !u.has(x.uid)).map(x => x.uid); };
@@ -317,21 +568,23 @@ const unitPrize = uid => prizeOf(UNITS[uid].pid);
 
 /* ---------- Âm thanh (WebAudio, không file ngoài) ---------- */
 let ac = null;
-function tone(f, dur, type, vol){
+function tone(f,dur,type,vol){
   if(!sound) return;
   try{
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     if(ac.state === "suspended") ac.resume();
     const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-    o.type = type || "triangle"; o.frequency.setValueAtTime(f, t);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .12, t + .008);
-    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+    o.type = type || "triangle"; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol || .12, t+.008);
+    g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+.02);
   }catch(e){}
 }
-const tick = () => tone(1250, .035, "square", .045);
-const ding = () => tone(1046, .3, "triangle", .11);
-const fanfare = () => [[523,0],[659,90],[784,180],[1047,280]].forEach(([f,d]) => setTimeout(() => tone(f,.42,"triangle",.14), d));
+const tick = () => tone(1250,.035,"square",.045);
+const ding = () => tone(1046,.3,"triangle",.11);
+/* ngũ cung — nghe ra chất nhạc Tết hơn thang bảy nốt */
+const fanfare = () => [[523,0],[587,90],[659,180],[784,270],[880,360],[1047,470]]
+  .forEach(([f,d]) => setTimeout(() => tone(f,.45,"triangle",.13), d));
 
 /* ---------- Reel dùng chung ---------- */
 const STEPS = 26;
@@ -346,10 +599,10 @@ function spin(slot, target, face, dur, done){
     strip.getBoundingClientRect();
     strip.style.transition = "transform " + dur + "ms cubic-bezier(.08,.66,.12,1)";
     let t = 55, el = 0;
-    (function tk(){ if(el > dur - 120) return; tick(); el += t; t = Math.min(240, t * 1.085); setTimeout(tk, t); })();
+    (function tk(){ if(el > dur-120) return; tick(); el += t; t = Math.min(240, t*1.085); setTimeout(tk,t); })();
   }
-  strip.style.transform = "translateY(" + (-STEPS * h) + "px)";
-  setTimeout(done, dur + 30);
+  strip.style.transform = "translateY(" + (-STEPS*h) + "px)";
+  setTimeout(done, dur+30);
 }
 
 /* ---------- Render ---------- */
@@ -362,18 +615,20 @@ function render(){
   $("reels").hidden = mode !== "prize";
   $("pgrid").hidden = mode !== "round";
   $("railH").textContent = mode === "round" ? "Các lượt quay" : "Danh sách giải";
-  mode === "prize" ? renderPrize(u) : renderRound(u);
+  mode === "prize" ? renderPrize() : renderRound();
   renderBoard(u);
 }
-
 function renderBoard(u){
   const cur = mode === "prize" ? (A.draws[selPrize] || []) : ((B.rounds[selRound] || {}).nums || []);
   let g = "";
   for(let i=1;i<=N;i++) g += '<div class="tile ' + (cur.includes(i) ? "cur" : u.has(i) ? "won" : "") + '">' + i + '</div>';
   $("grid").innerHTML = g;
 }
-
-function renderPrize(u){
+function setSeal(txt, done){
+  $("bDrawT").innerHTML = txt;
+  $("bDraw").classList.toggle("done", !!done);
+}
+function renderPrize(){
   const p = prizeOf(selPrize), drawn = A.draws[selPrize];
   const el = $("sTier"); el.className = "tier " + TC[p.tier];
   el.style.setProperty("--tc", "var(--" + TC[p.tier] + ")");
@@ -381,58 +636,49 @@ function renderPrize(u){
   $("sName").textContent = p.name;
   $("sMeta").innerHTML = '<span class="pill">Giải <b>' + p.id + '</b>/19</span><span class="pill">Số lượng <b>' + p.qty + '</b></span>'
     + p.info.map(t => '<span class="pill">' + esc(t) + '</span>').join("");
-
   if(!busy) $("reels").innerHTML = (drawn || Array(p.qty).fill(null))
-    .map(n => '<div class="slot ' + (n == null ? "blank" : "") + '"><div class="strip"><div class="cell" style="height:100%">' + (n == null ? "?" : n) + '</div></div></div>').join("");
-
+    .map(n => '<div class="slot ' + (n == null ? "blank" : "") + '"><div class="strip"><div class="cell" style="height:100%">'
+      + (n == null ? "?" : n) + '</div></div></div>').join("");
   const enough = freeNums().length >= p.qty;
   $("bDraw").disabled = busy || !!drawn || !enough;
-  $("bDraw").classList.toggle("done", !!drawn && !busy);
-  $("bDrawT").textContent = busy ? "ĐANG QUAY…" : drawn ? "ĐÃ BỐC XONG" : "BỐC THĂM";
+  setSeal(busy ? "ĐANG<br>QUAY…" : drawn ? "ĐÃ<br>XONG" : "QUAY<br>SỐ", !!drawn && !busy);
   $("bUndo").hidden = !(drawn && !busy);
   $("bUndo").classList.remove("armed"); $("bUndo").textContent = "Hủy kết quả giải này để bốc lại";
   $("hint").innerHTML = busy ? "" : drawn ? "Giải này đã có kết quả."
     : !enough ? "Không đủ số còn lại cho giải này."
     : "Bốc ngẫu nhiên <b>" + p.qty + "</b> số trong <b>" + freeNums().length + "</b> số còn lại — nhấn <kbd>Space</kbd>";
-
   $("list").innerHTML = PRIZES.map(q => {
     const d = A.draws[q.id];
-    return '<button class="item ' + TC[q.tier] + (q.id === selPrize ? " sel" : "") + '" data-p="' + q.id + '"' + (busy ? " disabled" : "") + '>'
+    return '<button type="button" class="item ' + TC[q.tier] + (q.id === selPrize ? " sel" : "") + '" data-p="' + q.id + '"' + (busy ? " disabled" : "") + '>'
       + '<div class="r1"><span>#' + q.id + ' · ' + q.tier + '</span><span>' + (d ? '<span class="ok">✓ xong</span>' : "SL " + q.qty) + '</span></div>'
       + '<div class="r2">' + esc(q.name) + '</div>'
       + (d ? '<div class="r3">' + d.slice().sort((a,b)=>a-b).map(n => '<span class="chip">' + n + '</span>').join("") + '</div>' : "")
       + '</button>';
   }).join("");
 }
-
-function renderRound(u){
+function renderRound(){
   const r = B.rounds[selRound], doneCount = Object.keys(B.rounds).length;
   const el = $("sTier"); el.className = "tier tr"; el.style.setProperty("--tc", "var(--gold)");
   $("sTierT").textContent = "Lượt " + selRound + " / " + ROUNDS;
   $("sName").textContent = r ? "Kết quả lượt " + selRound : "Lượt quay thứ " + selRound;
   $("sMeta").innerHTML = '<span class="pill">Mỗi lượt <b>6 số</b> + <b>6 suất quà</b></span>'
-    + '<span class="pill">Đã quay <b>' + doneCount + '</b>/' + ROUNDS + ' lượt</span>'
+    + '<span class="pill">Đã quay <b>' + doneCount + '</b>/' + ROUNDS + '</span>'
     + '<span class="pill">Còn <b>' + freeUids().length + '</b> suất quà</span>';
-
-  if(!busy){
-    $("pgrid").innerHTML = r
-      ? r.nums.map((n,i) => cardHTML(n, unitPrize(r.uids[i]))).join("")
-      : Array(PER).fill('<div class="pcard blank"><div class="slot blank"><div class="strip"><div class="cell" style="height:100%">?</div></div></div><div class="pbody"><div class="nm">Chưa quay</div></div></div>').join("");
-  }
+  if(!busy) $("pgrid").innerHTML = r
+    ? r.nums.map((n,i) => cardHTML(n, unitPrize(r.uids[i]))).join("")
+    : Array(PER).fill('<div class="pcard blank"><div class="slot blank"><div class="strip"><div class="cell" style="height:100%">?</div></div></div><div class="pbody"><div class="nm">Chưa quay</div></div></div>').join("");
   const can = freeNums().length >= PER && freeUids().length >= PER;
   $("bDraw").disabled = busy || !!r || !can;
-  $("bDraw").classList.toggle("done", !!r && !busy);
-  $("bDrawT").textContent = busy ? "ĐANG QUAY…" : r ? "LƯỢT NÀY ĐÃ XONG" : "QUAY LƯỢT " + selRound;
+  setSeal(busy ? "ĐANG<br>QUAY…" : r ? "ĐÃ<br>XONG" : "QUAY<br>LƯỢT " + selRound, !!r && !busy);
   $("bUndo").hidden = !(r && !busy);
   $("bUndo").classList.remove("armed"); $("bUndo").textContent = "Hủy lượt " + selRound + " để quay lại";
-  $("hint").innerHTML = busy ? "" : r ? "Lượt này đã có kết quả — chọn lượt khác ở cột bên phải."
+  $("hint").innerHTML = busy ? "" : r ? "Lượt này đã có kết quả — chọn lượt khác ở danh sách."
     : !can ? "Không đủ số hoặc suất quà còn lại."
     : "Quay ngẫu nhiên <b>6 số</b> trong <b>" + freeNums().length + "</b> số còn lại, ghép với <b>6 suất quà</b> bất kỳ — nhấn <kbd>Space</kbd>";
-
   let h = "";
   for(let i=1;i<=ROUNDS;i++){
     const d = B.rounds[i];
-    h += '<button class="item tr' + (i === selRound ? " sel" : "") + '" data-r="' + i + '"' + (busy ? " disabled" : "") + '>'
+    h += '<button type="button" class="item tr' + (i === selRound ? " sel" : "") + '" data-r="' + i + '"' + (busy ? " disabled" : "") + '>'
       + '<div class="r1"><span>Lượt ' + i + '</span><span>' + (d ? '<span class="ok">✓ xong</span>' : "chưa quay") + '</span></div>'
       + (d ? d.nums.map((n,k) => '<div class="pair"><span class="chip">' + n + '</span><span>' + esc(unitPrize(d.uids[k]).name) + '</span></div>').join("")
            : '<div class="r2" style="color:var(--mute);font-weight:500">6 số + 6 suất quà</div>')
@@ -440,8 +686,7 @@ function renderRound(u){
   }
   $("list").innerHTML = h;
 }
-
-function cardHTML(n, p){
+function cardHTML(n,p){
   return '<div class="pcard"><div class="slot"><div class="strip"><div class="cell" style="height:100%">' + n + '</div></div></div>'
     + '<div class="pbody"><span class="tier ' + TC[p.tier] + '" style="--tc:var(--' + TC[p.tier] + ')"><i></i>' + p.tier + '</span>'
     + '<div class="nm">' + esc(p.name) + '</div><div class="sub">' + esc(p.info.join(" · ")) + '</div></div></div>';
@@ -454,19 +699,20 @@ function drawPrize(){
   const picked = []; for(let i=0;i<p.qty;i++) picked.push(pick(pool));
   A.draws[selPrize] = picked; saveA();
   busy = true; render();
-
   const face = freeNums().concat(picked);
   $("reels").innerHTML = picked.map(() => '<div class="slot"><div class="strip"></div></div>').join("");
   const slots = [...$("reels").children];
-  slots.forEach((slot, i) => {
-    spin(slot, picked[i], face, reduce ? 0 : 2300 + i * 950, () => {
+  slots.forEach((slot,i) => {
+    spin(slot, picked[i], face, reduce ? 0 : 2300 + i*950, () => {
       slot.classList.add("land"); fanfare();
-      burst(slot, p.tier === "Giải Nhất" ? 160 : p.tier === "Giải Nhì" || p.tier === "Giải Ba" ? 100 : 60);
-      if(i === slots.length - 1) setTimeout(() => { busy = false; render(); }, 820);
+      burst(slot, p.tier === "Giải Nhất" ? 170 : 90);
+      if(i === slots.length-1) setTimeout(() => {
+        busy = false; render();
+        celeShow(picked, p.tier + " — " + p.name);
+      }, 780);
     });
   });
 }
-
 /* ---------- Quay 1 lượt: 6 số + 6 suất quà ---------- */
 function drawRound(){
   if(busy || B.rounds[selRound]) return;
@@ -476,24 +722,43 @@ function drawRound(){
   for(let i=0;i<PER;i++){ pn.push(pick(nums)); pu.push(pick(uids)); }
   B.rounds[selRound] = {nums:pn, uids:pu}; saveB();
   busy = true; render();
-
   const face = freeNums().concat(pn);
   $("pgrid").innerHTML = pn.map(() =>
     '<div class="pcard hid"><div class="slot"><div class="strip"></div></div>'
     + '<div class="pbody"><span class="tier"><i></i>&nbsp;</span><div class="nm">&nbsp;</div><div class="sub">&nbsp;</div></div></div>').join("");
-  const cards = [...$("pgrid").children];
-  cards.forEach((card, i) => {
+  const cards = [...$("pgrid").children], r = selRound;
+  cards.forEach((card,i) => {
     const slot = card.firstElementChild, p = unitPrize(pu[i]);
-    spin(slot, pn[i], face, reduce ? 0 : 2200 + i * 820, () => {
+    spin(slot, pn[i], face, reduce ? 0 : 2200 + i*820, () => {
       slot.classList.add("land"); ding();
-      card.innerHTML = cardHTML(pn[i], p).replace(/^<div class="pcard">|<\/div>$/g, "");
+      card.innerHTML = cardHTML(pn[i],p).replace(/^<div class="pcard">|<\/div>$/g,"");
       card.classList.remove("hid");
-      burst(card, p.tier === "Giải Nhất" ? 150 : p.tier === "Giải Nhì" || p.tier === "Giải Ba" ? 95 : 55);
-      if(i === cards.length - 1){ fanfare(); setTimeout(() => { busy = false; render(); }, 900); }
+      burst(card, p.tier === "Giải Nhất" ? 150 : 60);
+      if(i === cards.length-1){ fanfare(); setTimeout(() => {
+        busy = false; render();
+        celeShow(pn, "Lượt " + r + " — 6 suất quà");
+      }, 860); }
     });
   });
 }
 const draw = () => mode === "prize" ? drawPrize() : drawRound();
+
+/* ---------- Bảng chúc mừng ---------- */
+function celeShow(nums, what){
+  if(!celeOn) return;
+  $("celeNums").innerHTML = nums.slice().sort((a,b)=>a-b).map(n => "<b>" + n + "</b>").join("");
+  $("celeWhat").textContent = what;
+  $("celeGreet").textContent = GREET[rnd(GREET.length)];
+  $("celeOff").checked = false;
+  $("cele").setAttribute("open","");
+  if(!reduce && fxOn) setTimeout(() => burst($("celeNums"), 180), 180);
+}
+function celeHide(){
+  if($("celeOff").checked){ celeOn = false; localStorage.setItem(KC,"0"); }
+  $("cele").removeAttribute("open");
+}
+$("celeOk").onclick = celeHide;
+$("cele").onclick = e => { if(e.target.id === "cele") celeHide(); };
 
 /* ---------- Tương tác ---------- */
 $("bDraw").onclick = draw;
@@ -501,7 +766,7 @@ $("seg").onclick = e => {
   const b = e.target.closest("button[data-mode]");
   if(!b || busy || b.dataset.mode === mode) return;
   mode = b.dataset.mode; localStorage.setItem(KM, mode);
-  if(mode === "round"){ const n = []; for(let i=1;i<=ROUNDS;i++) if(!B.rounds[i]) n.push(i); selRound = n[0] || 1; }
+  if(mode === "round"){ selRound = 1; for(let i=1;i<=ROUNDS;i++) if(!B.rounds[i]){ selRound = i; break; } }
   else { const n = PRIZES.find(p => !A.draws[p.id]); selPrize = n ? n.id : PRIZES[0].id; }
   render();
 };
@@ -528,7 +793,6 @@ $("bReset").onclick = e => {
   b.classList.remove("armed"); t.textContent = "Làm lại"; render();
 };
 $("bShow").onclick = e => { document.body.classList.toggle("show"); e.currentTarget.classList.toggle("on"); };
-$("seg").querySelectorAll("button").forEach(b => b.setAttribute("type","button"));
 $("bFull").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
 function setSound(v){
   sound = v; localStorage.setItem(KS, v ? "1" : "0");
@@ -536,10 +800,21 @@ function setSound(v){
   $("sOn").style.display = v ? "" : "none"; $("sOff").style.display = v ? "none" : "";
   $("sTxt").textContent = v ? "Âm thanh: bật" : "Âm thanh: tắt";
 }
-$("bSound").onclick = () => { setSound(!sound); if(sound) tone(880, .16, "triangle", .1); };
+$("bSound").onclick = () => { setSound(!sound); if(sound) tone(880,.16,"triangle",.1); };
+function setFx(v){
+  fxOn = v; localStorage.setItem(KF, v ? "1" : "0");
+  document.body.classList.toggle("nofx", !v);
+  $("bFx").classList.toggle("on", v); $("bFx").setAttribute("aria-pressed", v);
+  if(v){ if(!raf) raf = requestAnimationFrame(tickFx); } else { parts.length = 0; }
+}
+$("bFx").onclick = () => setFx(!fxOn);
 
 addEventListener("keydown", e => {
-  if(e.target.tagName === "TEXTAREA") return;
+  if(e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") return;
+  if($("cele").hasAttribute("open")){
+    if(e.code === "Space" || e.key === "Enter" || e.key === "Escape"){ e.preventDefault(); celeHide(); }
+    return;
+  }
   if($("modal").hasAttribute("open")){ if(e.key === "Escape") $("modal").removeAttribute("open"); return; }
   if(e.code === "Space" || e.key === "Enter"){ e.preventDefault(); draw(); return; }
   if(busy) return;
@@ -549,25 +824,25 @@ addEventListener("keydown", e => {
     if(pv && selRound > 1){ e.preventDefault(); selRound--; render(); }
   }else{
     const i = PRIZES.findIndex(p => p.id === selPrize);
-    if(nx && i < PRIZES.length - 1){ e.preventDefault(); selPrize = PRIZES[i+1].id; render(); }
+    if(nx && i < PRIZES.length-1){ e.preventDefault(); selPrize = PRIZES[i+1].id; render(); }
     if(pv && i > 0){ e.preventDefault(); selPrize = PRIZES[i-1].id; render(); }
   }
   if(e.key === "Escape") document.body.classList.remove("show");
 });
 
 /* ---------- Xuất kết quả ---------- */
-const sortN = d => d.slice().sort((a,b) => a - b);
+const sortN = d => d.slice().sort((a,b) => a-b);
 function rowsOut(){
   if(mode === "prize"){
     const rows = [["STT","Tên giải","Hạng giải","Số lượng","Số trúng thưởng"]];
-    PRIZES.forEach(p => { const d = A.draws[p.id]; rows.push([p.id, p.name, p.tier, p.qty, d ? sortN(d).join(" - ") : "(chưa bốc)"]); });
+    PRIZES.forEach(p => { const d = A.draws[p.id]; rows.push([p.id,p.name,p.tier,p.qty,d ? sortN(d).join(" - ") : "(chưa bốc)"]); });
     return rows;
   }
   const rows = [["Lượt","Số trúng","Hạng giải","Phần quà","Chi tiết"]];
   for(let i=1;i<=ROUNDS;i++){
     const d = B.rounds[i];
     if(!d){ rows.push([i,"(chưa quay)","","",""]); continue; }
-    d.nums.forEach((n,k) => { const p = unitPrize(d.uids[k]); rows.push([i, n, p.tier, p.name, p.info.join(" · ")]); });
+    d.nums.forEach((n,k) => { const p = unitPrize(d.uids[k]); rows.push([i,n,p.tier,p.name,p.info.join(" · ")]); });
   }
   return rows;
 }
@@ -575,18 +850,17 @@ function textOut(){
   if(mode === "prize")
     return PRIZES.map(p => { const d = A.draws[p.id];
       return "#" + p.id + " [" + p.tier + "] " + p.name + "\n    → " + (d ? sortN(d).join(", ") : "(chưa bốc)"); }).join("\n");
-  let s = "";
+  let s = "", all = [];
   for(let i=1;i<=ROUNDS;i++){
     const d = B.rounds[i];
     s += "══ LƯỢT " + i + " ══\n";
-    s += d ? d.nums.map((n,k) => "  Số " + String(n).padStart(2) + "  →  " + unitPrize(d.uids[k]).name + "  [" + unitPrize(d.uids[k]).tier + "]").join("\n") + "\n"
-           : "  (chưa quay)\n";
+    s += d ? d.nums.map((n,k) => "  Số " + String(n).padStart(2) + "  →  " + unitPrize(d.uids[k]).name
+           + "  [" + unitPrize(d.uids[k]).tier + "]").join("\n") + "\n" : "  (chưa quay)\n";
+    if(d) d.nums.forEach((n,k) => all.push([n, unitPrize(d.uids[k])]));
   }
-  const all = [];
-  for(let i=1;i<=ROUNDS;i++){ const d = B.rounds[i]; if(d) d.nums.forEach((n,k) => all.push([n, unitPrize(d.uids[k])])); }
   if(all.length){
     s += "\n══ SẮP XẾP THEO SỐ ══\n";
-    all.sort((a,b) => a[0] - b[0]).forEach(([n,p]) => { s += "  Số " + String(n).padStart(2) + "  →  " + p.name + "\n"; });
+    all.sort((a,b) => a[0]-b[0]).forEach(([n,p]) => { s += "  Số " + String(n).padStart(2) + "  →  " + p.name + "\n"; });
   }
   return s;
 }
@@ -601,44 +875,88 @@ $("bCsv").onclick = () => {
   const csv = rowsOut().map(r => r.map(c => '"' + String(c).replace(/"/g,'""') + '"').join(",")).join("\r\n");
   try{
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["﻿" + csv], {type:"text/csv;charset=utf-8"}));
+    a.href = URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"}));
     a.download = "ket-qua-boc-tham.csv"; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    $("mmsg").textContent = "Nếu file không về máy (khi xem bản trên web), hãy dùng nút Sao chép.";
   }catch(err){ $("mmsg").textContent = "Trình duyệt chặn tải file — hãy dùng nút Sao chép."; }
 };
 
-/* ---------- Pháo giấy ---------- */
-const cv = $("fx"), cx = cv.getContext("2d"); let parts = [], raf = 0;
-const fit = () => { cv.width = innerWidth; cv.height = innerHeight; }; fit(); addEventListener("resize", fit);
-function burst(el, n){
-  if(reduce) return;
+/* ---------- Canvas: cánh hoa rơi + pháo giấy ---------- */
+const cv = $("fx"), cx = cv.getContext("2d");
+let parts = [], petals = [], raf = 0;
+const fit = () => { cv.width = innerWidth; cv.height = innerHeight; makePetals(); };
+function makePetals(){
+  const n = reduce ? 0 : (innerWidth < 760 ? 13 : 26);
+  petals = [];
+  for(let i=0;i<n;i++) petals.push(newPetal(true));
+}
+function newPetal(seed){
+  const k = rnd(10);           // 0-3 đào, 4-6 mai, 7-9 bụi vàng
+  return {x:Math.random()*innerWidth, y:seed ? Math.random()*innerHeight : -26,
+    vx:.22+Math.random()*.75, vy:.42+Math.random()*.95,
+    r:Math.random()*6.28, vr:(Math.random()-.5)*.035,
+    s:k>6 ? 1.5+Math.random()*1.9 : 4.4+Math.random()*5.2,
+    c:k<4 ? "#FF9FC0" : k<7 ? "#FFD84A" : "#FFF0BB", k};
+}
+function burst(el,n){
+  if(reduce || !fxOn) return;
   const r = el.getBoundingClientRect(), x = r.left + r.width/2, y = r.top + r.height/2;
-  const cols = ["#e8c46a","#fff2c8","#e2384c","#7fb3e8","#8fd6a8","#ffffff"];
+  const cols = ["#F5C84C","#FFF3B8","#D91E18","#FF9FC0","#0F5247","#FFFFFF"];
   for(let i=0;i<n;i++){
-    const a = Math.random()*Math.PI*2, s = 3 + Math.random()*9;
+    const a = Math.random()*6.283, s = 3+Math.random()*9;
     parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4.5,w:4+Math.random()*7,h:3+Math.random()*5,
-      c:cols[rnd(cols.length)],rot:Math.random()*6,vr:(Math.random()-.5)*.45,life:72+Math.random()*48});
+      c:cols[rnd(cols.length)],rot:Math.random()*6,vr:(Math.random()-.5)*.45,life:74+Math.random()*48});
   }
   if(!raf) raf = requestAnimationFrame(tickFx);
 }
 function tickFx(){
   cx.clearRect(0,0,cv.width,cv.height);
-  parts = parts.filter(p => p.life > 0 && p.y < cv.height + 60);
+  if(fxOn && !reduce){
+    for(const p of petals){
+      p.x += p.vx + Math.sin(p.y*.011)*.55; p.y += p.vy; p.r += p.vr;
+      if(p.y > cv.height+30 || p.x > cv.width+30){ const q = newPetal(false); q.x = Math.random()*cv.width - 80; Object.assign(p,q); }
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c;
+      cx.globalAlpha = p.k>6 ? .85 : .72;
+      cx.beginPath(); cx.ellipse(0,0,p.s,p.s*(p.k>6?1:.58),0,0,6.283); cx.fill(); cx.restore();
+    }
+  }
+  parts = parts.filter(p => p.life > 0 && p.y < cv.height+60);
   for(const p of parts){
     p.x += p.vx; p.y += p.vy; p.vy += .26; p.vx *= .99; p.rot += p.vr; p.life--;
-    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.globalAlpha = Math.min(1, p.life/28);
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.globalAlpha = Math.min(1,p.life/28);
     cx.fillStyle = p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore();
   }
-  raf = parts.length ? requestAnimationFrame(tickFx) : 0;
+  cx.globalAlpha = 1;
+  raf = ((fxOn && !reduce && petals.length) || parts.length) ? requestAnimationFrame(tickFx) : 0;
   if(!raf) cx.clearRect(0,0,cv.width,cv.height);
 }
+addEventListener("resize", fit);
+document.addEventListener("visibilitychange", () => {      // tắt hoạt ảnh khi tab ẩn
+  if(document.hidden){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+  else if(!raf && fxOn && !reduce) raf = requestAnimationFrame(tickFx);
+});
 
+/* Máy yếu (máy chiếu đời cũ) thì tự hạ hiệu ứng thay vì để giật */
+function probeFps(){
+  if(reduce || !fxOn) return;
+  let n = 0; const t0 = performance.now();
+  (function f(){
+    n++;
+    const el = performance.now() - t0;
+    if(el < 3000){ requestAnimationFrame(f); return; }
+    const fps = n/(el/1000);
+    if(fps < 40){
+      document.body.classList.add("lowfx");           // dừng trống đồng xoay
+      petals.length = Math.min(petals.length, 10);    // bớt cánh hoa
+    }
+  })();
+}
 /* ---------- Khởi động ---------- */
-setSound(sound);
+fit(); setSound(sound); setFx(fxOn);
 for(let i=1;i<=ROUNDS;i++) if(!B.rounds[i]){ selRound = i; break; }
 const np = PRIZES.find(p => !A.draws[p.id]); if(np) selPrize = np.id;
 render();
+setTimeout(probeFps, 2500);
 </script>
 </body>
 </html>
