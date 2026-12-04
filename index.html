@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-04 14:14 UTC -->
+<!-- build: 2026-12-04 14:58 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -276,15 +276,20 @@ body.nofx .pcard.k1,body.lowfx .pcard.k1{animation:none}
 .pcard.k1 .medal{--mc:#FFD34D}.pcard.k2 .medal{--mc:#E8E2D0}.pcard.k3 .medal{--mc:#E2994F}
 
 /* ảnh sản phẩm trong thẻ kết quả */
-.pbody.wimg{flex-direction:row;align-items:center;text-align:left;gap:10px}
-.pbody.wimg .btxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
-.bthumb{width:clamp(42px,4.3vw,60px);aspect-ratio:1;object-fit:cover;border-radius:9px;flex:none;
-  border:2px solid var(--gold-lo);background:#2B0101}
+/* có ảnh: chữ bên trái, ảnh lớn chiếm hẳn mép phải */
+.pbody.wimg{flex-direction:row;align-items:stretch;text-align:left;gap:0;padding:0}
+.pbody.wimg .btxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:5px;padding:9px 11px}
+.bthumb{flex:0 0 44%;max-width:230px;min-width:88px;align-self:stretch;object-fit:cover;
+  border-left:3px solid var(--gold);background:#2B0101;display:block}
+.pcard{display:flex;flex-direction:column}
+.pcard .pbody{flex:1 1 auto}
+.pcard.blank .pbody{min-height:clamp(92px,10.5vw,128px)}
 .pcard .slot{border-radius:0;height:clamp(80px,8.4vw,106px);box-shadow:inset 0 0 26px rgba(0,0,0,.8);border-bottom:3px solid var(--gold)}
 .pcard .cell{font-size:clamp(40px,5.4vw,70px)}
 .pcard.nm .cell{font-size:clamp(17px,2vw,27px);font-weight:700}
-.pbody{background:var(--paper);color:#4A0404;padding:9px 11px 11px;min-height:78px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:6px}
+.pbody{background:var(--paper);color:#4A0404;padding:9px 11px 11px;min-height:clamp(92px,10.5vw,128px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .pbody .nm{font-family:"Playfair Display",serif;font-weight:700;line-height:1.28;font-size:clamp(14px,1.4vw,18.5px);text-wrap:balance}
 .pbody .sub{font-size:11px;color:#8A5D08;line-height:1.35}
 .pcard.hid .pbody{opacity:0}
@@ -335,6 +340,17 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
   color:#4A0404;font-size:10.5px;font-weight:800;border-radius:6px;padding:0 6px;display:none;white-space:nowrap;max-width:140%;overflow:hidden;text-overflow:ellipsis}
 .env.opened .tk{display:block}
 .envHint{margin-top:10px;font-size:13px;color:var(--gold-hi)}
+
+/* ---------- QUAY SỐ NGẪU NHIÊN (BINGO) ---------- */
+.bingoBox{margin:16px auto 10px;width:min(clamp(190px,33vh,340px),72vw);aspect-ratio:1}
+.bingoBox .slot{width:100%;height:100%;border-radius:20px}
+.bingoBox .cell{font-size:clamp(84px,20vh,200px)}
+.bingoRecent{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0 0 6px;min-height:30px}
+.bingoRecent b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;border-radius:8px;padding:3px 11px;
+  background:rgba(255,243,184,.1);border:1px solid rgba(245,200,76,.35);color:var(--gold-hi)}
+.bingoRecent b.new{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;border-color:#fff}
+body.show .bingoBox{margin:10px auto 6px;width:min(clamp(170px,36vh,380px),66vw)}
+body.show .bingoRecent{margin-bottom:4px}
 
 /* ---------- ẤN TRIỆN ---------- */
 .seal{position:relative;width:clamp(128px,13.5vw,162px);aspect-ratio:1;border-radius:50%;margin:4px auto 0;display:grid;place-items:center;
@@ -451,7 +467,8 @@ body.show .pcard.nm .cell{font-size:clamp(14px,3vh,34px)}
 body.show .pbody{min-height:0;padding:clamp(6px,1vh,12px) 10px;gap:clamp(3px,.55vh,6px)}
 body.show .pbody .tier{font-size:clamp(8px,1.1vh,12px);padding:2px 9px}
 body.show .pbody .nm{font-size:clamp(12px,1.75vh,21px)}
-body.show .bthumb{width:clamp(30px,4.6vh,56px)}
+body.show .pbody{min-height:clamp(58px,9vh,120px)}
+body.show .pbody.wimg .btxt{padding:6px 9px}
 body.show .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
 body.show .seal{width:clamp(96px,13vh,170px)}
 body.show .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
@@ -600,6 +617,11 @@ body.nofx .sun,body.lowfx .sun{animation:none}
       <div class="pgrid" id="wheelOut" style="--cols:1"></div>
     </div>
 
+    <div id="vBingo" hidden>
+      <div class="bingoBox"><div class="slot" id="bingoSlot"><div class="strip"><div class="cell" style="height:100%">?</div></div></div></div>
+      <div class="bingoRecent" id="bingoRecent"></div>
+    </div>
+
     <div id="vEnv" hidden>
       <div class="envWrap"><div class="envGrid" id="envGrid"></div></div>
       <p class="envHint" id="envHint"></p>
@@ -623,7 +645,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
   </section>
 
   <section class="board panel">
-    <div class="shead"><h3 id="boardH">Bảng số dự thưởng</h3><em>mờ &amp; nét đứt = đã trúng</em></div>
+    <div class="shead"><h3 id="boardH">Bảng số dự thưởng</h3><em id="boardL">mờ &amp; nét đứt = đã trúng</em></div>
     <div class="grid" id="grid"></div>
   </section>
  </div>
@@ -765,7 +787,8 @@ const IC = {
   wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
   lixi:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   hailoc:'<path d="M12 22v-8"/><path d="M12 14c-5 0-8-3-8-6a4 4 0 0 1 6-3.5A4.5 4.5 0 0 1 12 2a4.5 4.5 0 0 1 2-.5A4 4 0 0 1 20 8c0 3-3 6-8 6z"/>',
-  name:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'
+  name:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+  bingo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>'
 };
 const GAMES = [
   {id:"slot",  n:"Lồng quay số",      d:"Mỗi lượt bật ra nhiều số cùng lúc, ghép sẵn phần quà"},
@@ -773,6 +796,7 @@ const GAMES = [
   {id:"lixi",  n:"Mở bao lì xì",      d:"Gọi số xong, người trúng tự chọn bao để mở"},
   {id:"hailoc",n:"Hái lộc đầu xuân",  d:"Bao lì xì treo trên cành mai, bấm để hái"},
   {id:"name",  n:"Rút thăm theo tên", d:"Quay thẳng ra tên, không cần phát phiếu số"},
+  {id:"bingo", n:"Quay số ngẫu nhiên",  d:"Gọi số bingo trong khoảng tuỳ chọn, không cần quà"},
 ];
 const GID = GAMES.map(g => g.id);
 
@@ -787,10 +811,11 @@ const clone = o => JSON.parse(JSON.stringify(o));
 function defCfg(){
   return {v:3, title:"XUÂN ĐINH MÙI 2027", sub:"KHAI XUÂN ĐÓN LỘC · VẠN SỰ HANH THÔNG",
     from:1, to:0, names:[], prizes:[],
-    g:{slot:{rounds:1,per:1}, name:{rounds:1,per:1}, wheel:{tk:false}, lixi:{tk:false}, hailoc:{tk:false}}};
+    g:{slot:{rounds:1,per:1}, name:{rounds:1,per:1}, wheel:{tk:false}, lixi:{tk:false}, hailoc:{tk:false},
+       bingo:{from:1, to:90, repeat:false}}};
 }
 function defRes(){
-  return {slot:{rounds:{}}, name:{rounds:{}}, wheel:{picks:[]},
+  return {slot:{rounds:{}}, name:{rounds:{}}, wheel:{picks:[]}, bingo:{calls:[]},
           lixi:{order:null,opened:[],pending:null}, hailoc:{order:null,opened:[],pending:null}};
 }
 function fixCfg(c){
@@ -883,6 +908,9 @@ function shuffled(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ co
 /* ===================== KHO VÉ & KHO QUÀ ===================== */
 function tickets(g){
   if(g === "name") return CFG.names.slice();
+  if(g === "bingo"){ const c = CFG.g.bingo, a = [];
+    if(c.to < c.from) return a;
+    for(let i=c.from;i<=c.to;i++) a.push(String(i)); return a; }
   const a = [], from = CFG.from, to = CFG.to;
   if(to < from) return a;
   for(let i=from;i<=to;i++) a.push(String(i));
@@ -898,6 +926,7 @@ function picksOf(g){
       d.ts.forEach((t,i) => o.push({t, u:d.us[i], r:+k})); }); return o;
   }
   if(g === "wheel") return (r.picks||[]).slice();
+  if(g === "bingo") return (r.calls||[]).map(t => ({t}));
   return (r.opened||[]).map(x => ({t:x.t, u:x.u, s:x.s}));
 }
 const usedT = g => new Set(visPicks(g).map(x => x.t).filter(t => t !== undefined && t !== null));
@@ -911,10 +940,12 @@ let live = null;   // {g, ht:Set vé đang giấu, hu:Set suất quà đang gi�
 const liveOf = g => (live && live.g === g) ? live : null;
 function visPicks(g){
   const L = liveOf(g);
-  return picksOf(g).filter(x => !(L && L.hu.has(x.u)));
+  if(!L) return picksOf(g);
+  return picksOf(g).filter(x =>
+    !((x.u !== undefined && L.hu.has(x.u)) || (x.t !== undefined && x.t !== null && L.ht.has(x.t))));
 }
 /* trò nào có bước quay vé/tên trước, trò nào quay thẳng ra quà */
-const hasTk = g => g === "slot" || g === "name" || !!(CFG.g[g] && CFG.g[g].tk);
+const hasTk = g => g === "slot" || g === "name" || g === "bingo" || !!(CFG.g[g] && CFG.g[g].tk);
 
 /* thông báo nổi */
 let toastT = 0;
@@ -983,7 +1014,7 @@ function bodyHTML(p, thumb){
   const inner = '<span class="tier ' + TC[p.tier] + '" style="--tc:var(--' + TC[p.tier] + ')"><i></i>'
     + p.tier + '</span><div class="nm">' + esc(p.name) + '</div><div class="sub">' + esc(p.info.join(" · ")) + '</div>';
   return (thumb && p.img)
-    ? '<div class="pbody wimg"><img class="bthumb" src="'+p.img+'" alt=""><div class="btxt">' + inner + '</div></div>'
+    ? '<div class="pbody wimg"><div class="btxt">' + inner + '</div><img class="bthumb" src="'+p.img+'" alt=""></div>'
     : '<div class="pbody">' + inner + '</div>';
 }
 const medalHTML = p => MEDAL[p.tier] ? '<span class="medal">'+MEDAL[p.tier]+'</span>' : '';
@@ -1002,6 +1033,10 @@ const blankCard = nameMode => '<div class="pcard blank'+(nameMode?" nm":"")+'"><
 /* ===================== KIỂM TRA CẤU HÌNH ===================== */
 function checkCfg(g){
   const nT = tickets(g).length, nU = units().length, c = CFG.g[g] || {};
+  if(g === "bingo"){
+    if(nT === 0) return "Khoảng số đang rỗng. Bấm <b>⚙ Cài đặt trò này</b> để đặt khoảng số, ví dụ 1 đến 90.";
+    return "";
+  }
   if(nU === 0) return "Chưa có phần quà nào. Bấm <b>⚙ Cài đặt trò này</b> để thêm quà cho dự án.";
   if(hasTk(g)){
     if(g === "name" && nT === 0) return "Chưa có danh sách tên. Bấm <b>⚙ Cài đặt trò này</b> rồi dán danh sách vào.";
@@ -1024,10 +1059,12 @@ function render(){
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
-  $("leftL").textContent = isNum(g) ? "SỐ CÒN LẠI" : "TÊN CÒN LẠI";
+  $("leftL").textContent = g === "bingo" ? "SỐ CHƯA GỌI" : isNum(g) ? "SỐ CÒN LẠI" : "TÊN CÒN LẠI";
   $("left").textContent = freeT(g).length;
-  $("given").textContent = usedU(g).size;
-  $("boardH").textContent = isNum(g) ? "Bảng số dự thưởng" : "Danh sách tham gia";
+  $("given").textContent = g === "bingo" ? usedT(g).size : usedU(g).size;
+  document.querySelectorAll(".stat")[1].querySelector("span").textContent = g === "bingo" ? "SỐ ĐÃ GỌI" : "SUẤT ĐÃ PHÁT";
+  $("boardH").textContent = g === "bingo" ? "Bảng số bingo" : isNum(g) ? "Bảng số dự thưởng" : "Danh sách tham gia";
+  $("boardL").textContent = g === "bingo" ? "mờ & nét đứt = đã gọi" : "mờ & nét đứt = đã trúng";
   $("menu").innerHTML = GAMES.map(x =>
     '<button type="button" class="gcard'+(x.id===g?" on":"")+'" data-g="'+x.id+'"'+(busy?" disabled":"")+'>'
     + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[x.id]+'</svg>'
@@ -1036,10 +1073,11 @@ function render(){
     + '</button>').join("");
   const w = checkCfg(g);
   $("sWarn").innerHTML = w; $("sWarn").hidden = !w;
-  ["vSlot","vWheel","vEnv","vTree"].forEach(v => $(v).hidden = true);
+  ["vSlot","vWheel","vEnv","vTree","vBingo"].forEach(v => $(v).hidden = true);
   $("bDraw").hidden = false;
   if(g==="slot"||g==="name") renderSlot();
   else if(g==="wheel") renderWheel();
+  else if(g==="bingo") renderBingo();
   else renderEnv(g);
   const showBoard = hasTk(g);
   document.querySelector(".board").hidden = !showBoard;
@@ -1079,6 +1117,15 @@ function renderRail(){
         + '</button>';
     }
     $("railH").textContent = "Các lượt quay"; $("list").innerHTML = h; return;
+  }
+  if(g === "bingo"){
+    const cl = visPicks(g).map(x => x.t);
+    $("railH").textContent = "Số đã gọi (" + cl.length + ")";
+    $("list").innerHTML = cl.length
+      ? '<div class="r3" style="margin:0">' + cl.slice().reverse()
+          .map((n,i) => '<span class="chip" style="font-size:14px;padding:3px 10px'+(i?'':';outline:2px solid #fff')+'">'+esc(n)+'</span>').join("") + '</div>'
+      : '<p class="empty">Chưa gọi số nào.</p>';
+    return;
   }
   const p = visPicks(g);
   $("railH").textContent = "Đã trúng ("+p.length+")";
@@ -1142,6 +1189,48 @@ function drawSlot(){
       if(i === cards.length-1){ fanfare(); setTimeout(() => { live = null; busy = false; render();
         celeShow(pt, "Lượt " + r + " — " + c.per + " suất quà"); }, 860); }
     });
+  });
+}
+
+/* ===================== TRÒ 6: QUAY SỐ NGẪU NHIÊN (BINGO) ===================== */
+function renderBingo(){
+  const g = "bingo", c = CFG.g.bingo, all = tickets(g), called = visPicks(g).map(x => x.t);
+  $("vBingo").hidden = false;
+  $("sTier").className = "tier tr"; $("sTier").style.setProperty("--tc","var(--gold)");
+  $("sTierT").textContent = "Quay số ngẫu nhiên";
+  $("sName").textContent = called.length ? "Số vừa gọi" : "Sẵn sàng gọi số";
+  $("sMeta").innerHTML = '<span class="pill">Khoảng <b>'+c.from+'</b> – <b>'+c.to+'</b></span>'
+    + '<span class="pill">Đã gọi <b>'+called.length+'</b>/'+all.length+'</span>'
+    + '<span class="pill">'+(c.repeat ? "Cho phép gọi trùng" : "Không gọi trùng")+'</span>';
+  if(!busy){
+    const strip = $("bingoSlot").firstElementChild, last = called[called.length-1];
+    strip.style.transition = "none"; strip.style.transform = "translateY(0)";
+    strip.innerHTML = '<div class="cell" style="height:100%">' + (last === undefined ? "?" : esc(last)) + '</div>';
+  }
+  $("bingoRecent").innerHTML = called.slice(-10).reverse()
+    .map((n,i) => '<b class="'+(i===0?"new":"")+'">'+esc(n)+'</b>').join("");
+  const can = all.length > 0 && (c.repeat || called.length < all.length);
+  setSeal(busy ? "ĐANG<br>QUAY…" : "GỌI<br>SỐ", false, busy || !can);
+  $("bUndo").hidden = !(called.length && !busy);
+  $("bUndo").classList.remove("armed"); $("bUndo").textContent = "Bỏ số vừa gọi";
+  $("hint").innerHTML = busy ? "" : !all.length ? ""
+    : !can ? "Đã gọi hết số trong khoảng — bấm <b>Làm lại</b> để chơi ván mới."
+    : "Gọi ngẫu nhiên 1 số trong <b>"+(c.repeat ? all.length : all.length - called.length)+"</b> số — nhấn <kbd>Space</kbd>";
+}
+function drawBingo(){
+  const g = "bingo", c = CFG.g.bingo;
+  if(busy) return;
+  const all = tickets(g), used = usedT(g);
+  const pool = c.repeat ? all : all.filter(t => !used.has(t));
+  if(!pool.length) return;
+  const n = pool[rnd(pool.length)];
+  RES[g].calls.push(n); saveRes();
+  live = {g, ht:new Set([n]), hu:new Set()};
+  busy = true; render();
+  spin($("bingoSlot"), n, all, reduce ? 0 : 2600, () => {
+    $("bingoSlot").classList.add("land"); fanfare(); burst($("bingoSlot"), 150);
+    setTimeout(() => { live = null; busy = false; render();
+      $("bingoSlot").classList.remove("land"); }, 620);
   });
 }
 
@@ -1396,7 +1485,10 @@ function celeHide(){
   $("cele").removeAttribute("open");
 }
 const draw = () => { const g = GAME;
-  if(g==="slot"||g==="name") drawSlot(); else if(g==="wheel") drawWheel(); else drawEnvTicket(); };
+  if(g==="slot"||g==="name") drawSlot();
+  else if(g==="wheel") drawWheel();
+  else if(g==="bingo") drawBingo();
+  else drawEnvTicket(); };
 
 /* ===================== BẢNG CÀI ĐẶT ===================== */
 let draft = null;
@@ -1446,6 +1538,11 @@ function updateSums(){
     el.textContent = r + " lượt × " + per + " = " + need + " suất sẽ phát";
     if(need > nT || need > nU){ el.classList.add("bad");
       el.textContent += "  ⚠ vượt quá " + (need>nT ? nT+" vé" : nU+" suất quà"); }
+  } else if(GAME === "bingo"){
+    const a = Math.max(0, parseInt(($("fbFrom")||{}).value)||0), bb = Math.max(0, parseInt(($("fbTo")||{}).value)||0);
+    const lo = Math.min(a,bb), hi = Math.max(a,bb);
+    el.textContent = (hi - lo + 1) + " số trong khoảng " + lo + " – " + hi
+      + (($("fbRep")||{}).value === "1" ? " · cho gọi trùng" : " · không gọi trùng");
   } else {
     const tkOn = $("fTk") && $("fTk").value === "1";
     el.textContent = "Mỗi lần trao 1 suất quà" + (tkOn ? " · có quay số dự thưởng trước" : " · quay thẳng ra quà");
@@ -1456,6 +1553,13 @@ function updateSums(){
 }
 function gameFields(){
   const g = GAME, c = CFG.g[g];
+  if(g === "bingo")
+    return '<div class="fld"><label>Số nhỏ nhất</label><input id="fbFrom" type="number" min="0" max="99999" value="'+c.from+'"></div>'
+      + '<div class="fld"><label>Số lớn nhất</label><input id="fbTo" type="number" min="0" max="99999" value="'+c.to+'"></div>'
+      + '<div class="fld"><label>Có cho gọi trùng số không?</label>'
+        + '<select id="fbRep"><option value="0"'+(c.repeat?"":" selected")+'>Không — mỗi số chỉ gọi một lần</option>'
+        + '<option value="1"'+(c.repeat?" selected":"")+'>Có — số đã gọi vẫn có thể ra lại</option></select></div>'
+      + '<div class="fld"><label>&nbsp;</label><p class="note">Trò này không dùng danh sách quà. Bingo thường dùng 1–75 hoặc 1–90.</p></div>';
   if(g === "slot" || g === "name")
     return '<div class="fld"><label>Số lượt quay</label><input id="fRounds" type="number" min="1" max="500" value="'+c.rounds+'"></div>'
       + '<div class="fld"><label>Số ô mỗi lượt</label><input id="fPer" type="number" min="1" max="30" value="'+c.per+'"></div>'
@@ -1479,6 +1583,7 @@ function openSet(){
   $("sumProj").className = "sumline";
   $("pDel").classList.remove("armed"); $("pDel").textContent = "Xoá dự án";
   $("fTitle").value = CFG.title; $("fSub").value = CFG.sub;
+  $("secTicket").hidden = (g === "bingo");
   $("secTicketH").textContent = g === "name" ? "Danh sách người tham gia" : "Dải số dự thưởng";
   $("numFields").hidden = g === "name"; $("nameFields").hidden = g !== "name";
   $("fFrom").value = CFG.from; $("fTo").value = CFG.to; $("fNames").value = CFG.names.join("\n");
@@ -1489,6 +1594,7 @@ function openSet(){
 function saveSet(){
   const g = GAME;
   const before = JSON.stringify([CFG.prizes, CFG.from, CFG.to, CFG.names, CFG.g[g]]);
+  const prizeBefore = JSON.stringify(CFG.prizes);
   CFG.title = $("fTitle").value.trim() || "XUÂN ĐINH MÙI 2027";
   CFG.sub = $("fSub").value.trim();
   CFG.prizes = readPrizes();
@@ -1499,9 +1605,13 @@ function saveSet(){
   if(g === "slot" || g === "name"){
     CFG.g[g].rounds = Math.max(1, Math.min(500, parseInt($("fRounds").value)||1));
     CFG.g[g].per = Math.max(1, Math.min(30, parseInt($("fPer").value)||1));
+  } else if(g === "bingo"){
+    const a = Math.max(0, parseInt($("fbFrom").value)||0), bb = Math.max(0, parseInt($("fbTo").value)||0);
+    CFG.g.bingo.from = Math.min(a,bb); CFG.g.bingo.to = Math.max(a,bb);
+    CFG.g.bingo.repeat = $("fbRep").value === "1";
   } else if($("fTk")) CFG.g[g].tk = $("fTk").value === "1";
   const after = JSON.stringify([CFG.prizes, CFG.from, CFG.to, CFG.names, CFG.g[g]]);
-  const prizeChanged = JSON.stringify(CFG.prizes) !== JSON.stringify(JSON.parse(before)[0]);
+  const prizeChanged = JSON.stringify(CFG.prizes) !== prizeBefore;
   if(before !== after){
     const dr = defRes();
     if(prizeChanged) RES = dr;              // đổi quà thì mọi trò đều phải quay lại
@@ -1625,6 +1735,7 @@ $("bUndo").onclick = e => {
   const b = e.currentTarget, g = GAME;
   if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent = "Bấm lần nữa để xác nhận hủy"; return; }
   if(g==="slot"||g==="name") delete RES[g].rounds[selRound];
+  else if(g==="bingo") RES[g].calls.pop();
   else if(g==="wheel") RES[g].picks.pop();
   else { RES[g].opened.pop(); RES[g].pending = null; }
   saveRes(); render();
@@ -1684,6 +1795,11 @@ function rowsOut(){
     }
     return rows;
   }
+  if(g === "bingo"){
+    const rr = [["Thứ tự","Số đã gọi"]];
+    picksOf(g).forEach((x,i) => rr.push([i+1, x.t]));
+    return rr;
+  }
   const rows = [["Lần",head,"Hạng giải","Phần quà","Chi tiết"]];
   picksOf(g).forEach((x,i) => { const p = prizeOfUid(x.u); rows.push([i+1, x.t==null?"":x.t, p.tier, p.name, p.info.join(" · ")]); });
   return rows;
@@ -1698,12 +1814,15 @@ function textOut(){
       s += d ? d.ts.map((t,k) => "  " + String(t).padStart(isNum(g)?3:0) + "  →  " + prizeOfUid(d.us[k]).name
             + "  [" + prizeOfUid(d.us[k]).tier + "]").join("\n") + "\n" : "  (chưa quay)\n";
     }
+  } else if(g === "bingo"){
+    const cl = picksOf(g).map(x => x.t);
+    s += cl.length ? cl.map((n,i) => "  " + String(i+1).padStart(3) + ". số " + n).join("\n") + "\n" : "  (chưa gọi số nào)\n";
   } else {
     const p = picksOf(g);
     s += p.length ? p.map((x,i) => "  " + String(i+1).padStart(2) + ". " + (x.t==null?"":x.t+"  →  ") + prizeOfUid(x.u).name
           + "  [" + prizeOfUid(x.u).tier + "]").join("\n") + "\n" : "  (chưa có kết quả)\n";
   }
-  const all = picksOf(g).filter(x => x.t != null);
+  const all = g === "bingo" ? [] : picksOf(g).filter(x => x.t != null && x.u !== undefined);
   if(all.length){
     s += "\n── SẮP XẾP THEO VÉ ──\n";
     all.slice().sort((a,b) => isNum(g) ? (+a.t)-(+b.t) : String(a.t).localeCompare(String(b.t),"vi"))
