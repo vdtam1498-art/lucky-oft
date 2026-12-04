@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-04 13:47 UTC -->
+<!-- build: 2026-12-04 14:14 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -256,8 +256,30 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .pgrid{display:grid;gap:11px;margin:15px 0 14px;grid-template-columns:repeat(var(--cols,3),1fr)}
 @media (max-width:1000px){.pgrid{grid-template-columns:repeat(min(var(--cols,3),2),1fr)}}
 @media (max-width:580px){.pgrid{grid-template-columns:1fr}}
-.pcard{border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#5E0707,#300202);
+.pcard{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#5E0707,#300202);
   border:2px solid rgba(245,200,76,.5);box-shadow:0 16px 38px -20px #000,inset 0 1px 0 rgba(255,243,184,.16)}
+/* hạng giải càng cao khung càng nổi */
+.pcard.k1{border:3px solid #FFD34D;box-shadow:0 0 0 2px rgba(255,211,77,.3),0 0 34px rgba(255,211,77,.4),0 18px 44px -18px #000;
+  animation:glowk1 2.4s ease-in-out infinite}
+@keyframes glowk1{0%,100%{box-shadow:0 0 0 2px rgba(255,211,77,.3),0 0 26px rgba(255,211,77,.3),0 18px 44px -18px #000}
+  50%{box-shadow:0 0 0 3px rgba(255,211,77,.5),0 0 46px rgba(255,211,77,.6),0 18px 44px -18px #000}}
+body.nofx .pcard.k1,body.lowfx .pcard.k1{animation:none}
+.pcard.k2{border:3px solid #E8E2D0;box-shadow:0 0 0 2px rgba(232,226,208,.22),0 0 24px rgba(232,226,208,.3),0 18px 42px -18px #000}
+.pcard.k3{border:3px solid #E2994F;box-shadow:0 0 0 2px rgba(226,153,79,.22),0 0 24px rgba(226,153,79,.3),0 18px 42px -18px #000}
+.pcard.k1 .pbody{background:linear-gradient(180deg,#FFFBEA,#F6E7B8)}
+.pcard.k2 .pbody{background:linear-gradient(180deg,#FFFDF6,#ECE7D8)}
+.pcard.k3 .pbody{background:linear-gradient(180deg,#FFF8EC,#F3E2C8)}
+.pcard.k1 .slot,.pcard.k2 .slot,.pcard.k3 .slot{border-bottom-width:4px}
+.medal{position:absolute;top:0;right:0;z-index:3;padding:3px 11px 4px;border-radius:0 0 0 12px;
+  font-size:11px;font-weight:800;letter-spacing:.08em;color:#2B0101;
+  background:linear-gradient(170deg,#FFFBE8,var(--mc,var(--gold)));box-shadow:0 3px 10px -3px rgba(0,0,0,.7)}
+.pcard.k1 .medal{--mc:#FFD34D}.pcard.k2 .medal{--mc:#E8E2D0}.pcard.k3 .medal{--mc:#E2994F}
+
+/* ảnh sản phẩm trong thẻ kết quả */
+.pbody.wimg{flex-direction:row;align-items:center;text-align:left;gap:10px}
+.pbody.wimg .btxt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.bthumb{width:clamp(42px,4.3vw,60px);aspect-ratio:1;object-fit:cover;border-radius:9px;flex:none;
+  border:2px solid var(--gold-lo);background:#2B0101}
 .pcard .slot{border-radius:0;height:clamp(80px,8.4vw,106px);box-shadow:inset 0 0 26px rgba(0,0,0,.8);border-bottom:3px solid var(--gold)}
 .pcard .cell{font-size:clamp(40px,5.4vw,70px)}
 .pcard.nm .cell{font-size:clamp(17px,2vw,27px);font-weight:700}
@@ -429,6 +451,7 @@ body.show .pcard.nm .cell{font-size:clamp(14px,3vh,34px)}
 body.show .pbody{min-height:0;padding:clamp(6px,1vh,12px) 10px;gap:clamp(3px,.55vh,6px)}
 body.show .pbody .tier{font-size:clamp(8px,1.1vh,12px);padding:2px 9px}
 body.show .pbody .nm{font-size:clamp(12px,1.75vh,21px)}
+body.show .bthumb{width:clamp(30px,4.6vh,56px)}
 body.show .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
 body.show .seal{width:clamp(96px,13vh,170px)}
 body.show .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
@@ -711,6 +734,8 @@ body.nofx .sun,body.lowfx .sun{animation:none}
 /* ===================== DỮ LIỆU MẶC ĐỊNH ===================== */
 const TIERS = ["Giải Nhất","Giải Nhì","Giải Ba","Giải Khuyến Khích","Giải an ủi"];
 const TC = {"Giải Nhất":"t1","Giải Nhì":"t2","Giải Ba":"t3","Giải Khuyến Khích":"t4","Giải an ủi":"t5"};
+const TK = {"Giải Nhất":"k1","Giải Nhì":"k2","Giải Ba":"k3","Giải Khuyến Khích":"k4","Giải an ủi":"k5"};
+const MEDAL = {"Giải Nhất":"★ NHẤT","Giải Nhì":"NHÌ","Giải Ba":"BA"};
 const DEF_PRIZES = [
  {name:"Máy lọc không khí Xiaomi Air Purifier 4 Pro",tier:"Giải Nhất",qty:1,info:["Máy lọc không khí 1 cái"]},
  {name:"Tai nghe Bluetooth chụp tai Sony WH-CH720N",tier:"Giải Nhì",qty:1,info:["Tai nghe 1 cái"]},
@@ -875,11 +900,19 @@ function picksOf(g){
   if(g === "wheel") return (r.picks||[]).slice();
   return (r.opened||[]).map(x => ({t:x.t, u:x.u, s:x.s}));
 }
-const usedT = g => new Set(picksOf(g).map(x => x.t).filter(t => t !== undefined && t !== null));
-const usedU = g => new Set(picksOf(g).map(x => x.u));
+const usedT = g => new Set(visPicks(g).map(x => x.t).filter(t => t !== undefined && t !== null));
+const usedU = g => new Set(visPicks(g).map(x => x.u));
 const freeT = g => { const u = usedT(g); return tickets(g).filter(t => !u.has(t)); };
 const freeU = g => { const u = usedU(g); return units().map((_,i) => i).filter(i => !u.has(i)); };
 const isNum = g => g !== "name";
+/* Trong lúc ô còn quay, các vé/suất quà chưa dừng phải được giấu khỏi
+   bảng số, cột kết quả và các con số thống kê — nếu không là lộ hết. */
+let live = null;   // {g, ht:Set vé đang giấu, hu:Set suất quà đang giấu}
+const liveOf = g => (live && live.g === g) ? live : null;
+function visPicks(g){
+  const L = liveOf(g);
+  return picksOf(g).filter(x => !(L && L.hu.has(x.u)));
+}
 /* trò nào có bước quay vé/tên trước, trò nào quay thẳng ra quà */
 const hasTk = g => g === "slot" || g === "name" || !!(CFG.g[g] && CFG.g[g].tk);
 
@@ -946,17 +979,22 @@ function spin(slot, target, face, dur, done){
   strip.style.transform = "translateY(" + (-STEPS*h) + "px)";
   setTimeout(done, dur+30);
 }
-function bodyHTML(p){
-  return '<div class="pbody"><span class="tier ' + TC[p.tier] + '" style="--tc:var(--' + TC[p.tier] + ')"><i></i>'
-    + p.tier + '</span><div class="nm">' + esc(p.name) + '</div><div class="sub">' + esc(p.info.join(" · ")) + '</div></div>';
+function bodyHTML(p, thumb){
+  const inner = '<span class="tier ' + TC[p.tier] + '" style="--tc:var(--' + TC[p.tier] + ')"><i></i>'
+    + p.tier + '</span><div class="nm">' + esc(p.name) + '</div><div class="sub">' + esc(p.info.join(" · ")) + '</div>';
+  return (thumb && p.img)
+    ? '<div class="pbody wimg"><img class="bthumb" src="'+p.img+'" alt=""><div class="btxt">' + inner + '</div></div>'
+    : '<div class="pbody">' + inner + '</div>';
 }
+const medalHTML = p => MEDAL[p.tier] ? '<span class="medal">'+MEDAL[p.tier]+'</span>' : '';
 function cardHTML(t,p,nameMode){
-  return '<div class="pcard'+(nameMode?" nm":"")+'"><div class="slot"><div class="strip"><div class="cell" style="height:100%">'
-    + esc(t) + '</div></div></div>' + bodyHTML(p) + '</div>';
+  return '<div class="pcard '+TK[p.tier]+(nameMode?" nm":"")+'">' + medalHTML(p)
+    + '<div class="slot"><div class="strip"><div class="cell" style="height:100%">'
+    + esc(t) + '</div></div></div>' + bodyHTML(p, true) + '</div>';
 }
 /* thẻ chỉ có quà, dùng cho các trò quay thẳng ra quà */
 function prizeCardHTML(p){
-  return '<div class="pcard big">' + imgTag(p,"pimg") + bodyHTML(p) + '</div>';
+  return '<div class="pcard big '+TK[p.tier]+'">' + medalHTML(p) + imgTag(p,"pimg") + bodyHTML(p, false) + '</div>';
 }
 const blankCard = nameMode => '<div class="pcard blank'+(nameMode?" nm":"")+'"><div class="slot blank"><div class="strip">'
   + '<div class="cell" style="height:100%">?</div></div></div><div class="pbody"><div class="nm">Chưa quay</div></div></div>';
@@ -1016,8 +1054,10 @@ function setSeal(txt, done, dis){
 function renderBoard(){
   const g = GAME, all = tickets(g), u = usedT(g);
   let cur = [];
-  if(g==="slot"||g==="name"){ const d = (RES[g].rounds||{})[selRound]; cur = d ? d.ts : []; }
-  else { const p = picksOf(g); cur = p.length ? [p[p.length-1].t] : []; }
+  const L = liveOf(g);
+  if(g==="slot"||g==="name"){ const d = (RES[g].rounds||{})[selRound];
+    cur = d ? d.ts.filter(t => !(L && L.ht.has(t))) : []; }
+  else { const p = visPicks(g); cur = p.length ? [p[p.length-1].t] : []; }
   $("grid").className = "grid" + (isNum(g) ? "" : " wide");
   $("grid").innerHTML = all.length
     ? all.map(t => '<div class="tile '+(cur.indexOf(t)>=0?"cur":u.has(t)?"won":"")+'">'+esc(t)+'</div>').join("")
@@ -1029,15 +1069,18 @@ function renderRail(){
     const c = CFG.g[g]; let h = "";
     for(let i=1;i<=c.rounds;i++){
       const d = (RES[g].rounds||{})[i];
+      const L = liveOf(g), spinning = !!(L && d && d.ts.some(t => L.ht.has(t)));
+      const shown = d ? d.ts.map((t,k) => ({t, u:d.us[k]})).filter(x => !(L && L.ht.has(x.t))) : [];
       h += '<button type="button" class="item tr'+(i===selRound?" sel":"")+'" data-r="'+i+'"'+(busy?" disabled":"")+'>'
-        + '<div class="r1"><span>Lượt '+i+'</span><span>'+(d?'<span class="ok">✓ xong</span>':"chưa quay")+'</span></div>'
-        + (d ? d.ts.map((t,k) => '<div class="pair"><span class="chip">'+esc(t)+'</span><span>'+esc(prizeOfUid(d.us[k]).name)+'</span></div>').join("")
+        + '<div class="r1"><span>Lượt '+i+'</span><span>'
+          + (spinning ? '<span style="color:var(--gold-hi)">đang quay…</span>' : d ? '<span class="ok">✓ xong</span>' : "chưa quay")+'</span></div>'
+        + (d ? shown.map(x => '<div class="pair"><span class="chip">'+esc(x.t)+'</span><span>'+esc(prizeOfUid(x.u).name)+'</span></div>').join("")
              : '<div class="r2" style="color:var(--mute);font-weight:500">'+c.per+' vé + '+c.per+' suất quà</div>')
         + '</button>';
     }
     $("railH").textContent = "Các lượt quay"; $("list").innerHTML = h; return;
   }
-  const p = picksOf(g);
+  const p = visPicks(g);
   $("railH").textContent = "Đã trúng ("+p.length+")";
   $("list").innerHTML = p.length
     ? p.slice().reverse().map((x,i) => '<div class="item tr"><div class="r1"><span>Lần '+(p.length-i)+'</span></div>'
@@ -1080,8 +1123,9 @@ function drawSlot(){
   for(let i=0;i<c.per;i++){ pt.push(take(ts)); pu.push(take(us)); }
   RES[g].rounds = RES[g].rounds || {};
   RES[g].rounds[selRound] = {ts:pt, us:pu}; saveRes();
+  const face = freeT(g).concat(pt);                 // tính trước khi bật chế độ giấu
+  live = {g, ht:new Set(pt), hu:new Set(pu)};
   busy = true; render();
-  const face = freeT(g).concat(pt);
   $("pgrid").innerHTML = pt.map(() =>
     '<div class="pcard hid'+(nameMode?" nm":"")+'"><div class="slot"><div class="strip"></div></div>'
     + '<div class="pbody"><span class="tier"><i></i>&nbsp;</span><div class="nm">&nbsp;</div><div class="sub">&nbsp;</div></div></div>').join("");
@@ -1091,10 +1135,11 @@ function drawSlot(){
     const slot = card.firstElementChild, p = prizeOfUid(pu[i]);
     spin(slot, pt[i], face, reduce ? 0 : 2200 + i*step, () => {
       slot.classList.add("land"); ding();
-      card.innerHTML = cardHTML(pt[i],p,nameMode).replace(/^<div class="pcard[^"]*">|<\/div>$/g,"");
-      card.classList.remove("hid");
-      burst(card, p.tier === "Giải Nhất" ? 150 : 60);
-      if(i === cards.length-1){ fanfare(); setTimeout(() => { busy = false; render();
+      card.outerHTML = cardHTML(pt[i],p,nameMode);
+      if(live){ live.ht.delete(pt[i]); live.hu.delete(pu[i]); }
+      render();                                      // giờ mới cho số này sáng ở bảng dưới
+      burst($("pgrid").children[i], p.tier === "Giải Nhất" ? 150 : 60);
+      if(i === cards.length-1){ fanfare(); setTimeout(() => { live = null; busy = false; render();
         celeShow(pt, "Lượt " + r + " — " + c.per + " suất quà"); }, 860); }
     });
   });
@@ -1136,7 +1181,7 @@ function buildWheel(list){
   $("wheelSvg").style.transform = "rotate("+wheelRot+"deg)";
 }
 function renderWheel(){
-  const g = "wheel", p = picksOf(g), last = p[p.length-1];
+  const g = "wheel", p = visPicks(g), last = p[p.length-1];
   $("vWheel").hidden = false;
   $("sTier").className = "tier tr"; $("sTier").style.setProperty("--tc","var(--gold)");
   $("sTierT").textContent = "Vòng quay may mắn";
@@ -1164,6 +1209,7 @@ function drawWheel(){
   const before = us.slice();                 // nan quạt phải gồm cả phần quà sắp trúng
   const uid = us[rnd(us.length)], tk = withTk ? ts[rnd(ts.length)] : null;
   RES[g].picks.push(withTk ? {t:tk, u:uid} : {u:uid}); saveRes();
+  live = {g, ht:new Set(withTk ? [tk] : []), hu:new Set([uid])};
   busy = true; render(); buildWheel(before);
   const pi = units()[uid];
   const sl = wheelSlices.find(s => s.pi === pi) || wheelSlices[0]
@@ -1182,7 +1228,7 @@ function drawWheel(){
     if(!withTk){
       $("wheelOut").innerHTML = prizeCardHTML(pz);
       fanfare(); burst($("wheelOut"), 150);
-      setTimeout(() => { busy = false; render(); celeShow([], pz.tier, pz); }, 700);
+      setTimeout(() => { live = null; busy = false; render(); celeShow([], pz.tier, pz); }, 700);
       return;
     }
     $("wheelOut").innerHTML = '<div class="pcard hid"><div class="slot"><div class="strip"></div></div>'
@@ -1194,7 +1240,7 @@ function drawWheel(){
       card.innerHTML = cardHTML(tk, pz, false).replace(/^<div class="pcard[^"]*">|<\/div>$/g,"");
       card.classList.remove("hid");
       fanfare(); burst(card, 140);
-      setTimeout(() => { busy = false; render(); celeShow([tk], pz.tier + " — " + pz.name, pz); }, 820);
+      setTimeout(() => { live = null; busy = false; render(); celeShow([tk], pz.tier + " — " + pz.name, pz); }, 820);
     });
   }, dur + 420);
 }
