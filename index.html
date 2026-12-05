@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 06:39 UTC -->
+<!-- build: 2026-12-05 08:46 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -711,6 +711,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
     <button class="tb" id="bSet" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6 1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.35.4.64.73.83.3.17.63.26.97.26H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.4-1.51 1z"/></svg><span>Quản trị</span></button>
     <button class="tb" id="bMus" type="button" hidden title="Bật nhạc nền"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="mIcOff" d="m3 3 18 18" stroke-width="2.2"/><path id="mIcOn" d="M0 0"/></svg><span>Nhạc nền</span></button>
     <button class="tb" id="bSound" aria-pressed="false" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sOn" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/><path id="sOff" d="m22 9-6 6m0-6 6 6"/></svg><span id="sTxt">Âm thanh</span></button>
+    <button class="tb on" id="bVoice" aria-pressed="true" type="button" hidden title="Trợ lý đọc to số vừa gọi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span>Trợ lý đọc số</span></button>
     <button class="tb on" id="bFx" aria-pressed="true" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>Hiệu ứng</span></button>
     <button class="tb" id="bShow" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Trình chiếu</span></button>
     <button class="tb" id="bFull" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/></svg><span>Toàn màn hình</span></button>
@@ -1621,7 +1622,7 @@ function render(){
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
-  if(VIEW === "home"){ document.body.classList.remove("notready"); renderHome(); updMusBtn(); return; }
+  if(VIEW === "home"){ document.body.classList.remove("notready"); renderHome(); updMusBtn(); syncVoiceBtn(); return; }
   $("vHome").hidden = true;
   GAME = VIEW;
   const g = GAME, nT = tickets(g).length, nU = units().length;
@@ -1644,6 +1645,7 @@ function render(){
   const w = checkCfg(g);
   $("sWarn").innerHTML = w; $("sWarn").hidden = !w;
   ["vSlot","vWheel","vEnv","vTree","vBingo"].forEach(v => $(v).hidden = true);
+  syncVoiceBtn();
   $("bDraw").hidden = false;
   if(g==="slot"||g==="name") renderSlot();
   else if(g==="wheel") renderWheel();
@@ -1782,8 +1784,60 @@ function drawSlot(){
   });
 }
 
+/* ===================== TRỢ LÝ ĐỌC SỐ (giọng đọc tiếng Việt của trình duyệt) ===================== */
+const VOICE_OK = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let voiceOn = localStorage.getItem("lucky_voice") !== "0", viVoice = null;
+function pickVoice(){
+  if(!VOICE_OK) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang));
+  viVoice = vs.find(v => /online|natural|google/i.test(v.name)) || vs[0] || null;
+}
+if(VOICE_OK){ pickVoice(); speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+const VD = ["không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"];
+function vi100(n){
+  if(n < 10) return VD[n];
+  const t = Math.floor(n/10), u = n%10;
+  if(t === 1) return "mười" + (u ? " " + (u === 5 ? "lăm" : VD[u]) : "");
+  return VD[t] + " mươi" + (u ? " " + (u === 1 ? "mốt" : u === 5 ? "lăm" : VD[u]) : "");
+}
+function vi1000(n, pad){
+  const h = Math.floor(n/100), r = n%100;
+  if(h) return VD[h] + " trăm" + (r ? (r < 10 ? " linh " + VD[r] : " " + vi100(r)) : "");
+  if(!pad) return vi100(r);
+  return r ? "không trăm " + (r < 10 ? "linh " + VD[r] : vi100(r)) : "";
+}
+function viNumber(n){
+  if(n < 1000) return vi1000(n, false);
+  const th = Math.floor(n/1000), r = n%1000;
+  return vi100(th) + " nghìn" + (r ? " " + vi1000(r, true) : "");
+}
+function speakNumber(t){
+  if(!VOICE_OK || !voiceOn) return;
+  const str = String(t).trim();
+  let say;
+  if(/^\d{1,5}$/.test(str)){
+    say = "Số " + viNumber(parseInt(str, 10)) + ".";
+    if(str.length > 1) say += " " + str.split("").map(d => VD[+d]).join(", ") + ".";
+  } else say = "Số " + str + ".";
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(say);
+    u.lang = "vi-VN"; if(viVoice) u.voice = viVoice;
+    u.rate = .88; u.pitch = 1.05; u.volume = 1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function syncVoiceBtn(){
+  const b = $("bVoice"); if(!b) return;
+  b.hidden = !VOICE_OK || VIEW !== "bingo";
+  b.classList.toggle("on", voiceOn); b.setAttribute("aria-pressed", String(voiceOn));
+  b.querySelector("span").textContent = voiceOn ? "Trợ lý đọc số: bật" : "Trợ lý đọc số: tắt";
+  if(VOICE_OK && VIEW !== "bingo") speechSynthesis.cancel();
+}
+
 /* ===================== TRÒ 6: QUAY SỐ NGẪU NHIÊN (BINGO) ===================== */
 function renderBingo(){
+  syncVoiceBtn();
   const g = "bingo", c = CFG.g.bingo, all = tickets(g), called = visPicks(g).map(x => x.t);
   $("vBingo").hidden = false;
   $("sTier").className = "tier tr"; $("sTier").style.setProperty("--tc","var(--gold)");
@@ -1819,6 +1873,7 @@ function drawBingo(){
   setBusy(true); render();
   spin($("bingoSlot"), n, all, reduce ? 0 : spd(2600), () => {
     $("bingoSlot").classList.add("land"); fanfare(); burst($("bingoSlot"), 150);
+    setTimeout(() => speakNumber(n), 450);
     setTimeout(() => { live = null; setBusy(false); render();
       $("bingoSlot").classList.remove("land"); }, 620);
   });
@@ -2566,6 +2621,11 @@ $("mClear").onclick = async () => {
   $("mKind").value = "none"; $("mFileWrap").hidden = true;
   $("sumMus").textContent = "Đã xoá nhạc nền khỏi trình duyệt.";
 };
+$("bVoice").onclick = () => { voiceOn = !voiceOn; localStorage.setItem("lucky_voice", voiceOn ? "1" : "0");
+  if(!voiceOn && VOICE_OK) speechSynthesis.cancel(); syncVoiceBtn();
+  if(voiceOn){ const c = RES.bingo.calls; speakNumber(c.length ? c[c.length-1] : "một"); } };
+$("bingoSlot").onclick = () => { const c = RES.bingo.calls; if(!busy && c.length) speakNumber(c[c.length-1]); };
+$("bingoSlot").style.cursor = "pointer"; $("bingoSlot").title = "Bấm để nghe đọc lại số";
 $("bMus").onclick = () => { (AU && !AU.paused) ? musicPause() : syncMusic(true); };
 
 $("bAddPrize").onclick = () => { draft.prizes = readPrizes(); draft.prizes.push({name:"",tier:"Giải an ủi",qty:1,info:[]}); drawPrizeRows();
