@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 01:41 UTC -->
+<!-- build: 2026-12-05 02:28 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -201,6 +201,51 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .ribbon::before,.ribbon::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:#6E0A08}
 .ribbon::before{left:-16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,38% 50%)}
 .ribbon::after{right:-16px;clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%)}
+
+/* ---------- TRANG CHỦ ---------- */
+.homeWrap{max-width:1180px;margin:10px auto 40px;padding:0 20px;text-align:center}
+.greet{font-family:"Playfair Display",serif;font-weight:700;font-style:italic;color:var(--gold-hi);
+  font-size:clamp(20px,3.2vw,38px);margin:14px auto 22px;min-height:1.3em;text-shadow:0 2px 14px rgba(0,0,0,.6);
+  transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.greet.out{opacity:0;transform:translateY(-8px)}
+.homeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:900px){.homeGrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.homeGrid{grid-template-columns:1fr}}
+.hcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 16px;
+  border-radius:18px;overflow:hidden;text-align:center;
+  background:linear-gradient(170deg,rgba(122,9,9,.6),rgba(38,1,1,.8));
+  border:2px solid rgba(245,200,76,.34);box-shadow:0 18px 44px -24px #000;
+  transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.hcard:hover{transform:translateY(-4px);border-color:var(--gold-hi);
+  box-shadow:0 0 0 1px var(--gold) inset,0 22px 44px -18px rgba(245,200,76,.45)}
+.hcard .ic{width:44px;height:44px;color:var(--gold-hi)}
+.hcard b{font-family:"Playfair Display",serif;font-size:clamp(17px,1.8vw,22px);font-weight:700;line-height:1.25}
+.hcard i{font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.4}
+.hcard .tag{position:absolute;top:10px;right:11px;font-size:10.5px;font-weight:800;color:#8FD6A8}
+.homeNote{margin-top:22px;font-size:12.5px;color:var(--mute)}
+body.v-home .menuWrap,body.v-home .layout,body.v-home .stats{display:none}
+body:not(.v-home) #vHome{display:none}
+.brand{border:0;background:none;padding:0;cursor:pointer}
+
+/* ---------- LỚP PHỦ SẴN SÀNG ---------- */
+.ready{position:absolute;inset:0;z-index:6;display:grid;place-items:center;border-radius:var(--r);
+  background:radial-gradient(circle at 50% 42%,rgba(72,4,4,.5),rgba(26,1,1,.72))}
+.ready[hidden]{display:none}
+/* chưa bấm Sẵn sàng thì chỉ hiện tấm màn, giấu hẳn sân khấu và các bảng phía dưới */
+body.notready .board,body.notready .rail{display:none}
+body.notready .stage>*:not(.ready){display:none}
+body.notready .stage{min-height:clamp(250px,40vh,400px)}
+body.show.notready .stage{min-height:calc(100vh - 150px)}
+.readyBox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px}
+.rTitle{margin:0;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold-hi);
+  font-size:clamp(20px,2.6vw,34px);text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.rNote{margin:0;font-size:13px;color:var(--mute)}
+.gpick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;
+  background:rgba(245,200,76,.08);border:1px solid rgba(245,200,76,.3)}
+.gpick label{font-size:12px;color:var(--mute)}
+.gpick select{flex:1 1 200px;background:#1C0101;color:var(--gold-hi);border:1px solid rgba(245,200,76,.36);
+  border-radius:9px;padding:8px 10px;font:600 13.5px/1.3 inherit}
+.gpick[hidden]{display:none}
 
 /* ---------- DANH MỤC TRÒ QUAY ---------- */
 .menuWrap{max-width:1560px;margin:13px auto 0;padding:0 18px}
@@ -581,7 +626,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
 </style>
 
 <header class="topbar">
-  <div class="brand"><div class="sealmini">福</div><b>Bốc thăm trúng thưởng</b></div>
+  <button class="brand" id="bHome" type="button" title="Về trang chủ"><div class="sealmini">福</div><b>Bốc thăm trúng thưởng</b></button>
   <div class="projwrap"><select id="pSel" title="Chọn dự án"></select></div>
   <div class="stats">
     <div class="stat"><b id="left">0</b><span id="leftL">SỐ CÒN LẠI</span></div>
@@ -618,12 +663,19 @@ body.nofx .sun,body.lowfx .sun{animation:none}
   <div class="menu" id="menu"></div>
 </div>
 
+<section id="vHome" hidden>
+  <div class="homeWrap">
+    <p class="greet" id="hGreet"></p>
+    <div class="homeGrid" id="homeGrid"></div>
+    <p class="homeNote" id="homeNote"></p>
+  </div>
+</section>
+
 <main class="layout">
  <div>
   <section class="stage panel" aria-live="polite">
     <div class="stageTop">
       <span class="tier" id="sTier"><i></i><span id="sTierT"></span></span>
-      <button class="gear" id="bGear" type="button">⚙ Cài đặt trò này</button>
     </div>
     <h2 class="pname" id="sName"></h2>
     <div class="pmeta" id="sMeta"></div>
@@ -667,6 +719,13 @@ body.nofx .sun,body.lowfx .sun{animation:none}
       <p class="envHint" id="treeHint"></p>
     </div>
 
+    <div class="ready" id="ready" hidden>
+      <div class="readyBox">
+        <p class="rTitle" id="rTitle"></p>
+        <button class="seal" id="bReady" type="button"><span class="face"><span>SẴN<br>SÀNG</span></span></button>
+        <p class="rNote" id="rNote">Bấm để bắt đầu</p>
+      </div>
+    </div>
     <button class="seal" id="bDraw" type="button"><span class="face"><span id="bDrawT">QUAY SỐ</span></span></button>
     <div><button class="undo" id="bUndo" type="button" hidden>Hủy kết quả</button></div>
     <p class="hint" id="hint"></p>
@@ -692,6 +751,11 @@ body.nofx .sun,body.lowfx .sun{animation:none}
       <button type="button" data-t="game">Trò chơi</button>
       <button type="button" data-t="snd">Âm thanh</button>
       <button type="button" data-t="dsp">Hiển thị</button>
+    </div>
+    <div class="gpick" id="gpick">
+      <label for="gSel">Đang cài đặt cho trò</label>
+      <select id="gSel"></select>
+      <button class="tb" id="gOpen" type="button">Mở trò này</button>
     </div>
     <div class="sbody">
 
@@ -814,7 +878,29 @@ body.nofx .sun,body.lowfx .sun{animation:none}
               <select id="mDuck"><option value="1">Có — nghe rõ tiếng quay hơn</option><option value="0">Không</option></select></div>
           </div>
           <p class="sumline" id="sumMus"></p>
-          <p class="msg">Nhạc tải lên được lưu ngay trong trình duyệt của máy này, không đẩy lên máy chủ và không đi kèm file cài đặt. Trình duyệt chặn tự phát nhạc cho tới khi bạn bấm vào trang một lần — nếu nhạc chưa chạy, bấm nút loa trên thanh đầu trang.</p>
+          <p class="msg" style="margin-bottom:0">Nhạc tải lên được lưu ngay trong trình duyệt của máy này, không đẩy lên máy chủ và không đi kèm file cài đặt. Trình duyệt chặn tự phát nhạc cho tới khi bạn bấm vào trang một lần — nếu nhạc chưa chạy, bấm nút loa trên thanh đầu trang.</p>
+        </div>
+        <div class="sect">
+          <h4 id="gmH">Nhạc riêng cho trò này</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Nguồn nhạc riêng</label>
+              <select id="gmKind">
+                <option value="none">Không — dùng nhạc nền chung</option>
+                <option value="file">Tải file nhạc lên máy này</option>
+                <option value="url">Lấy theo đường dẫn</option>
+              </select></div>
+            <div class="fld" id="gmFileWrap" hidden><label>File nhạc</label>
+              <div class="mrow" style="justify-content:flex-start">
+                <button class="tb" id="gmPick" type="button">Chọn file nhạc</button>
+                <button class="tb" id="gmClear" type="button">Xoá nhạc</button>
+              </div>
+              <input type="file" id="gmFile" accept="audio/*" hidden></div>
+            <div class="fld" id="gmUrlWrap" hidden><label>Đường dẫn file nhạc</label>
+              <input id="gmUrl" placeholder="nhac/long-quay.mp3"></div>
+            <div class="fld"><label>Âm lượng — <b id="gmVolL">40%</b></label><input id="gmVol" type="range" min="0" max="100"></div>
+          </div>
+          <p class="sumline" id="sumGMus"></p>
+          <p class="msg">Nhạc này nổi lên khi người dẫn bấm <b>SẴN SÀNG</b> lúc mở trò, thay cho nhạc nền chung. Trò nào để "Không" thì giữ nguyên nhạc chung.</p>
         </div>
       </div>
 
@@ -925,6 +1011,11 @@ const GAMES = [
   {id:"bingo", n:"Quay số ngẫu nhiên",  d:"Gọi số bingo trong khoảng tuỳ chọn, không cần quà"},
 ];
 const GID = GAMES.map(g => g.id);
+const SLUG = {slot:"quay-so", wheel:"vong-quay", lixi:"bao-li-xi", hailoc:"hai-loc", name:"rut-tham", bingo:"bingo"};
+const BY_SLUG = {}; for(const k in SLUG) BY_SLUG[SLUG[k]] = k;
+const HGREET = ["Chúc Mừng Năm Mới","An Khang Thịnh Vượng","Vạn Sự Như Ý","Tấn Tài Tấn Lộc",
+  "Phúc Lộc Thọ Toàn","Mã Đáo Thành Công","Xuân Sang Phú Quý","Cung Chúc Tân Xuân",
+  "Gia Đình Hạnh Phúc","Năm Mới Thắng Lợi Mới"];
 
 /* ===================== LƯU TRỮ ===================== */
 const K_IDX="lucky-proj-idx", P_PRE="lucky-proj-", K_GAME="lucky-game-v2",
@@ -1021,16 +1112,23 @@ function projRename(id, name){ const m = projMeta(id); if(m){ m.name = name || m
 })();
 
 let GAME = localStorage.getItem(K_GAME); if(GID.indexOf(GAME) < 0) GAME = "slot";
+let VIEW = "home", BASE = "", readyG = new Set(), greetT = 0, greetI = 0;
 /* Tuỳ chọn của máy này (âm thanh, nhạc, hiệu ứng) — không nằm trong dự án */
 const K_PREF = "lucky-pref-v1";
 function defPref(){
+  const gm = {}; GID.forEach(g => gm[g] = {kind:"none", url:"", fileName:"", vol:40});
   return {snd:{on:false, vol:45, style:"tick", win:true, winVol:60},
           mus:{kind:"none", url:"", fileName:"", vol:30, auto:true, duck:true},
+          gmus:gm,
           dsp:{fx:true, petals:"vua", drum:true, speed:"vua", cele:true}};
 }
 let PREF = (() => {
   const d = defPref(), v = get(K_PREF);
-  if(v){ for(const k in d) v[k] = Object.assign({}, d[k], v[k] || {}); return v; }
+  if(v){
+    for(const k in d) v[k] = Object.assign({}, d[k], v[k] || {});
+    GID.forEach(g => v.gmus[g] = Object.assign({kind:"none",url:"",fileName:"",vol:40}, v.gmus[g] || {}));
+    return v;
+  }
   d.snd.on = localStorage.getItem(K_SND) === "1";       // chuyển từ bản cũ
   d.dsp.fx = localStorage.getItem(K_FX) !== "0";
   d.dsp.cele = localStorage.getItem(K_CELE) !== "0";
@@ -1162,48 +1260,64 @@ async function idbGet(k){ try{ const d = await idb(); return new Promise(res => 
   q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }catch(e){ return null; } }
 async function idbDel(k){ try{ const d = await idb(); d.transaction("f","readwrite").objectStore("f").delete(k); }catch(e){} }
 
-let bgm = null, bgmUrl = null, bgmWanted = false, bgmArmed = false;
-const musOn = () => PREF.mus.kind !== "none";
-function bgmEl(){ if(!bgm){ bgm = new Audio(); bgm.loop = true; bgm.preload = "auto"; } return bgm; }
-async function musicLoad(){
-  const m = PREF.mus, a = bgmEl();
-  if(bgmUrl){ URL.revokeObjectURL(bgmUrl); bgmUrl = null; }
-  if(m.kind === "url" && m.url) a.src = m.url;
-  else if(m.kind === "file"){
-    const blob = await idbGet("bgm");
-    if(blob){ bgmUrl = URL.createObjectURL(blob); a.src = bgmUrl; }
-    else { a.pause(); a.removeAttribute("src"); }
-  } else { a.pause(); a.removeAttribute("src"); }
-  a.volume = Math.min(1, m.vol/100);
-  updMusBtn();
-}
+let AU = null, auUrl = null, auCur = null, musWanted = false, musArmed = false;
+const cfgOf = w => w === "main" ? PREF.mus : (PREF.gmus[w] || {kind:"none", vol:40});
+const idbKey = w => w === "main" ? "bgm" : "bgm-" + w;
+const musOn = () => PREF.mus.kind !== "none" || GID.some(g => PREF.gmus[g].kind !== "none");
+function auEl(){ if(!AU){ AU = new Audio(); AU.loop = true; AU.preload = "auto"; } return AU; }
 function musicVol(mul){
-  if(!bgm) return;
-  bgm.volume = Math.max(0, Math.min(1, (PREF.mus.vol/100) * mul));
+  if(!AU) return;
+  const c = cfgOf(auCur || "main");
+  AU.volume = Math.max(0, Math.min(1, ((c.vol || 30)/100) * mul));
 }
-async function musicPlay(){
-  if(!musOn()) return false;
-  const a = bgmEl();
-  if(!a.src) await musicLoad();
-  if(!a.src) return false;
-  try{ await a.play(); bgmWanted = true; updMusBtn(); return true; }
-  catch(e){ bgmWanted = true; armFirstGesture(); updMusBtn(); return false; }
+async function playTrack(w){
+  const c = cfgOf(w);
+  if(c.kind === "none") return false;
+  const a = auEl();
+  if(auCur !== w){
+    if(auUrl){ URL.revokeObjectURL(auUrl); auUrl = null; }
+    if(c.kind === "url"){ if(!c.url) return false; a.src = c.url; }
+    else {
+      const blob = await idbGet(idbKey(w));
+      if(!blob) return false;
+      auUrl = URL.createObjectURL(blob); a.src = auUrl;
+    }
+    auCur = w;
+  }
+  a.volume = Math.min(1, (c.vol || 30)/100);
+  try{ await a.play(); }catch(e){ armFirstGesture(); }
+  musWanted = true; updMusBtn(); return true;
 }
-function musicPause(){ if(bgm) bgm.pause(); bgmWanted = false; updMusBtn(); }
+/* trò nào có nhạc riêng và đã bấm Sẵn sàng thì dùng nhạc đó, không thì giữ nhạc chung */
+function desiredTrack(){
+  if(VIEW !== "home" && readyG.has(VIEW) && cfgOf(VIEW).kind !== "none") return VIEW;
+  return "main";
+}
+async function syncMusic(force){
+  const w = desiredTrack();
+  if(!force && auCur === w && AU && !AU.paused) return;
+  if(cfgOf(w).kind === "none"){
+    if(w === "main" && auCur && auCur !== "main" && AU && !AU.paused) return;   // không có nhạc chung thì để yên
+    if(w === "main"){ musicPause(); }
+    return;
+  }
+  await playTrack(w);
+}
+function musicPause(){ if(AU) AU.pause(); musWanted = false; updMusBtn(); }
 function armFirstGesture(){
-  if(bgmArmed) return; bgmArmed = true;
-  const go = () => { if(bgmWanted && bgm) bgm.play().then(updMusBtn).catch(()=>{});
-    removeEventListener("pointerdown", go); removeEventListener("keydown", go); bgmArmed = false; };
-  addEventListener("pointerdown", go, {once:false}); addEventListener("keydown", go, {once:false});
+  if(musArmed) return; musArmed = true;
+  const go = () => { if(musWanted && AU) AU.play().then(updMusBtn).catch(()=>{});
+    removeEventListener("pointerdown", go); removeEventListener("keydown", go); musArmed = false; };
+  addEventListener("pointerdown", go); addEventListener("keydown", go);
 }
 function updMusBtn(){
   const b = $("bMus"); if(!b) return;
   b.hidden = !musOn();
-  const playing = bgm && !bgm.paused && !bgm.ended;
+  const playing = AU && !AU.paused && !AU.ended;
   b.classList.toggle("on", !!playing);
   $("mIcOn").style.display = playing ? "" : "none";
   $("mIcOff").style.display = playing ? "none" : "";
-  b.title = playing ? "Tắt nhạc nền" : "Bật nhạc nền";
+  b.title = playing ? "Tắt nhạc" : "Bật nhạc";
 }
 function setBusy(v){ busy = v; if(PREF.mus.duck) musicVol(v ? .28 : 1); }
 
@@ -1267,14 +1381,78 @@ function checkCfg(g){
   return "";
 }
 
+/* ===================== ĐỊNH TUYẾN ===================== */
+function readRoute(){
+  const path = location.pathname.replace(/\/+$/, "");
+  const parts = path.split("/");
+  const last = decodeURIComponent(parts[parts.length-1] || "");
+  if(BY_SLUG[last]){ BASE = parts.slice(0,-1).join(""), BASE = parts.slice(0,-1).join("/"); return BY_SLUG[last]; }
+  BASE = /\.html?$/i.test(last) ? parts.slice(0,-1).join("/") : path;
+  const h = (location.hash || "").replace(/^#\/?/, "");
+  if(BY_SLUG[h]) return BY_SLUG[h];
+  return "home";
+}
+function setUrl(v){
+  const slug = v === "home" ? "" : SLUG[v];
+  try{ history.pushState({v}, "", (BASE || "") + "/" + slug); }
+  catch(e){ try{ location.hash = slug ? "#" + slug : ""; }catch(e2){} }
+}
+function go(v, push){
+  if(busy) return;
+  VIEW = v;
+  if(v !== "home"){ GAME = v; localStorage.setItem(K_GAME, v); selRound = 1;
+    const c = CFG.g[v];
+    if(c && c.rounds){ for(let i=1;i<=c.rounds;i++) if(!(RES[v].rounds||{})[i]){ selRound = i; break; } }
+    $("wheelSvg").style.transition = "none"; wheelRot = 0;
+  }
+  if(push !== false) setUrl(v);
+  render(); syncMusic();
+}
+addEventListener("popstate", () => { VIEW = readRoute(); if(VIEW !== "home") GAME = VIEW; render(); syncMusic(); });
+
+/* ===================== TRANG CHỦ ===================== */
+function renderHome(){
+  $("vHome").hidden = false;
+  $("homeGrid").innerHTML = GAMES.map(x => {
+    const n = picksOf(x.id).length;
+    return '<button type="button" class="hcard" data-g="'+x.id+'">'
+      + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+IC[x.id]+'</svg>'
+      + '<b>'+x.n+'</b><i>'+x.d+'</i>'
+      + (n ? '<span class="tag">● đã quay '+n+'</span>' : '')
+      + '</button>';
+  }).join("");
+  const tong = units().length;
+  $("homeNote").innerHTML = tong
+    ? 'Dự án <b style="color:var(--gold-hi)">'+esc((projMeta(IDX.cur)||{}).name||"")+'</b> · '+CFG.prizes.length+' giải · '+tong+' suất quà'
+    : 'Chưa có phần quà nào — bấm <b style="color:var(--gold-hi)">Quản trị</b> trên thanh đầu trang để thiết lập.';
+  startGreet();
+}
+function startGreet(){
+  clearInterval(greetT);
+  const el = $("hGreet"); if(!el) return;
+  el.textContent = HGREET[greetI % HGREET.length];
+  greetT = setInterval(() => {
+    if(VIEW !== "home"){ clearInterval(greetT); return; }
+    el.classList.add("out");
+    setTimeout(() => { greetI++; el.textContent = HGREET[greetI % HGREET.length]; el.classList.remove("out"); }, 480);
+  }, 3800);
+}
+$("homeGrid").onclick = e => { const b = e.target.closest(".hcard"); if(b) go(b.dataset.g); };
+$("bHome").onclick = () => go("home");
+$("bReady").onclick = () => { readyG.add(VIEW); $("ready").hidden = true; syncMusic(true); render(); };
+
 /* ===================== RENDER CHUNG ===================== */
 function render(){
-  const g = GAME, nT = tickets(g).length, nU = units().length;
-  document.body.className = document.body.className.replace(/\bm-\w+\b/g,"").trim();
-  document.body.classList.add("m-"+g);
+  document.body.classList.toggle("v-home", VIEW === "home");
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
+  if(VIEW === "home"){ document.body.classList.remove("notready"); renderHome(); updMusBtn(); return; }
+  $("vHome").hidden = true;
+  GAME = VIEW;
+  const g = GAME, nT = tickets(g).length, nU = units().length;
+  document.body.className = document.body.className.replace(/\bm-\w+\b/g,"").trim();
+  document.body.classList.add("m-"+g);
   const tkOn = hasTk(g);
   $("leftL").textContent = g === "bingo" ? "SỐ CHƯA GỌI" : !tkOn ? "SUẤT QUÀ CÒN"
     : isNum(g) ? "SỐ CÒN LẠI" : "TÊN CÒN LẠI";
@@ -1297,6 +1475,15 @@ function render(){
   else if(g==="wheel") renderWheel();
   else if(g==="bingo") renderBingo();
   else renderEnv(g);
+  const need = !readyG.has(g);
+  $("ready").hidden = !need;
+  document.body.classList.toggle("notready", need);
+  if(need){
+    const gm = GAMES.find(x => x.id === g);
+    $("rTitle").textContent = gm.n;
+    $("rNote").textContent = cfgOf(g).kind !== "none"
+      ? "Bấm để bắt đầu — nhạc riêng của trò sẽ nổi lên" : "Bấm để bắt đầu";
+  }
   const showBoard = hasTk(g);
   document.querySelector(".board").hidden = !showBoard;
   if(showBoard) renderBoard();
@@ -1738,7 +1925,7 @@ function readPrizes(){
   }));
 }
 function readTickets(){
-  if(GAME === "name") return $("fNames").value.split("\n").map(s => s.trim()).filter(Boolean);
+  if(admG === "name") return $("fNames").value.split("\n").map(s => s.trim()).filter(Boolean);
   const a = Math.max(0, parseInt($("fFrom").value)||0), b = Math.max(0, parseInt($("fTo").value)||0);
   return b < a ? 0 : b - a + 1;
 }
@@ -1750,15 +1937,15 @@ function updateSums(){
   $("sumPrize").textContent = pr.length + " giải · tổng " + nU + " suất quà"
     + (bytes ? "  ·  ảnh " + (bytes/1048576).toFixed(2) + " MB" + (bytes > 3.2e6 ? "  ⚠ sắp đầy bộ nhớ trình duyệt" : "") : "");
   $("sumPrize").className = "sumline" + (bytes > 3.2e6 ? " bad" : "");
-  $("sumTicket").textContent = GAME === "name" ? (nT + " tên trong danh sách") : (nT + " vé dự thưởng");
+  $("sumTicket").textContent = admG === "name" ? (nT + " tên trong danh sách") : (nT + " vé dự thưởng");
   const el = $("sumGame"); el.classList.remove("bad");
-  if(GAME === "slot" || GAME === "name"){
+  if(admG === "slot" || admG === "name"){
     const r = Math.max(1, parseInt(($("fRounds")||{}).value)||1), per = Math.max(1, parseInt(($("fPer")||{}).value)||1);
     const need = r*per;
     el.textContent = r + " lượt × " + per + " = " + need + " suất sẽ phát";
     if(need > nT || need > nU){ el.classList.add("bad");
       el.textContent += "  ⚠ vượt quá " + (need>nT ? nT+" vé" : nU+" suất quà"); }
-  } else if(GAME === "bingo"){
+  } else if(admG === "bingo"){
     const a = Math.max(0, parseInt(($("fbFrom")||{}).value)||0), bb = Math.max(0, parseInt(($("fbTo")||{}).value)||0);
     const lo = Math.min(a,bb), hi = Math.max(a,bb);
     el.textContent = (hi - lo + 1) + " số trong khoảng " + lo + " – " + hi
@@ -1767,12 +1954,12 @@ function updateSums(){
     const tkOn = $("fTk") && $("fTk").value === "1";
     el.textContent = "Mỗi lần trao 1 suất quà" + (tkOn ? " · có quay số dự thưởng trước" : " · quay thẳng ra quà");
   }
-  const hasRes = picksOf(GAME).length > 0;
+  const hasRes = picksOf(admG).length > 0;
   $("sumIO").textContent = hasRes ? "⚠ Lưu cài đặt sẽ xoá kết quả đã quay của trò đang chọn." : "";
   $("sumIO").className = "sumline" + (hasRes ? " bad" : "");
 }
 function gameFields(){
-  const g = GAME, c = CFG.g[g];
+  const g = admG, c = CFG.g[g];
   if(g === "bingo")
     return '<div class="fld"><label>Số nhỏ nhất</label><input id="fbFrom" type="number" min="0" max="99999" value="'+c.from+'"></div>'
       + '<div class="fld"><label>Số lớn nhất</label><input id="fbTo" type="number" min="0" max="99999" value="'+c.to+'"></div>'
@@ -1793,14 +1980,60 @@ function gameFields(){
     + '<div class="fld"><label>Số bao lì xì</label><input value="bằng số suất quà" disabled></div>'
     + '<div class="fld"><label>&nbsp;</label><p class="note">Thứ tự quà trong các bao được xáo một lần, giữ nguyên tới khi đổi danh sách giải.</p></div>';
 }
-let sTab = "proj";
+let sTab = "proj", admG = "slot";
 function setTab(t){
   sTab = t;
+  $("gpick").hidden = (t !== "game" && t !== "snd");
   [...$("stabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".spane").forEach(e => e.classList.toggle("on", e.dataset.p === t));
 }
 $("stabs").onclick = e => { const b = e.target.closest("button[data-t]"); if(b) setTab(b.dataset.t); };
+$("gSel").onchange = e => { admG = e.target.value; fillGamePane(); };
+$("gOpen").onclick = () => { $("sModal").removeAttribute("open"); go(admG); };
+$("gmKind").addEventListener("change", e => {
+  $("gmFileWrap").hidden = e.target.value !== "file"; $("gmUrlWrap").hidden = e.target.value !== "url"; });
+$("gmPick").onclick = () => $("gmFile").click();
+$("gmFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  if(f.size > 40*1024*1024){ alertBar("File nhạc nặng quá 40 MB."); return; }
+  $("sumGMus").textContent = "Đang lưu nhạc…";
+  const ok = await idbPut(idbKey(admG), f);
+  if(!ok){ $("sumGMus").textContent = "Không lưu được file nhạc."; return; }
+  PREF.gmus[admG].kind = "file"; PREF.gmus[admG].fileName = f.name; savePref();
+  $("gmKind").value = "file"; $("gmFileWrap").hidden = false; $("gmUrlWrap").hidden = true;
+  if(auCur === admG) auCur = null;
+  $("sumGMus").textContent = "Đã lưu: " + f.name + " (" + (f.size/1048576).toFixed(1) + " MB)";
+};
+$("gmClear").onclick = async () => {
+  await idbDel(idbKey(admG));
+  if(auCur === admG){ musicPause(); auCur = null; }
+  PREF.gmus[admG].fileName = ""; PREF.gmus[admG].kind = "none"; savePref();
+  $("gmKind").value = "none"; $("gmFileWrap").hidden = true;
+  $("sumGMus").textContent = "Đã xoá nhạc riêng của trò này.";
+};
 
+function fillGameMus(){
+  const c = PREF.gmus[admG] || {kind:"none",url:"",fileName:"",vol:40};
+  const gm = GAMES.find(x => x.id === admG);
+  $("gmH").textContent = "Nhạc riêng cho trò: " + gm.n;
+  $("gmKind").value = c.kind; $("gmUrl").value = c.url || ""; $("gmVol").value = c.vol;
+  $("gmVolL").textContent = c.vol + "%";
+  $("gmFileWrap").hidden = c.kind !== "file"; $("gmUrlWrap").hidden = c.kind !== "url";
+  $("sumGMus").textContent = c.kind === "file" ? (c.fileName ? "Đang dùng: " + c.fileName : "Chưa chọn file nhạc nào.")
+    : c.kind === "url" ? (c.url ? "Đang dùng đường dẫn ở trên." : "Chưa nhập đường dẫn.")
+    : "Trò này dùng chung nhạc nền của trang.";
+}
+function fillGamePane(){
+  $("gSel").value = admG;
+  const gm = GAMES.find(x => x.id === admG);
+  $("secGameH").textContent = "Cách quay — " + gm.n;
+  $("secTicket").hidden = (admG === "bingo");
+  $("secTicketH").textContent = admG === "name" ? "Danh sách người tham gia" : "Dải số dự thưởng";
+  $("numFields").hidden = admG === "name"; $("nameFields").hidden = admG !== "name";
+  $("gameFields").innerHTML = gameFields();
+  fillGameMus();
+  updateSums();
+}
 function fillPrefs(){
   const a = PREF.snd, m = PREF.mus, d = PREF.dsp;
   $("aOn").value = a.on ? "1" : "0"; $("aVol").value = a.vol; $("aVolL").textContent = a.vol + "%";
@@ -1823,19 +2056,21 @@ function readPrefs(){
   m.auto = $("mAuto").value === "1"; m.duck = $("mDuck").value === "1";
   d.fx = $("dFx").value === "1"; d.petals = $("dPet").value; d.drum = $("dDrum").value === "1";
   d.speed = $("dSpeed").value; d.cele = $("dCele").value === "1";
+  const gc = PREF.gmus[admG];
+  if(gc){ gc.kind = $("gmKind").value; gc.url = $("gmUrl").value.trim(); gc.vol = +$("gmVol").value; }
   savePref();
   setSound(a.on); setFx(d.fx); celeOn = d.cele;
   applyDisplay();
-  if(m.kind !== kindBefore || m.url !== urlBefore){ musicPause(); musicLoad(); }
-  else musicVol(1);
+  if(m.kind !== kindBefore || m.url !== urlBefore){ auCur = null; musicPause(); }
+  musicVol(1); syncMusic();
   updMusBtn();
 }
 function openSet(tab){
   if(busy) return;
   draft = clone(CFG);
-  const g = GAME, gm = GAMES.find(x => x.id === g);
-  $("sTitle").textContent = "Quản trị trang · " + gm.n;
-  $("secGameH").textContent = "Cách quay — " + gm.n;
+  admG = (VIEW !== "home" && GID.indexOf(VIEW) >= 0) ? VIEW : (GID.indexOf(admG) >= 0 ? admG : "slot");
+  $("sTitle").textContent = "Quản trị trang";
+  $("gSel").innerHTML = GAMES.map(x => '<option value="'+x.id+'">'+x.n+'</option>').join("");
   fillPrefs();
   setTab(tab || sTab);
   $("fProj").value = (projMeta(IDX.cur)||{}).name || "";
@@ -1843,16 +2078,13 @@ function openSet(tab){
   $("sumProj").className = "sumline";
   $("pDel").classList.remove("armed"); $("pDel").textContent = "Xoá dự án";
   $("fTitle").value = CFG.title; $("fSub").value = CFG.sub;
-  $("secTicket").hidden = (g === "bingo");
-  $("secTicketH").textContent = g === "name" ? "Danh sách người tham gia" : "Dải số dự thưởng";
-  $("numFields").hidden = g === "name"; $("nameFields").hidden = g !== "name";
   $("fFrom").value = CFG.from; $("fTo").value = CFG.to; $("fNames").value = CFG.names.join("\n");
-  $("gameFields").innerHTML = gameFields();
+  fillGamePane();
   drawPrizeRows();
   $("sModal").setAttribute("open","");
 }
 function saveSet(){
-  const g = GAME;
+  const g = admG;
   const before = JSON.stringify([CFG.prizes, CFG.from, CFG.to, CFG.names, CFG.g[g]]);
   const prizeBefore = JSON.stringify(CFG.prizes);
   CFG.title = $("fTitle").value.trim() || "XUÂN ĐINH MÙI 2027";
@@ -1884,7 +2116,6 @@ function saveSet(){
   alertBar("Đã lưu dự án <b>" + esc((projMeta(IDX.cur)||{}).name || "") + "</b>.", 3500);
 }
 $("bSet").onclick = () => openSet("proj");
-$("bGear").onclick = () => openSet("game");
 $("sCancel").onclick = () => $("sModal").removeAttribute("open");
 $("sSave").onclick = saveSet;
 $("pSel").onchange = e => { if(busy){ e.target.value = IDX.cur; return; } projOpen(e.target.value); render(); };
@@ -1912,9 +2143,9 @@ $("pDel").onclick = e => {
 };
 $("sModal").onclick = e => { if(e.target.id === "sModal") $("sModal").removeAttribute("open"); };
 /* các nút trong thẻ Âm thanh / Hiển thị */
-["aVol","aWinVol","mVol"].forEach(id => $(id).addEventListener("input", e => {
+["aVol","aWinVol","mVol","gmVol"].forEach(id => $(id).addEventListener("input", e => {
   $(id + "L").textContent = e.target.value + "%";
-  if(id === "mVol" && bgm) bgm.volume = Math.min(1, e.target.value/100);
+  if((id === "mVol" && auCur === "main") || (id === "gmVol" && auCur === admG)) if(AU) AU.volume = Math.min(1, e.target.value/100);
 }));
 $("mKind").addEventListener("change", e => {
   $("mFileWrap").hidden = e.target.value !== "file";
@@ -1937,17 +2168,16 @@ $("mFile").onchange = async e => {
   if(!ok){ $("sumMus").textContent = "Không lưu được file nhạc vào trình duyệt."; return; }
   PREF.mus.kind = "file"; PREF.mus.fileName = f.name; savePref();
   $("mKind").value = "file"; $("mFileWrap").hidden = false; $("mUrlWrap").hidden = true;
-  await musicLoad();
+  if(auCur === "main") auCur = null;
   $("sumMus").textContent = "Đã lưu: " + f.name + " (" + (f.size/1048576).toFixed(1) + " MB). Bấm nút Nhạc nền trên thanh đầu trang để nghe.";
 };
 $("mClear").onclick = async () => {
-  await idbDel("bgm"); musicPause();
+  await idbDel("bgm"); musicPause(); auCur = null;
   PREF.mus.fileName = ""; PREF.mus.kind = "none"; savePref();
   $("mKind").value = "none"; $("mFileWrap").hidden = true;
-  await musicLoad();
   $("sumMus").textContent = "Đã xoá nhạc nền khỏi trình duyệt.";
 };
-$("bMus").onclick = () => { (bgm && !bgm.paused) ? musicPause() : musicPlay(); };
+$("bMus").onclick = () => { (AU && !AU.paused) ? musicPause() : syncMusic(true); };
 
 $("bAddPrize").onclick = () => { draft.prizes = readPrizes(); draft.prizes.push({name:"",tier:"Giải an ủi",qty:1,info:[]}); drawPrizeRows();
   const rows = $("prizeRows").children; if(rows.length) rows[rows.length-1].querySelector(".pn").focus(); };
@@ -2014,12 +2244,8 @@ $("fFile").onchange = e => {
 
 /* ===================== TƯƠNG TÁC ===================== */
 $("menu").onclick = e => {
-  const b = e.target.closest(".gcard"); if(!b || busy || b.dataset.g === GAME) return;
-  GAME = b.dataset.g; localStorage.setItem(K_GAME, GAME); selRound = 1;
-  const c = CFG.g[GAME];
-  if(c && c.rounds){ for(let i=1;i<=c.rounds;i++) if(!(RES[GAME].rounds||{})[i]){ selRound = i; break; } }
-  $("wheelSvg").style.transition = "none"; wheelRot = 0;
-  render();
+  const b = e.target.closest(".gcard"); if(!b || busy || b.dataset.g === VIEW) return;
+  go(b.dataset.g);
 };
 $("list").onclick = e => { const b = e.target.closest(".item[data-r]"); if(!b || busy) return;
   selRound = +b.dataset.r; render(); };
@@ -2073,6 +2299,10 @@ addEventListener("keydown", e => {
     if(e.code==="Space"||e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); celeHide(); } return; }
   if($("sModal").hasAttribute("open")){ if(e.key==="Escape") $("sModal").removeAttribute("open"); return; }
   if($("modal").hasAttribute("open")){ if(e.key==="Escape") $("modal").removeAttribute("open"); return; }
+  if(!$("ready").hidden){
+    if(e.code==="Space"||e.key==="Enter"){ e.preventDefault(); $("bReady").click(); }
+    return;
+  }
   if(e.code==="Space"||e.key==="Enter"){ e.preventDefault(); draw(); return; }
   if(busy) return;
   if(GAME==="slot"||GAME==="name"){
@@ -2212,11 +2442,14 @@ function probeFps(){
 
 /* ===================== KHỞI ĐỘNG ===================== */
 fit(); setSound(sound); setFx(fxOn); applyDisplay();
-musicLoad().then(() => { if(PREF.mus.auto && musOn()) musicPlay(); });
+VIEW = readRoute();
+if(VIEW !== "home") GAME = VIEW;
 if(CFG.g[GAME] && CFG.g[GAME].rounds){
   for(let i=1;i<=CFG.g[GAME].rounds;i++) if(!(RES[GAME].rounds||{})[i]){ selRound = i; break; }
 }
 render();
+if(PREF.mus.auto) syncMusic();
+updMusBtn();
 setTimeout(probeFps, 2500);
 </script>
 </body>
