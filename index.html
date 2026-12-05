@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 03:29 UTC -->
+<!-- build: 2026-12-05 03:54 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -2090,7 +2090,15 @@ function setTab(t){
   document.querySelectorAll(".spane").forEach(e => e.classList.toggle("on", e.dataset.p === t));
 }
 $("stabs").onclick = e => { const b = e.target.closest("button[data-t]"); if(b) setTab(b.dataset.t); };
-$("gSel").onchange = e => { admG = e.target.value; fillGamePane(); };
+$("gSel").onchange = e => {
+  const prev = admG, resBefore = JSON.stringify(CFG.g[prev]);
+  commitGame(prev);                              /* giữ lại thứ vừa chỉnh của trò cũ */
+  if(JSON.stringify(CFG.g[prev]) !== resBefore){ /* đổi cách quay thì kết quả cũ của trò đó không còn đúng */
+    RES[prev] = defRes()[prev]; saveRes(); if(prev === GAME) selRound = 1;
+    saveCfg();
+  }
+  admG = e.target.value; fillGamePane();
+};
 $("gOpen").onclick = () => { $("sModal").removeAttribute("open"); go(admG); };
 $("gmKind").addEventListener("change", e => {
   $("gmFileWrap").hidden = e.target.value !== "file"; $("gmUrlWrap").hidden = e.target.value !== "url"; });
@@ -2318,8 +2326,8 @@ $("syPush").onclick = async () => {
   if(!PREF.sync.key){ syMsg("Hãy dán khoá đẩy trước đã."); return; }
   syBusy = true; $("syPush").disabled = true;
   try{
-    readPrefs();                       /* lấy nốt thay đổi đang gõ dở trong các thẻ khác */
-    if(draft) { CFG = clone(draft); saveCfg(); }
+    readPrefs(); commitGame(admG);     /* gom nốt thứ đang gõ dở ở các thẻ khác */
+    saveCfg();
     const rev = await srvPush(syMsg);
     syMsg("Xong. Mọi máy mở trang từ giờ sẽ nhận bản " + new Date(rev).toLocaleString("vi-VN") + ".");
     fillPrefs(); fillGameMus(); await fillSync();
@@ -2366,6 +2374,23 @@ function openSet(tab){
   drawPrizeRows();
   $("sModal").setAttribute("open","");
 }
+/* Ghi lại cài đặt riêng của một trò (cách quay + nhạc riêng) từ các ô đang hiện trên màn hình.
+   Dùng cả khi bấm LƯU lẫn khi đổi trò trong ô chọn, để không mất thứ vừa chỉnh. */
+function commitGame(g){
+  if((g === "slot" || g === "name") && $("fRounds")){
+    CFG.g[g].rounds = Math.max(1, Math.min(500, parseInt($("fRounds").value)||1));
+    CFG.g[g].per = Math.max(1, Math.min(30, parseInt($("fPer").value)||1));
+  } else if(g === "bingo" && $("fbFrom")){
+    const a = Math.max(0, parseInt($("fbFrom").value)||0), bb = Math.max(0, parseInt($("fbTo").value)||0);
+    CFG.g.bingo.from = Math.min(a,bb); CFG.g.bingo.to = Math.max(a,bb);
+    CFG.g.bingo.repeat = $("fbRep").value === "1";
+  } else if($("fTk")) CFG.g[g].tk = $("fTk").value === "1";
+  const gc = PREF.gmus[g];
+  if(gc && $("gmKind")){
+    gc.kind = $("gmKind").value; gc.url = $("gmUrl").value.trim(); gc.vol = +$("gmVol").value;
+    savePref();
+  }
+}
 function saveSet(){
   const g = admG;
   const before = JSON.stringify([CFG.prizes, CFG.from, CFG.to, CFG.names, CFG.g[g]]);
@@ -2377,14 +2402,7 @@ function saveSet(){
   if(g === "name") CFG.names = $("fNames").value.split("\n").map(s => s.trim()).filter(Boolean);
   else { CFG.from = Math.max(0, parseInt($("fFrom").value)||0);
     CFG.to = Math.max(0, parseInt($("fTo").value)||0); }
-  if(g === "slot" || g === "name"){
-    CFG.g[g].rounds = Math.max(1, Math.min(500, parseInt($("fRounds").value)||1));
-    CFG.g[g].per = Math.max(1, Math.min(30, parseInt($("fPer").value)||1));
-  } else if(g === "bingo"){
-    const a = Math.max(0, parseInt($("fbFrom").value)||0), bb = Math.max(0, parseInt($("fbTo").value)||0);
-    CFG.g.bingo.from = Math.min(a,bb); CFG.g.bingo.to = Math.max(a,bb);
-    CFG.g.bingo.repeat = $("fbRep").value === "1";
-  } else if($("fTk")) CFG.g[g].tk = $("fTk").value === "1";
+  commitGame(g);
   const after = JSON.stringify([CFG.prizes, CFG.from, CFG.to, CFG.names, CFG.g[g]]);
   const prizeChanged = JSON.stringify(CFG.prizes) !== prizeBefore;
   if(before !== after){
