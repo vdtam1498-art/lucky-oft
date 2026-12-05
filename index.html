@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 01:19 UTC -->
+<!-- build: 2026-12-05 01:41 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -50,7 +50,8 @@ svg{display:block}
   width:min(104vh,104vw);aspect-ratio:1;translate:-50% -50%;
   color:var(--gold);opacity:.13;will-change:transform;animation:spin 60s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-body.nofx .drum,body.lowfx .drum{animation:none;will-change:auto}
+body.nofx .drum,body.lowfx .drum,body.nodrum .drum{animation:none;will-change:auto}
+body.nodrum .drum{opacity:.07}
 
 /* ---------- LỚP 3: đèn lồng, hoa đào/mai, câu đối ---------- */
 .decor{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -156,8 +157,15 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 <style>
 /* ---------- THANH TRÊN ---------- */
 .topbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:11px;align-items:center;
-  justify-content:space-between;padding:9px 18px;background:linear-gradient(180deg,#1E0101 0%,rgba(30,1,1,.95) 100%);
-  border-bottom:1px solid rgba(245,200,76,.38);box-shadow:0 1px 0 rgba(245,200,76,.14)}
+  justify-content:space-between;padding:9px 18px;
+  background:linear-gradient(180deg,rgba(26,1,1,.78) 0%,rgba(30,1,1,.58) 62%,rgba(30,1,1,.26) 100%);
+  border-bottom:1px solid rgba(245,200,76,.3)}
+/* chữ trên thanh trong suốt vẫn phải đọc rõ khi hoạ tiết nền chạy phía sau */
+.topbar .brand b,.topbar .stat b,.topbar .stat span{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.topbar .tb{backdrop-filter:none;background:rgba(40,3,3,.55)}
+.topbar .tb.on{background:linear-gradient(170deg,var(--gold-hi),var(--gold))}
+.topbar .stat{background:rgba(40,3,3,.5)}
+.projwrap select{background:rgba(28,1,1,.85)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand .sealmini{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
   background:linear-gradient(160deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));color:#4A0404;
@@ -504,7 +512,18 @@ body.show .envHint{font-size:clamp(11px,1.5vh,14px);margin-top:6px}
 .msg{font-size:12px;color:var(--mute);margin:0}
 
 /* ---------- BẢNG CÀI ĐẶT ---------- */
-.sbox{width:min(1000px,100%)}
+.sbox{width:min(1020px,100%)}
+.stabs{display:flex;gap:5px;flex-wrap:wrap;padding:4px;border-radius:12px;background:rgba(0,0,0,.35);
+  border:1px solid rgba(245,200,76,.22)}
+.stabs button{flex:1 1 auto;padding:8px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--mute);
+  white-space:nowrap;transition:all .2s var(--ease)}
+.stabs button:hover{color:var(--gold-hi)}
+.stabs button.on{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;font-weight:800}
+.spane{display:none;flex-direction:column;gap:14px}
+.spane.on{display:flex}
+.fld input[type=range]{padding:0;height:26px;accent-color:var(--gold);background:none;border:0}
+.fld label b{color:var(--gold-hi)}
+@media (max-width:640px){.stabs button{flex:1 1 40%;font-size:12px;padding:8px 9px}}
 .sbody{overflow:auto;padding-right:4px;display:flex;flex-direction:column;gap:16px}
 .sect{border:1px solid rgba(245,200,76,.26);border-radius:12px;padding:13px 14px;background:rgba(255,243,184,.04)}
 .sect>h4{margin:0 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -569,7 +588,8 @@ body.nofx .sun,body.lowfx .sun{animation:none}
     <div class="stat"><b id="given">0</b><span>SUẤT ĐÃ PHÁT</span></div>
   </div>
   <div class="tools">
-    <button class="tb" id="bSet" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6 1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.35.4.64.73.83.3.17.63.26.97.26H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.4-1.51 1z"/></svg><span>Cài đặt</span></button>
+    <button class="tb" id="bSet" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6 1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.35.4.64.73.83.3.17.63.26.97.26H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.4-1.51 1z"/></svg><span>Quản trị</span></button>
+    <button class="tb" id="bMus" type="button" hidden title="Bật nhạc nền"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="mIcOff" d="m3 3 18 18" stroke-width="2.2"/><path id="mIcOn" d="M0 0"/></svg><span>Nhạc nền</span></button>
     <button class="tb" id="bSound" aria-pressed="false" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sOn" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/><path id="sOff" d="m22 9-6 6m0-6 6 6"/></svg><span id="sTxt">Âm thanh</span></button>
     <button class="tb on" id="bFx" aria-pressed="true" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>Hiệu ứng</span></button>
     <button class="tb" id="bShow" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Trình chiếu</span></button>
@@ -663,67 +683,165 @@ body.nofx .sun,body.lowfx .sun{animation:none}
  </aside>
 </main>
 
-<div class="modal" id="sModal" role="dialog" aria-modal="true" aria-label="Cài đặt">
+<div class="modal" id="sModal" role="dialog" aria-modal="true" aria-label="Quản trị trang">
   <div class="mbox sbox">
-    <h3 id="sTitle">Cài đặt</h3>
+    <h3 id="sTitle">Quản trị trang</h3>
+    <div class="stabs" id="stabs">
+      <button type="button" data-t="proj">Dự án</button>
+      <button type="button" data-t="prize">Giải thưởng</button>
+      <button type="button" data-t="game">Trò chơi</button>
+      <button type="button" data-t="snd">Âm thanh</button>
+      <button type="button" data-t="dsp">Hiển thị</button>
+    </div>
     <div class="sbody">
-      <div class="sect">
-        <h4>Dự án</h4>
-        <div class="fgrid">
-          <div class="fld"><label>Tên dự án</label><input id="fProj" maxlength="60" placeholder="Ví dụ: Tất niên Đinh Mùi 2027"></div>
-          <div class="fld"><label>&nbsp;</label>
-            <div class="mrow" style="justify-content:flex-start">
-              <button class="tb" id="pNew" type="button">+ Dự án mới</button>
-              <button class="tb" id="pCopy" type="button">Nhân bản</button>
-              <button class="tb armedable" id="pDel" type="button">Xoá dự án</button>
-            </div></div>
+
+      <div class="spane" data-p="proj">
+        <div class="sect">
+          <h4>Dự án</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Tên dự án</label><input id="fProj" maxlength="60" placeholder="Ví dụ: Tất niên Đinh Mùi 2027"></div>
+            <div class="fld"><label>&nbsp;</label>
+              <div class="mrow" style="justify-content:flex-start">
+                <button class="tb" id="pNew" type="button">+ Dự án mới</button>
+                <button class="tb" id="pCopy" type="button">Nhân bản</button>
+                <button class="tb" id="pDel" type="button">Xoá dự án</button>
+              </div></div>
+          </div>
+          <p class="sumline" id="sumProj"></p>
         </div>
-        <p class="sumline" id="sumProj"></p>
-      </div>
-      <div class="sect">
-        <h4>Sự kiện</h4>
-        <div class="fgrid">
-          <div class="fld"><label>Tiêu đề lớn</label><input id="fTitle" maxlength="60"></div>
-          <div class="fld"><label>Dòng chữ trong dải lụa</label><input id="fSub" maxlength="90"></div>
+        <div class="sect">
+          <h4>Nhập / xuất cài đặt</h4>
+          <div class="mrow" style="justify-content:flex-start">
+            <button class="tb" id="bCfgOut" type="button">Tải file cài đặt (.json)</button>
+            <button class="tb" id="bCfgIn" type="button">Nạp từ file</button>
+            <input type="file" id="fFile" accept="application/json,.json" hidden>
+          </div>
+          <p class="msg" style="margin-top:8px">Dùng để lưu lại cấu hình hoặc chuyển sang máy khác. Nạp file sẽ ghi đè toàn bộ cài đặt hiện tại. File không kèm nhạc nền.</p>
+          <p class="sumline" id="sumIO"></p>
         </div>
       </div>
-      <div class="sect" id="secTicket">
-        <h4 id="secTicketH">Dải số dự thưởng</h4>
-        <div class="fgrid" id="numFields">
-          <div class="fld"><label>Số bắt đầu</label><input id="fFrom" type="number" min="0" max="99999"></div>
-          <div class="fld"><label>Số kết thúc</label><input id="fTo" type="number" min="0" max="99999"></div>
+
+      <div class="spane" data-p="prize">
+        <div class="sect">
+          <h4>Danh sách giải thưởng — dùng chung cho mọi trò</h4>
+          <div class="phead"><span>Ảnh</span><span>Tên phần quà</span><span>Hạng giải</span><span>Số lượng</span><span>Chi tiết kèm theo</span><span></span></div>
+          <div id="prizeRows"></div>
+          <div class="mrow" style="justify-content:flex-start;margin-top:8px">
+            <button class="tb" id="bAddPrize" type="button">+ Thêm giải</button>
+            <button class="tb" id="bDefPrize" type="button">Nạp danh sách mẫu (19 giải)</button>
+          </div>
+          <p class="sumline" id="sumPrize"></p>
         </div>
-        <div class="fld" id="nameFields" hidden>
-          <label>Danh sách tên — mỗi dòng một người</label>
-          <textarea id="fNames" rows="7" placeholder="Nguyễn Văn A&#10;Trần Thị B&#10;..."></textarea>
+      </div>
+
+      <div class="spane" data-p="game">
+        <div class="sect">
+          <h4>Sự kiện</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Tiêu đề lớn</label><input id="fTitle" maxlength="60"></div>
+            <div class="fld"><label>Dòng chữ trong dải lụa</label><input id="fSub" maxlength="90"></div>
+          </div>
         </div>
-        <p class="sumline" id="sumTicket"></p>
-      </div>
-      <div class="sect" id="secGame">
-        <h4>Cách quay</h4>
-        <div class="fgrid" id="gameFields"></div>
-        <p class="sumline" id="sumGame"></p>
-      </div>
-      <div class="sect">
-        <h4>Danh sách giải thưởng — dùng chung cho mọi trò</h4>
-        <div class="phead"><span>Ảnh</span><span>Tên phần quà</span><span>Hạng giải</span><span>Số lượng</span><span>Chi tiết kèm theo</span><span></span></div>
-        <div id="prizeRows"></div>
-        <div class="mrow" style="justify-content:flex-start;margin-top:8px">
-          <button class="tb" id="bAddPrize" type="button">+ Thêm giải</button>
-          <button class="tb" id="bDefPrize" type="button">Nạp danh sách mẫu (19 giải)</button>
+        <div class="sect" id="secTicket">
+          <h4 id="secTicketH">Dải số dự thưởng</h4>
+          <div class="fgrid" id="numFields">
+            <div class="fld"><label>Số bắt đầu</label><input id="fFrom" type="number" min="0" max="99999"></div>
+            <div class="fld"><label>Số kết thúc</label><input id="fTo" type="number" min="0" max="99999"></div>
+          </div>
+          <div class="fld" id="nameFields" hidden>
+            <label>Danh sách tên — mỗi dòng một người</label>
+            <textarea id="fNames" rows="7" placeholder="Nguyễn Văn A&#10;Trần Thị B&#10;..."></textarea>
+          </div>
+          <p class="sumline" id="sumTicket"></p>
         </div>
-        <p class="sumline" id="sumPrize"></p>
-      </div>
-      <div class="sect">
-        <h4>Nhập / xuất cài đặt</h4>
-        <div class="mrow" style="justify-content:flex-start">
-          <button class="tb" id="bCfgOut" type="button">Tải file cài đặt (.json)</button>
-          <button class="tb" id="bCfgIn" type="button">Nạp từ file</button>
-          <input type="file" id="fFile" accept="application/json,.json" hidden>
+        <div class="sect" id="secGame">
+          <h4 id="secGameH">Cách quay</h4>
+          <div class="fgrid" id="gameFields"></div>
+          <p class="sumline" id="sumGame"></p>
         </div>
-        <p class="msg" style="margin-top:8px">Dùng để lưu lại cấu hình hoặc chuyển sang máy khác. Nạp file sẽ ghi đè toàn bộ cài đặt hiện tại.</p>
-        <p class="sumline" id="sumIO"></p>
       </div>
+
+      <div class="spane" data-p="snd">
+        <div class="sect">
+          <h4>Tiếng quay số</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Tiếng khi quay</label>
+              <select id="aOn"><option value="1">Bật</option><option value="0">Tắt</option></select></div>
+            <div class="fld"><label>Âm lượng — <b id="aVolL">45%</b></label><input id="aVol" type="range" min="0" max="100"></div>
+            <div class="fld"><label>Kiểu tiếng</label>
+              <select id="aSty">
+                <option value="tick">Tích tắc như lồng quay số</option>
+                <option value="drum">Trống dồn</option>
+                <option value="beep">Tiếng điện tử</option>
+              </select></div>
+          </div>
+          <div class="mrow" style="justify-content:flex-start;margin-top:9px">
+            <button class="tb" id="aTest" type="button">Nghe thử tiếng quay</button>
+          </div>
+        </div>
+        <div class="sect">
+          <h4>Nhạc mừng khi trúng giải</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Nhạc mừng</label>
+              <select id="aWin"><option value="1">Bật</option><option value="0">Tắt</option></select></div>
+            <div class="fld"><label>Âm lượng — <b id="aWinVolL">60%</b></label><input id="aWinVol" type="range" min="0" max="100"></div>
+          </div>
+          <div class="mrow" style="justify-content:flex-start;margin-top:9px">
+            <button class="tb" id="aWinTest" type="button">Nghe thử nhạc mừng</button>
+          </div>
+        </div>
+        <div class="sect">
+          <h4>Nhạc nền cho cả trang</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Nguồn nhạc</label>
+              <select id="mKind">
+                <option value="none">Không dùng nhạc nền</option>
+                <option value="file">Tải file nhạc lên máy này</option>
+                <option value="url">Lấy theo đường dẫn</option>
+              </select></div>
+            <div class="fld" id="mFileWrap"><label>File nhạc (mp3, m4a, ogg, wav)</label>
+              <div class="mrow" style="justify-content:flex-start">
+                <button class="tb" id="mPick" type="button">Chọn file nhạc</button>
+                <button class="tb" id="mClear" type="button">Xoá nhạc</button>
+              </div>
+              <input type="file" id="mFile" accept="audio/*" hidden></div>
+            <div class="fld" id="mUrlWrap" hidden><label>Đường dẫn file nhạc</label>
+              <input id="mUrl" placeholder="nhac/xuan.mp3 hoặc https://..."></div>
+            <div class="fld"><label>Âm lượng nhạc nền — <b id="mVolL">30%</b></label><input id="mVol" type="range" min="0" max="100"></div>
+            <div class="fld"><label>Tự phát khi mở trang</label>
+              <select id="mAuto"><option value="1">Có</option><option value="0">Không</option></select></div>
+            <div class="fld"><label>Hạ nhạc nền khi đang quay</label>
+              <select id="mDuck"><option value="1">Có — nghe rõ tiếng quay hơn</option><option value="0">Không</option></select></div>
+          </div>
+          <p class="sumline" id="sumMus"></p>
+          <p class="msg">Nhạc tải lên được lưu ngay trong trình duyệt của máy này, không đẩy lên máy chủ và không đi kèm file cài đặt. Trình duyệt chặn tự phát nhạc cho tới khi bạn bấm vào trang một lần — nếu nhạc chưa chạy, bấm nút loa trên thanh đầu trang.</p>
+        </div>
+      </div>
+
+      <div class="spane" data-p="dsp">
+        <div class="sect">
+          <h4>Hiệu ứng nền</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Cánh hoa rơi và pháo giấy</label>
+              <select id="dFx"><option value="1">Bật</option><option value="0">Tắt</option></select></div>
+            <div class="fld"><label>Mật độ cánh hoa</label>
+              <select id="dPet"><option value="it">Ít</option><option value="vua">Vừa</option><option value="nhieu">Nhiều</option></select></div>
+            <div class="fld"><label>Trống đồng xoay phía sau</label>
+              <select id="dDrum"><option value="1">Bật</option><option value="0">Tắt</option></select></div>
+          </div>
+          <p class="msg">Máy chiếu đời cũ chạy không mượt thì tắt bớt ở đây. Trang cũng tự hạ hiệu ứng khi phát hiện máy yếu.</p>
+        </div>
+        <div class="sect">
+          <h4>Khi quay</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Tốc độ quay</label>
+              <select id="dSpeed"><option value="nhanh">Nhanh</option><option value="vua">Vừa</option><option value="cham">Chậm — kịch tính hơn</option></select></div>
+            <div class="fld"><label>Bảng chúc mừng sau mỗi lượt</label>
+              <select id="dCele"><option value="1">Hiện</option><option value="0">Không hiện</option></select></div>
+          </div>
+        </div>
+      </div>
+
     </div>
     <div class="mrow">
       <button class="tb" id="sCancel" type="button">Đóng</button>
@@ -903,9 +1021,28 @@ function projRename(id, name){ const m = projMeta(id); if(m){ m.name = name || m
 })();
 
 let GAME = localStorage.getItem(K_GAME); if(GID.indexOf(GAME) < 0) GAME = "slot";
-let sound = localStorage.getItem(K_SND) === "1";
-let fxOn  = localStorage.getItem(K_FX) !== "0";
-let celeOn = localStorage.getItem(K_CELE) !== "0";
+/* Tuỳ chọn của máy này (âm thanh, nhạc, hiệu ứng) — không nằm trong dự án */
+const K_PREF = "lucky-pref-v1";
+function defPref(){
+  return {snd:{on:false, vol:45, style:"tick", win:true, winVol:60},
+          mus:{kind:"none", url:"", fileName:"", vol:30, auto:true, duck:true},
+          dsp:{fx:true, petals:"vua", drum:true, speed:"vua", cele:true}};
+}
+let PREF = (() => {
+  const d = defPref(), v = get(K_PREF);
+  if(v){ for(const k in d) v[k] = Object.assign({}, d[k], v[k] || {}); return v; }
+  d.snd.on = localStorage.getItem(K_SND) === "1";       // chuyển từ bản cũ
+  d.dsp.fx = localStorage.getItem(K_FX) !== "0";
+  d.dsp.cele = localStorage.getItem(K_CELE) !== "0";
+  return d;
+})();
+const savePref = () => put(K_PREF, PREF);
+let sound = PREF.snd.on;
+let fxOn  = PREF.dsp.fx;
+let celeOn = PREF.dsp.cele;
+const SPEED = {nhanh:.62, vua:1, cham:1.5};
+const PETAL = {it:12, vua:26, nhieu:46};
+const spd = ms => Math.round(ms * (SPEED[PREF.dsp.speed] || 1));
 
 /* ===================== NGẪU NHIÊN ===================== */
 function rnd(n){ const a = new Uint32Array(1), lim = Math.floor(4294967296/n)*n; let x;
@@ -994,10 +1131,81 @@ function tone(f,dur,type,vol){
     o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+dur+.02);
   }catch(e){}
 }
-const tick = () => tone(1250,.035,"square",.045);
-const ding = () => tone(1046,.3,"triangle",.11);
-const fanfare = () => [[523,0],[587,90],[659,180],[784,270],[880,360],[1047,470]]
-  .forEach(([f,d]) => setTimeout(() => tone(f,.45,"triangle",.13), d));
+const sv = () => (PREF.snd.vol || 0) / 100;
+const wv = () => (PREF.snd.winVol || 0) / 100;
+function tick(){
+  const st = PREF.snd.style;
+  if(st === "drum") tone(104, .085, "triangle", .5*sv());
+  else if(st === "beep") tone(880, .04, "sine", .32*sv());
+  else tone(1250, .035, "square", .33*sv());
+}
+const ding = () => { if(PREF.snd.win) tone(1046,.3,"triangle",.5*wv()); };
+function fanfare(){
+  if(!PREF.snd.win) return;
+  [[523,0],[587,90],[659,180],[784,270],[880,360],[1047,470]]
+    .forEach(([f,d]) => setTimeout(() => tone(f,.45,"triangle",.55*wv()), d));
+}
+
+/* ===================== NHẠC NỀN ===================== */
+function idb(){
+  return new Promise((res,rej) => {
+    const r = indexedDB.open("lucky-media", 1);
+    r.onupgradeneeded = () => { if(!r.result.objectStoreNames.contains("f")) r.result.createObjectStore("f"); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function idbPut(k,v){ try{ const d = await idb(); return new Promise((res,rej) => {
+  const t = d.transaction("f","readwrite"); t.objectStore("f").put(v,k);
+  t.oncomplete = () => res(true); t.onerror = () => rej(t.error); }); }catch(e){ return false; } }
+async function idbGet(k){ try{ const d = await idb(); return new Promise(res => {
+  const t = d.transaction("f","readonly"), q = t.objectStore("f").get(k);
+  q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }catch(e){ return null; } }
+async function idbDel(k){ try{ const d = await idb(); d.transaction("f","readwrite").objectStore("f").delete(k); }catch(e){} }
+
+let bgm = null, bgmUrl = null, bgmWanted = false, bgmArmed = false;
+const musOn = () => PREF.mus.kind !== "none";
+function bgmEl(){ if(!bgm){ bgm = new Audio(); bgm.loop = true; bgm.preload = "auto"; } return bgm; }
+async function musicLoad(){
+  const m = PREF.mus, a = bgmEl();
+  if(bgmUrl){ URL.revokeObjectURL(bgmUrl); bgmUrl = null; }
+  if(m.kind === "url" && m.url) a.src = m.url;
+  else if(m.kind === "file"){
+    const blob = await idbGet("bgm");
+    if(blob){ bgmUrl = URL.createObjectURL(blob); a.src = bgmUrl; }
+    else { a.pause(); a.removeAttribute("src"); }
+  } else { a.pause(); a.removeAttribute("src"); }
+  a.volume = Math.min(1, m.vol/100);
+  updMusBtn();
+}
+function musicVol(mul){
+  if(!bgm) return;
+  bgm.volume = Math.max(0, Math.min(1, (PREF.mus.vol/100) * mul));
+}
+async function musicPlay(){
+  if(!musOn()) return false;
+  const a = bgmEl();
+  if(!a.src) await musicLoad();
+  if(!a.src) return false;
+  try{ await a.play(); bgmWanted = true; updMusBtn(); return true; }
+  catch(e){ bgmWanted = true; armFirstGesture(); updMusBtn(); return false; }
+}
+function musicPause(){ if(bgm) bgm.pause(); bgmWanted = false; updMusBtn(); }
+function armFirstGesture(){
+  if(bgmArmed) return; bgmArmed = true;
+  const go = () => { if(bgmWanted && bgm) bgm.play().then(updMusBtn).catch(()=>{});
+    removeEventListener("pointerdown", go); removeEventListener("keydown", go); bgmArmed = false; };
+  addEventListener("pointerdown", go, {once:false}); addEventListener("keydown", go, {once:false});
+}
+function updMusBtn(){
+  const b = $("bMus"); if(!b) return;
+  b.hidden = !musOn();
+  const playing = bgm && !bgm.paused && !bgm.ended;
+  b.classList.toggle("on", !!playing);
+  $("mIcOn").style.display = playing ? "" : "none";
+  $("mIcOff").style.display = playing ? "none" : "";
+  b.title = playing ? "Tắt nhạc nền" : "Bật nhạc nền";
+}
+function setBusy(v){ busy = v; if(PREF.mus.duck) musicVol(v ? .28 : 1); }
 
 /* ===================== Ô QUAY ===================== */
 const STEPS = 26;
@@ -1182,7 +1390,7 @@ function drawSlot(){
   RES[g].rounds[selRound] = {ts:pt, us:pu}; saveRes();
   const face = freeT(g).concat(pt);                 // tính trước khi bật chế độ giấu
   live = {g, ht:new Set(pt), hu:new Set(pu)};
-  busy = true; render();
+  setBusy(true); render();
   $("pgrid").innerHTML = pt.map(() =>
     '<div class="pcard hid'+(nameMode?" nm":"")+'"><div class="slot"><div class="strip"></div></div>'
     + '<div class="pbody"><span class="tier"><i></i>&nbsp;</span><div class="nm">&nbsp;</div><div class="sub">&nbsp;</div></div></div>').join("");
@@ -1190,13 +1398,13 @@ function drawSlot(){
   const step = Math.max(380, 900 - c.per*55);
   cards.forEach((card,i) => {
     const slot = card.firstElementChild, p = prizeOfUid(pu[i]);
-    spin(slot, pt[i], face, reduce ? 0 : 2200 + i*step, () => {
+    spin(slot, pt[i], face, reduce ? 0 : spd(2200 + i*step), () => {
       slot.classList.add("land"); ding();
       card.outerHTML = cardHTML(pt[i],p,nameMode);
       if(live){ live.ht.delete(pt[i]); live.hu.delete(pu[i]); }
       render();                                      // giờ mới cho số này sáng ở bảng dưới
       burst($("pgrid").children[i], p.tier === "Giải Nhất" ? 150 : 60);
-      if(i === cards.length-1){ fanfare(); setTimeout(() => { live = null; busy = false; render();
+      if(i === cards.length-1){ fanfare(); setTimeout(() => { live = null; setBusy(false); render();
         celeShow(pt, "Lượt " + r + " — " + c.per + " suất quà"); }, 860); }
     });
   });
@@ -1236,10 +1444,10 @@ function drawBingo(){
   const n = pool[rnd(pool.length)];
   RES[g].calls.push(n); saveRes();
   live = {g, ht:new Set([n]), hu:new Set()};
-  busy = true; render();
-  spin($("bingoSlot"), n, all, reduce ? 0 : 2600, () => {
+  setBusy(true); render();
+  spin($("bingoSlot"), n, all, reduce ? 0 : spd(2600), () => {
     $("bingoSlot").classList.add("land"); fanfare(); burst($("bingoSlot"), 150);
-    setTimeout(() => { live = null; busy = false; render();
+    setTimeout(() => { live = null; setBusy(false); render();
       $("bingoSlot").classList.remove("land"); }, 620);
   });
 }
@@ -1309,11 +1517,11 @@ function drawWheel(){
   const uid = us[rnd(us.length)], tk = withTk ? ts[rnd(ts.length)] : null;
   RES[g].picks.push(withTk ? {t:tk, u:uid} : {u:uid}); saveRes();
   live = {g, ht:new Set(withTk ? [tk] : []), hu:new Set([uid])};
-  busy = true; render(); buildWheel(before);
+  setBusy(true); render(); buildWheel(before);
   const pi = units()[uid];
   const sl = wheelSlices.find(s => s.pi === pi) || wheelSlices[0]
     || {mid:0, a0:-90, a1:270, pi};
-  const dur = reduce ? 0 : 4200;
+  const dur = reduce ? 0 : spd(4200);
   const target = 360*7 + (-90 - sl.mid);
   wheelRot = target;
   const sv = $("wheelSvg");
@@ -1327,19 +1535,19 @@ function drawWheel(){
     if(!withTk){
       $("wheelOut").innerHTML = prizeCardHTML(pz);
       fanfare(); burst($("wheelOut"), 150);
-      setTimeout(() => { live = null; busy = false; render(); celeShow([], pz.tier, pz); }, 700);
+      setTimeout(() => { live = null; setBusy(false); render(); celeShow([], pz.tier, pz); }, 700);
       return;
     }
     $("wheelOut").innerHTML = '<div class="pcard hid"><div class="slot"><div class="strip"></div></div>'
       + '<div class="pbody"><span class="tier"><i></i>&nbsp;</span><div class="nm">&nbsp;</div><div class="sub">&nbsp;</div></div></div>';
     const card = $("wheelOut").firstElementChild;
     const face = freeT(g).concat([tk]);
-    spin(card.firstElementChild, tk, face, reduce ? 0 : 2000, () => {
+    spin(card.firstElementChild, tk, face, reduce ? 0 : spd(2000), () => {
       card.firstElementChild.classList.add("land");
       card.innerHTML = cardHTML(tk, pz, false).replace(/^<div class="pcard[^"]*">|<\/div>$/g,"");
       card.classList.remove("hid");
       fanfare(); burst(card, 140);
-      setTimeout(() => { live = null; busy = false; render(); celeShow([tk], pz.tier + " — " + pz.name, pz); }, 820);
+      setTimeout(() => { live = null; setBusy(false); render(); celeShow([tk], pz.tier + " — " + pz.name, pz); }, 820);
     });
   }, dur + 420);
 }
@@ -1441,7 +1649,7 @@ function drawEnvTicket(){
   const ts = freeT(g);
   if(!ts.length || RES[g].opened.length >= RES[g].order.length) return;
   const tk = ts[rnd(ts.length)];
-  busy = true; render();
+  setBusy(true); render();
   const box = g === "hailoc" ? $("treeHint") : $("envHint");
   box.innerHTML = '<div class="slot" style="width:min(240px,70vw);height:72px;margin:0 auto"><div class="strip"></div></div>';
   const slot = box.firstElementChild;
@@ -1450,10 +1658,10 @@ function drawEnvTicket(){
   const face = ts.concat([tk]);
   const cell = isNum(g) ? "font-size:46px" : "font-size:22px";
   slot.style.setProperty("--x","");
-  spin(slot, tk, face, reduce ? 0 : 2200, () => {
+  spin(slot, tk, face, reduce ? 0 : spd(2200), () => {
     slot.classList.add("land"); ding(); burst(slot,90);
     RES[g].pending = tk; saveRes();
-    setTimeout(() => { busy = false; render(); }, 650);
+    setTimeout(() => { setBusy(false); render(); }, 650);
   });
   [...slot.querySelectorAll(".cell")].forEach(c => c.style.cssText += ";"+cell);
   const mo = new MutationObserver(() => [...slot.querySelectorAll(".cell")].forEach(c => { if(!c.dataset.f){ c.dataset.f=1; c.style.cssText += ";"+cell; } }));
@@ -1493,7 +1701,7 @@ function celeShow(list, what, prize){
   if(!reduce && fxOn) setTimeout(() => burst(has ? $("celeNums") : $("celePrize"), 180), 180);
 }
 function celeHide(){
-  if($("celeOff").checked){ celeOn = false; localStorage.setItem(K_CELE,"0"); }
+  if($("celeOff").checked){ celeOn = false; PREF.dsp.cele = false; savePref(); }
   $("cele").removeAttribute("open");
 }
 const draw = () => { const g = GAME;
@@ -1585,11 +1793,51 @@ function gameFields(){
     + '<div class="fld"><label>Số bao lì xì</label><input value="bằng số suất quà" disabled></div>'
     + '<div class="fld"><label>&nbsp;</label><p class="note">Thứ tự quà trong các bao được xáo một lần, giữ nguyên tới khi đổi danh sách giải.</p></div>';
 }
-function openSet(){
+let sTab = "proj";
+function setTab(t){
+  sTab = t;
+  [...$("stabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".spane").forEach(e => e.classList.toggle("on", e.dataset.p === t));
+}
+$("stabs").onclick = e => { const b = e.target.closest("button[data-t]"); if(b) setTab(b.dataset.t); };
+
+function fillPrefs(){
+  const a = PREF.snd, m = PREF.mus, d = PREF.dsp;
+  $("aOn").value = a.on ? "1" : "0"; $("aVol").value = a.vol; $("aVolL").textContent = a.vol + "%";
+  $("aSty").value = a.style;
+  $("aWin").value = a.win ? "1" : "0"; $("aWinVol").value = a.winVol; $("aWinVolL").textContent = a.winVol + "%";
+  $("mKind").value = m.kind; $("mUrl").value = m.url; $("mVol").value = m.vol; $("mVolL").textContent = m.vol + "%";
+  $("mAuto").value = m.auto ? "1" : "0"; $("mDuck").value = m.duck ? "1" : "0";
+  $("mFileWrap").hidden = m.kind !== "file"; $("mUrlWrap").hidden = m.kind !== "url";
+  $("sumMus").textContent = m.kind === "file" ? (m.fileName ? "Đang dùng: " + m.fileName : "Chưa chọn file nhạc nào.")
+    : m.kind === "url" ? (m.url ? "Đang dùng đường dẫn ở trên." : "Chưa nhập đường dẫn.") : "Nhạc nền đang tắt.";
+  $("dFx").value = d.fx ? "1" : "0"; $("dPet").value = d.petals; $("dDrum").value = d.drum ? "1" : "0";
+  $("dSpeed").value = d.speed; $("dCele").value = d.cele ? "1" : "0";
+}
+function readPrefs(){
+  const a = PREF.snd, m = PREF.mus, d = PREF.dsp;
+  a.on = $("aOn").value === "1"; a.vol = +$("aVol").value; a.style = $("aSty").value;
+  a.win = $("aWin").value === "1"; a.winVol = +$("aWinVol").value;
+  const kindBefore = m.kind, urlBefore = m.url;
+  m.kind = $("mKind").value; m.url = $("mUrl").value.trim(); m.vol = +$("mVol").value;
+  m.auto = $("mAuto").value === "1"; m.duck = $("mDuck").value === "1";
+  d.fx = $("dFx").value === "1"; d.petals = $("dPet").value; d.drum = $("dDrum").value === "1";
+  d.speed = $("dSpeed").value; d.cele = $("dCele").value === "1";
+  savePref();
+  setSound(a.on); setFx(d.fx); celeOn = d.cele;
+  applyDisplay();
+  if(m.kind !== kindBefore || m.url !== urlBefore){ musicPause(); musicLoad(); }
+  else musicVol(1);
+  updMusBtn();
+}
+function openSet(tab){
   if(busy) return;
   draft = clone(CFG);
   const g = GAME, gm = GAMES.find(x => x.id === g);
-  $("sTitle").textContent = "Cài đặt · " + gm.n;
+  $("sTitle").textContent = "Quản trị trang · " + gm.n;
+  $("secGameH").textContent = "Cách quay — " + gm.n;
+  fillPrefs();
+  setTab(tab || sTab);
   $("fProj").value = (projMeta(IDX.cur)||{}).name || "";
   $("sumProj").textContent = IDX.list.length + " dự án đã lưu · mỗi dự án có danh sách quà và kết quả riêng";
   $("sumProj").className = "sumline";
@@ -1630,11 +1878,13 @@ function saveSet(){
     else RES[g] = dr[g];
     selRound = 1; saveRes();
   }
+  readPrefs();
   projRename(IDX.cur, $("fProj").value.trim());
   saveCfg(); $("sModal").removeAttribute("open"); render();
   alertBar("Đã lưu dự án <b>" + esc((projMeta(IDX.cur)||{}).name || "") + "</b>.", 3500);
 }
-$("bSet").onclick = openSet; $("bGear").onclick = openSet;
+$("bSet").onclick = () => openSet("proj");
+$("bGear").onclick = () => openSet("game");
 $("sCancel").onclick = () => $("sModal").removeAttribute("open");
 $("sSave").onclick = saveSet;
 $("pSel").onchange = e => { if(busy){ e.target.value = IDX.cur; return; } projOpen(e.target.value); render(); };
@@ -1661,6 +1911,44 @@ $("pDel").onclick = e => {
   alertBar("Đã xoá dự án <b>" + esc(nm) + "</b>.", 4000);
 };
 $("sModal").onclick = e => { if(e.target.id === "sModal") $("sModal").removeAttribute("open"); };
+/* các nút trong thẻ Âm thanh / Hiển thị */
+["aVol","aWinVol","mVol"].forEach(id => $(id).addEventListener("input", e => {
+  $(id + "L").textContent = e.target.value + "%";
+  if(id === "mVol" && bgm) bgm.volume = Math.min(1, e.target.value/100);
+}));
+$("mKind").addEventListener("change", e => {
+  $("mFileWrap").hidden = e.target.value !== "file";
+  $("mUrlWrap").hidden = e.target.value !== "url";
+});
+$("aTest").onclick = () => { const keep = sound; sound = true;
+  PREF.snd.on = true; PREF.snd.vol = +$("aVol").value; PREF.snd.style = $("aSty").value;
+  let t = 70; for(let i=0;i<14;i++){ setTimeout(tick, t*i*1.12); }
+  setTimeout(() => { sound = keep; PREF.snd.on = $("aOn").value === "1"; }, 1600); };
+$("aWinTest").onclick = () => { const keep = sound; sound = true;
+  PREF.snd.on = true; PREF.snd.win = true; PREF.snd.winVol = +$("aWinVol").value;
+  fanfare(); setTimeout(() => { sound = keep; PREF.snd.on = $("aOn").value === "1";
+    PREF.snd.win = $("aWin").value === "1"; }, 1400); };
+$("mPick").onclick = () => $("mFile").click();
+$("mFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  if(f.size > 40*1024*1024){ alertBar("File nhạc nặng quá 40 MB, hãy dùng file nhỏ hơn hoặc nén lại."); return; }
+  $("sumMus").textContent = "Đang lưu nhạc…";
+  const ok = await idbPut("bgm", f);
+  if(!ok){ $("sumMus").textContent = "Không lưu được file nhạc vào trình duyệt."; return; }
+  PREF.mus.kind = "file"; PREF.mus.fileName = f.name; savePref();
+  $("mKind").value = "file"; $("mFileWrap").hidden = false; $("mUrlWrap").hidden = true;
+  await musicLoad();
+  $("sumMus").textContent = "Đã lưu: " + f.name + " (" + (f.size/1048576).toFixed(1) + " MB). Bấm nút Nhạc nền trên thanh đầu trang để nghe.";
+};
+$("mClear").onclick = async () => {
+  await idbDel("bgm"); musicPause();
+  PREF.mus.fileName = ""; PREF.mus.kind = "none"; savePref();
+  $("mKind").value = "none"; $("mFileWrap").hidden = true;
+  await musicLoad();
+  $("sumMus").textContent = "Đã xoá nhạc nền khỏi trình duyệt.";
+};
+$("bMus").onclick = () => { (bgm && !bgm.paused) ? musicPause() : musicPlay(); };
+
 $("bAddPrize").onclick = () => { draft.prizes = readPrizes(); draft.prizes.push({name:"",tier:"Giải an ủi",qty:1,info:[]}); drawPrizeRows();
   const rows = $("prizeRows").children; if(rows.length) rows[rows.length-1].querySelector(".pn").focus(); };
 $("bDefPrize").onclick = () => { draft.prizes = clone(DEF_PRIZES); drawPrizeRows(); };
@@ -1766,14 +2054,14 @@ $("bReset").onclick = e => {
 $("bShow").onclick = e => { document.body.classList.toggle("show"); e.currentTarget.classList.toggle("on"); };
 $("bFull").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
 function setSound(v){
-  sound = v; localStorage.setItem(K_SND, v?"1":"0");
+  sound = v; PREF.snd.on = v; savePref();
   $("bSound").classList.toggle("on",v); $("bSound").setAttribute("aria-pressed",v);
   $("sOn").style.display = v?"":"none"; $("sOff").style.display = v?"none":"";
   $("sTxt").textContent = v ? "Âm thanh: bật" : "Âm thanh: tắt";
 }
 $("bSound").onclick = () => { setSound(!sound); if(sound) tone(880,.16,"triangle",.1); };
 function setFx(v){
-  fxOn = v; localStorage.setItem(K_FX, v?"1":"0");
+  fxOn = v; PREF.dsp.fx = v; savePref();
   document.body.classList.toggle("nofx", !v);
   $("bFx").classList.toggle("on",v); $("bFx").setAttribute("aria-pressed",v);
   if(v){ if(!raf) raf = requestAnimationFrame(tickFx); } else parts.length = 0;
@@ -1864,8 +2152,14 @@ const cv = $("fx"), cx = cv.getContext("2d");
 let parts = [], petals = [], raf = 0;
 const fit = () => { cv.width = innerWidth; cv.height = innerHeight; makePetals(); };
 function makePetals(){
-  const n = reduce ? 0 : (innerWidth < 760 ? 13 : 26);
+  const base = PETAL[PREF.dsp.petals] !== undefined ? PETAL[PREF.dsp.petals] : 26;
+  const n = reduce ? 0 : Math.round(innerWidth < 760 ? base/2 : base);
   petals = []; for(let i=0;i<n;i++) petals.push(newPetal(true));
+}
+function applyDisplay(){
+  document.body.classList.toggle("nodrum", !PREF.dsp.drum);
+  makePetals();
+  if(fxOn && !raf && !reduce) raf = requestAnimationFrame(tickFx);
 }
 function newPetal(seed){
   const k = rnd(10);
@@ -1917,7 +2211,8 @@ function probeFps(){
 }
 
 /* ===================== KHỞI ĐỘNG ===================== */
-fit(); setSound(sound); setFx(fxOn);
+fit(); setSound(sound); setFx(fxOn); applyDisplay();
+musicLoad().then(() => { if(PREF.mus.auto && musOn()) musicPlay(); });
 if(CFG.g[GAME] && CFG.g[GAME].rounds){
   for(let i=1;i<=CFG.g[GAME].rounds;i++) if(!(RES[GAME].rounds||{})[i]){ selRound = i; break; }
 }
