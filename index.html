@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 04:48 UTC -->
+<!-- build: 2026-12-05 05:54 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -7,12 +7,13 @@
 <title>Bốc thăm trúng thưởng — Xuân Đinh Mùi 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..800,30,1;1,9..144,600..700,30,1&display=swap" rel="stylesheet">
 <style>
-/* Modern Oriental Vietnamese Tet — sơn mài đỏ + vàng kim · Playfair Display / Be Vietnam Pro */
+/* Modern Oriental Vietnamese Tet — sơn mài đỏ + vàng kim · Fraunces / Inter (cùng hệ chữ với metal.oftbyohta.com) */
 :root{
   --crimson-dk:#2B0101;--crimson:#4A0404;--crimson-lt:#7A0909;
   --gold-hi:#FFF3B8;--gold:#F5C84C;--gold-lo:#C68B17;--gold-dp:#8A5D08;
+  --serif:Fraunces,"Iowan Old Style",Georgia,serif;
   --jade:#0F5247;--vermillion:#D91E18;--paper:#FDF6E2;
   --ink:var(--paper);--mute:#D9BE93;
   --r:16px;--ease:cubic-bezier(.2,.7,.3,1);
@@ -20,7 +21,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color:var(--ink);background:var(--crimson-dk);overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
@@ -73,7 +74,7 @@ body.nofx .lantern,body.nofx .branch{animation:none}
 .cauDoi{position:absolute;top:clamp(120px,19vh,230px);width:clamp(46px,3.6vw,62px);padding:16px 6px 20px;
   text-align:center;border-radius:10px;background:linear-gradient(180deg,#B01612,#7F0D0A);
   border:2px solid var(--gold);box-shadow:0 0 0 1px var(--gold-dp) inset,0 14px 34px -14px #000;
-  font-family:"Playfair Display",serif;font-weight:700;color:var(--gold-hi);
+  font-family:var(--serif);font-weight:700;color:var(--gold-hi);
   font-size:clamp(14px,1.25vw,20px);line-height:1.5;writing-mode:vertical-rl;letter-spacing:.14em}
 .cauDoi.l{left:clamp(6px,1.6vw,26px)}
 .cauDoi.r{right:clamp(6px,1.6vw,26px)}
@@ -100,7 +101,7 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
       <g stroke="#7A0909" stroke-width="1.6" opacity=".5" fill="none">
         <ellipse cx="50" cy="78" rx="13" ry="47"/><ellipse cx="50" cy="78" rx="27" ry="47"/></g>
       <ellipse cx="50" cy="78" rx="42" ry="47" fill="none" stroke="#FFD98A" stroke-width="2" opacity=".55"/>
-      <text x="50" y="90" text-anchor="middle" font-family="Playfair Display,serif" font-size="34" font-weight="700" fill="#FFE9A8">福</text>
+      <text x="50" y="90" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#FFE9A8">福</text>
       <rect x="28" y="124" width="44" height="11" rx="3" fill="url(#lgo)"/>
       <g stroke="#F5C84C" stroke-width="2.4" stroke-linecap="round">
         <path d="M38 136v34M46 136v42M54 136v42M62 136v34M50 136v48"/></g>
@@ -179,7 +180,7 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
     filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 }
 @media (max-width:640px){.brand b{font-size:14px}}
-.stats{display:flex;gap:8px}
+
 .stat{min-width:76px;text-align:center;padding:5px 11px;border-radius:11px;
   background:rgba(255,243,184,.07);border:1px solid rgba(245,200,76,.3)}
 .stat b{display:block;font-size:18px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
@@ -197,7 +198,7 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 /* ---------- HERO ---------- */
 .hero{text-align:center;padding:6px 16px 2px;position:relative}
 .badge{width:clamp(76px,7.4vw,102px);margin:0 auto;filter:drop-shadow(0 10px 26px rgba(245,200,76,.4))}
-.title{margin:5px 0 0;font-family:"Playfair Display",serif;font-weight:800;letter-spacing:.055em;
+.title{margin:5px 0 0;font-family:var(--serif);font-weight:800;letter-spacing:.055em;
   font-size:clamp(24px,3.9vw,46px);line-height:1.05;
   background:linear-gradient(180deg,#FFFBE8 6%,var(--gold-hi) 26%,var(--gold) 52%,var(--gold-lo) 74%,#F7DE92 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -211,7 +212,7 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 
 /* ---------- TRANG CHỦ ---------- */
 .homeWrap{max-width:1180px;margin:10px auto 40px;padding:0 20px;text-align:center}
-.greet{font-family:"Playfair Display",serif;font-weight:700;font-style:italic;color:var(--gold-hi);
+.greet{font-family:var(--serif);font-weight:700;font-style:italic;color:var(--gold-hi);
   font-size:clamp(20px,3.2vw,38px);margin:14px auto 22px;min-height:1.3em;text-shadow:0 2px 14px rgba(0,0,0,.6);
   transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .greet.out{opacity:0;transform:translateY(-8px)}
@@ -226,11 +227,12 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .hcard:hover{transform:translateY(-4px);border-color:var(--gold-hi);
   box-shadow:0 0 0 1px var(--gold) inset,0 22px 44px -18px rgba(245,200,76,.45)}
 .hcard .ic{width:44px;height:44px;color:var(--gold-hi)}
-.hcard b{font-family:"Playfair Display",serif;font-size:clamp(17px,1.8vw,22px);font-weight:700;line-height:1.25}
+.hcard b{font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);font-weight:700;line-height:1.25}
 .hcard i{font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.4}
 .hcard .tag{position:absolute;top:10px;right:11px;font-size:10.5px;font-weight:800;color:#8FD6A8}
 .homeNote{margin-top:22px;font-size:12.5px;color:var(--mute)}
-body.v-home .menuWrap,body.v-home .layout,body.v-home .stats{display:none}
+body.v-home .menuWrap,body.v-home .layout{display:none}
+.stats{display:none}   /* không đếm số còn lại / suất đã phát trên thanh đầu trang */
 body:not(.v-home) #vHome{display:none}
 .brand{border:0;background:none;padding:0;cursor:pointer}
 
@@ -264,10 +266,9 @@ body.nofx .readyBox,body.lowfx .readyBox{animation:none}
   border:2px solid var(--gold);opacity:.7}
 .readyBox::before{left:9px;top:9px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
 .readyBox::after{right:9px;bottom:9px;border-left:0;border-top:0;border-radius:0 0 6px 0}
-.readyBox .seal{margin:0;width:clamp(106px,min(13.5vw,19vh),162px)}
-.rTitle{margin:0;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold-hi);text-align:center;
+.readyBox .seal{margin:0;width:clamp(100px,min(11.5vw,17vh),140px)}
+.rTitle{margin:0;font-family:var(--serif);font-weight:700;color:var(--gold-hi);text-align:center;
   font-size:clamp(19px,2.2vw,27px);line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.7)}
-.rNote{margin:0;font-size:12.5px;line-height:1.45;color:var(--mute);text-align:center;max-width:30ch}
 .gpick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;
   background:rgba(245,200,76,.08);border:1px solid rgba(245,200,76,.3)}
 .gpick label{font-size:12px;color:var(--mute)}
@@ -323,7 +324,7 @@ body.ingame .menuWrap{display:none}
   color:var(--gold-hi);background:rgba(255,243,184,.08);border:1px solid rgba(245,200,76,.42);transition:all .2s var(--ease)}
 .gear:hover{background:rgba(255,243,184,.18);border-color:var(--gold)}
 @media (max-width:760px){.gear{padding:8px 14px;font-size:12.5px}.tier{padding:7px 16px}}
-.pname{font-family:"Playfair Display",serif;font-weight:700;line-height:1.16;margin:9px auto 0;max-width:19ch;
+.pname{font-family:var(--serif);font-weight:700;line-height:1.16;margin:9px auto 0;max-width:19ch;
   font-size:clamp(22px,2.7vw,37px);text-wrap:balance;color:var(--gold-hi);text-shadow:0 1px 0 #6B4A09,0 3px 14px rgba(0,0,0,.6)}
 .pmeta{margin-top:9px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
 .pill{padding:4px 13px;border-radius:999px;font-size:12.5px;color:var(--mute);background:rgba(255,243,184,.06);border:1px solid rgba(245,200,76,.25)}
@@ -382,7 +383,7 @@ body.nofx .pcard.k1,body.lowfx .pcard.k1{animation:none}
 .pcard.nm .cell{font-size:clamp(17px,2vw,27px);font-weight:700}
 .pbody{background:var(--paper);color:#4A0404;padding:9px 11px 11px;min-height:clamp(92px,10.5vw,128px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.pbody .nm{font-family:"Playfair Display",serif;font-weight:700;line-height:1.28;font-size:clamp(14px,1.4vw,18.5px);text-wrap:balance}
+.pbody .nm{font-family:var(--serif);font-weight:700;line-height:1.28;font-size:clamp(14px,1.4vw,18.5px);text-wrap:balance}
 .pbody .sub{font-size:11px;color:#8A5D08;line-height:1.35}
 .pcard.hid .pbody{opacity:0}
 .pcard .pbody{transition:opacity .45s var(--ease)}
@@ -395,7 +396,7 @@ body.nofx .pcard.k1,body.lowfx .pcard.k1{animation:none}
 .wheelPin{position:absolute;left:50%;top:-14px;translate:-50% 0;width:52px;z-index:2;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
 .wheelHub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:26%;aspect-ratio:1;border-radius:50%;z-index:2;
-  display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:800;color:#4A0404;font-size:clamp(13px,1.8vw,20px);
+  display:grid;place-items:center;font-family:var(--serif);font-weight:800;color:#4A0404;font-size:clamp(13px,1.8vw,20px);
   background:radial-gradient(circle at 50% 34%,#FFFBE8,var(--gold-hi) 26%,var(--gold) 60%,var(--gold-lo));
   box-shadow:0 0 0 4px #7A5206,0 6px 16px rgba(0,0,0,.6)}
 .lamp{animation:lamp 1.2s steps(1) infinite}
@@ -416,7 +417,7 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
   background:linear-gradient(170deg,#E0342C,#9A1310 60%,#73100D);border:2px solid var(--gold);
   box-shadow:0 7px 16px -7px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,243,184,.4);
   transition:transform .2s var(--ease),filter .2s var(--ease)}
-.env .fu{font-family:"Playfair Display",serif;font-weight:800;color:var(--gold-hi);font-size:clamp(15px,2.2vw,24px);
+.env .fu{font-family:var(--serif);font-weight:800;color:var(--gold-hi);font-size:clamp(15px,2.2vw,24px);
   text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .env::after{content:"";position:absolute;left:8%;right:8%;top:26%;height:2px;background:rgba(245,200,76,.55)}
 .env:hover:not(.opened):not(.off){transform:translateY(-4px) scale(1.05);filter:brightness(1.12)}
@@ -445,7 +446,7 @@ body.show .bingoBox{margin:10px auto 6px;width:min(clamp(160px,36vh,380px),100%)
 body.show .bingoRecent{margin-bottom:4px}
 
 /* ---------- ẤN TRIỆN ---------- */
-.seal{position:relative;width:clamp(128px,13.5vw,162px);aspect-ratio:1;border-radius:50%;margin:4px auto 0;display:grid;place-items:center;
+.seal{position:relative;width:clamp(100px,10.4vw,128px);aspect-ratio:1;border-radius:50%;margin:4px auto 0;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 34%,#FFFBE8 0%,var(--gold-hi) 22%,var(--gold) 52%,var(--gold-lo) 78%,#7A5206 100%);
   box-shadow:0 0 0 4px #7A5206,0 0 0 7px var(--gold),0 14px 0 -2px #6B4A09,0 26px 48px -16px rgba(0,0,0,.85),
     inset 0 -10px 22px rgba(0,0,0,.3),inset 0 8px 18px rgba(255,255,255,.55);
@@ -455,7 +456,7 @@ body.show .bingoRecent{margin-bottom:4px}
 body.nofx .seal,body.lowfx .seal{animation:none}
 .seal .face{width:72%;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;text-align:center;
   background:linear-gradient(170deg,#C9201A,#7F0D0A);box-shadow:inset 0 0 0 2px rgba(255,243,184,.75),inset 0 6px 16px rgba(0,0,0,.5)}
-.seal .face span{font-family:"Playfair Display",serif;font-weight:800;color:var(--gold-hi);font-size:clamp(15px,1.9vw,23px);
+.seal .face span{font-family:var(--serif);font-weight:800;color:var(--gold-hi);font-size:clamp(13px,1.55vw,18.5px);
   letter-spacing:.06em;line-height:1.14;text-shadow:0 2px 6px rgba(0,0,0,.6)}
 .seal::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
   background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.62) 48%,transparent 60%);
@@ -510,7 +511,7 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
 
 /* ---------- ẢNH PHẦN QUÀ ---------- */
 .pimg{width:100%;height:clamp(84px,9.6vw,128px);object-fit:cover;display:block;background:#2B0101;border-bottom:3px solid var(--gold)}
-.pimg.ph{display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:clamp(26px,3.4vw,44px);
+.pimg.ph{display:grid;place-items:center;font-family:var(--serif);font-size:clamp(26px,3.4vw,44px);
   color:rgba(245,200,76,.45);background:linear-gradient(170deg,#5E0707,#300202)}
 .pcard.big .pbody{min-height:92px}
 .env .evimg{display:none;position:absolute;inset:3px 3px 38% 3px;object-fit:cover;border-radius:6px}
@@ -518,7 +519,7 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
 .env.opened .got{position:absolute;left:2px;right:2px;bottom:2px;max-height:36%}
 .lixi .celeimg{display:block;max-height:30vh;max-width:min(360px,80vw);margin:10px auto 0;border-radius:12px;
   border:2px solid var(--gold);box-shadow:0 10px 26px -10px #000}
-.lixi .pzname{margin:11px auto 0;font-family:"Playfair Display",serif;font-weight:700;line-height:1.25;
+.lixi .pzname{margin:11px auto 0;font-family:var(--serif);font-weight:700;line-height:1.25;
   font-size:clamp(19px,3vw,30px);color:#FFF;max-width:24ch;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 
 /* ---------- Ô ẢNH TRONG BẢNG CÀI ĐẶT ---------- */
@@ -562,7 +563,7 @@ body.show .pbody .nm{font-size:clamp(12px,1.75vh,21px)}
 body.show .pbody{min-height:clamp(58px,9vh,120px)}
 body.show .pbody.wimg .btxt{padding:6px 9px}
 body.show .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
-body.show .seal{width:clamp(96px,13vh,170px)}
+body.show .seal{width:clamp(84px,10.6vh,136px)}
 body.show .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
 body.show .wheelBox{width:min(clamp(180px,38vh,430px),100%);margin:7px auto 5px}
 body.show #wheelOut .pcard .slot{height:clamp(42px,7.6vh,88px)}
@@ -581,7 +582,7 @@ body.show .envHint{font-size:clamp(11px,1.5vh,14px);margin-top:6px}
 .mbox{width:min(760px,100%);max-height:90vh;display:flex;flex-direction:column;gap:11px;padding:18px;
   background:linear-gradient(170deg,#4A0404,#2B0101);border:2px solid var(--gold);border-radius:var(--r);
   box-shadow:0 40px 90px -30px #000}
-.mbox h3{margin:0;font-size:16px;color:var(--gold-hi);font-family:"Playfair Display",serif}
+.mbox h3{margin:0;font-size:16px;color:var(--gold-hi);font-family:var(--serif)}
 .mbox textarea{width:100%;resize:vertical;background:#1A0000;color:var(--paper);
   border:1px solid rgba(245,200,76,.3);border-radius:10px;padding:11px;font:12.5px/1.6 ui-monospace,Consolas,monospace}
 .mrow{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
@@ -645,7 +646,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
   box-shadow:0 7px 18px -7px rgba(0,0,0,.8),inset 0 -3px 0 rgba(0,0,0,.14)}
 .lixi .nums b.long{font-size:clamp(14px,2.4vw,24px)}
 .lixi .what{margin-top:8px;font-size:13.5px;color:#FFE9B8;line-height:1.45}
-.lixi .greet{margin:13px 0 4px;font-family:"Playfair Display",serif;font-weight:700;font-style:italic;
+.lixi .greet{margin:13px 0 4px;font-family:var(--serif);font-weight:700;font-style:italic;
   font-size:clamp(21px,3.3vw,33px);color:var(--gold-hi);text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .btn-gold{margin-top:13px;padding:12px 38px;border-radius:12px;font-weight:800;letter-spacing:.09em;color:#4A0404;font-size:15px;
   background:linear-gradient(170deg,#FFFBE8,var(--gold-hi) 32%,var(--gold) 70%,var(--gold-lo));
@@ -755,7 +756,6 @@ body.nofx .sun,body.lowfx .sun{animation:none}
       <div class="readyBox">
         <p class="rTitle" id="rTitle"></p>
         <button class="seal" id="bReady" type="button"><span class="face"><span>SẴN<br>SÀNG</span></span></button>
-        <p class="rNote" id="rNote">Bấm để bắt đầu</p>
       </div>
     </div>
     <button class="seal" id="bDraw" type="button"><span class="face"><span id="bDrawT">QUAY SỐ</span></span></button>
@@ -1615,9 +1615,6 @@ function render(){
   if(need){
     const gm = GAMES.find(x => x.id === g);
     $("rTitle").textContent = gm.n;
-    $("rNote").textContent = cfgOf(g).kind !== "none"
-      ? "Bấm để bắt đầu — nhạc riêng của trò sẽ nổi lên"
-      : (PREF.mus.kind !== "none" ? "Bấm để bắt đầu — nhạc nền chung vẫn chạy" : "Bấm để bắt đầu");
   }
   const showBoard = hasTk(g);
   document.querySelector(".board").hidden = !showBoard;
