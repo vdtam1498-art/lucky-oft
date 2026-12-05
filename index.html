@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 02:55 UTC -->
+<!-- build: 2026-12-05 03:23 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -764,6 +764,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
       <button type="button" data-t="game">Trò chơi</button>
       <button type="button" data-t="snd">Âm thanh</button>
       <button type="button" data-t="dsp">Hiển thị</button>
+      <button type="button" data-t="sync">Đồng bộ</button>
     </div>
     <div class="gpick" id="gpick">
       <label for="gSel">Đang cài đặt cho trò</label>
@@ -874,9 +875,10 @@ body.nofx .sun,body.lowfx .sun{animation:none}
               <select id="mKind">
                 <option value="none">Không dùng nhạc nền</option>
                 <option value="file">Tải file nhạc lên máy này</option>
+                <option value="srv">Nhạc đã để trên máy chủ (mọi máy đều nghe được)</option>
                 <option value="url">Đường dẫn online (YouTube / link file nhạc)</option>
               </select></div>
-            <div class="fld" id="mFileWrap"><label>File nhạc (mp3, m4a, ogg, wav)</label>
+            <div class="fld" id="mFileWrap"><label>File nhạc (mp3, m4a, ogg, wav — không giới hạn dung lượng)</label>
               <div class="mrow" style="justify-content:flex-start">
                 <button class="tb" id="mPick" type="button">Chọn file nhạc</button>
                 <button class="tb" id="mClear" type="button">Xoá nhạc</button>
@@ -901,6 +903,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
               <select id="gmKind">
                 <option value="none">Không — dùng nhạc nền chung</option>
                 <option value="file">Tải file nhạc lên máy này</option>
+                <option value="srv">Nhạc đã để trên máy chủ (mọi máy đều nghe được)</option>
                 <option value="url">Đường dẫn online (YouTube / link file nhạc)</option>
               </select></div>
             <div class="fld" id="gmFileWrap" hidden><label>File nhạc</label>
@@ -952,6 +955,24 @@ body.nofx .sun,body.lowfx .sun{animation:none}
           </div>
           <p class="sumline" id="sumKey"></p>
           <p class="msg" style="margin-bottom:0">Khoá này chỉ để khách dự tiệc không nghịch vào cài đặt giữa chương trình. Nó chạy ngay trong trình duyệt nên người rành kỹ thuật vẫn mở được — đừng dùng mật khẩu bạn đang dùng ở nơi khác. Quên mật khẩu thì xoá dữ liệu trang này trong trình duyệt là mở lại được.</p>
+        </div>
+      </div>
+
+      <div class="spane" data-p="sync">
+        <div class="sect">
+          <h4>Đồng bộ cài đặt cho mọi máy</h4>
+          <p class="sumline" id="syState">Đang kiểm tra máy chủ…</p>
+          <div class="fgrid" id="syBox" hidden>
+            <div class="fld" style="grid-column:1/-1"><label>Khoá đẩy (lấy từ lệnh cài đặt trên máy chủ)</label>
+              <input id="syKey" type="password" autocomplete="off" placeholder="dán khoá đẩy vào đây"></div>
+          </div>
+          <div class="mrow" id="syBtns" style="justify-content:flex-start;margin-top:10px" hidden>
+            <button class="btn-gold" id="syPush" type="button" style="margin-top:0;padding:10px 22px;font-size:13px">ĐẨY CÀI ĐẶT LÊN MÁY CHỦ</button>
+            <button class="tb" id="syPull" type="button">Lấy cài đặt từ máy chủ về</button>
+          </div>
+          <p class="sumline" id="syMsg" style="min-height:18px"></p>
+          <p class="msg">Máy anh setup xong thì bấm <b>ĐẨY CÀI ĐẶT LÊN MÁY CHỦ</b>. Từ đó máy nào mở trang cũng nhận đúng danh sách quà, cài đặt trò và nhạc — kể cả điện thoại khách. Nhạc đang để "Tải file lên máy này" sẽ được đưa lên máy chủ luôn trong lúc đẩy.</p>
+          <p class="msg" style="margin-bottom:0">Kết quả đã quay <b>không</b> đồng bộ — mỗi máy giữ kết quả của riêng mình, để máy chiếu quay không bị máy khác làm loạn. Khoá đẩy chỉ lưu trong trình duyệt máy này, không gửi cho ai khác.</p>
         </div>
       </div>
 
@@ -1147,6 +1168,7 @@ function defPref(){
   return {snd:{on:false, vol:45, style:"tick", win:true, winVol:60},
           mus:{kind:"none", url:"", fileName:"", vol:30, auto:true, duck:true},
           adm:{on:false, h:""},
+          sync:{key:"", rev:0},
           gmus:gm,
           dsp:{fx:true, petals:"vua", drum:true, speed:"vua", cele:true}};
 }
@@ -1156,6 +1178,7 @@ let PREF = (() => {
     for(const k in d) v[k] = Object.assign({}, d[k], v[k] || {});
     GID.forEach(g => v.gmus[g] = Object.assign({kind:"none",url:"",fileName:"",vol:40}, v.gmus[g] || {}));
   v.adm = Object.assign({on:false, h:""}, v.adm || {});
+  v.sync = Object.assign({key:"", rev:0}, v.sync || {});
     return v;
   }
   d.snd.on = localStorage.getItem(K_SND) === "1";       // chuyển từ bản cũ
@@ -1289,6 +1312,7 @@ async function idbGet(k){ try{ const d = await idb(); return new Promise(res => 
   q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); }catch(e){ return null; } }
 async function idbDel(k){ try{ const d = await idb(); d.transaction("f","readwrite").objectStore("f").delete(k); }catch(e){} }
 
+const MBs = n => (n/1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
 let AU = null, auUrl = null, auCur = null, musWanted = false, musArmed = false;
 /* ---- phát nhạc từ YouTube (iframe ẩn) ---- */
 const ytId = u => { if(!u) return "";
@@ -1301,7 +1325,8 @@ function ytBoot(){
   if(document.getElementById("ytapi")) return;
   window.onYouTubeIframeAPIReady = ytMake;
   const sc = document.createElement("script"); sc.id = "ytapi"; sc.src = "https://www.youtube.com/iframe_api";
-  sc.onerror = () => { ytErr = true; };
+  sc.onerror = () => { ytErr = true; ypOn = false; updMusBtn();
+    alertBar("Không tải được trình phát YouTube — máy này có vẻ không vào được mạng YouTube. Hãy dùng file nhạc tải lên thay thế."); };
   document.head.appendChild(sc);
 }
 let ytErr = false;
@@ -1349,7 +1374,8 @@ async function playTrack(w){
   const a = auEl();
   if(auCur !== w){
     if(auUrl){ URL.revokeObjectURL(auUrl); auUrl = null; }
-    if(c.kind === "url"){ if(!c.url) return false; a.src = c.url; }
+    if(c.kind === "srv"){ a.src = "/api/media/" + idbKey(w); }
+    else if(c.kind === "url"){ if(!c.url) return false; a.src = c.url; }
     else {
       const blob = await idbGet(idbKey(w));
       if(!blob) return false;
@@ -1375,7 +1401,7 @@ async function syncMusic(force){
   await playTrack(w);
 }
 function musicPause(){ if(AU) AU.pause(); ytStop(); musWanted = false; updMusBtn(); }
-const musPlaying = () => ypOn || !!(AU && !AU.paused && !AU.ended);
+const musPlaying = () => (ypOn && !ytErr) || !!(AU && !AU.paused && !AU.ended);
 function armFirstGesture(){
   if(musArmed) return; musArmed = true;
   const go = () => { if(musWanted){
@@ -2058,6 +2084,7 @@ function gameFields(){
 let sTab = "proj", admG = "slot";
 function setTab(t){
   sTab = t;
+  if(t === "sync") fillSync();
   $("gpick").hidden = (t !== "game" && t !== "snd");
   [...$("stabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".spane").forEach(e => e.classList.toggle("on", e.dataset.p === t));
@@ -2070,14 +2097,13 @@ $("gmKind").addEventListener("change", e => {
 $("gmPick").onclick = () => $("gmFile").click();
 $("gmFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if(!f) return;
-  if(f.size > 40*1024*1024){ alertBar("File nhạc nặng quá 40 MB."); return; }
-  $("sumGMus").textContent = "Đang lưu nhạc…";
+  $("sumGMus").textContent = "Đang lưu nhạc… (" + MBs(f.size) + ")";
   const ok = await idbPut(idbKey(admG), f);
-  if(!ok){ $("sumGMus").textContent = "Không lưu được file nhạc."; return; }
+  if(!ok){ $("sumGMus").textContent = "Không lưu được — trình duyệt hết chỗ trống. Xoá bớt nhạc cũ hoặc dùng file nhẹ hơn."; return; }
   PREF.gmus[admG].kind = "file"; PREF.gmus[admG].fileName = f.name; savePref();
   $("gmKind").value = "file"; $("gmFileWrap").hidden = false; $("gmUrlWrap").hidden = true;
   if(auCur === admG) auCur = null;
-  $("sumGMus").textContent = "Đã lưu: " + f.name + " (" + (f.size/1048576).toFixed(1) + " MB)";
+  $("sumGMus").textContent = "Đã lưu: " + f.name + " (" + MBs(f.size) + ")";
 };
 $("gmClear").onclick = async () => {
   await idbDel(idbKey(admG));
@@ -2161,6 +2187,95 @@ function readPrefs(){
   musicVol(1); syncMusic();
   updMusBtn();
 }
+/* ===================== ĐỒNG BỘ VỚI MÁY CHỦ ===================== */
+let SRV = {on:false, used:0, media:{}, maxFile:0};
+const MUSW = ["main"].concat(GID);                 /* main + từng trò */
+const trackOf = w => w === "main" ? PREF.mus : PREF.gmus[w];
+
+async function srvState(){
+  try{
+    const r = await fetch("/api/state", {cache:"no-store"});
+    if(!r.ok) throw 0;
+    const j = await r.json();
+    if(typeof j.hasKey !== "boolean") throw 0;
+    SRV = {on:true, used:j.used||0, media:j.media||{}, maxFile:j.maxFile||0};
+  }catch(e){ SRV = {on:false, used:0, media:{}, maxFile:0}; }
+  return SRV.on;
+}
+/* gửi file lên, có báo phần trăm vì file nhạc có thể rất nặng */
+function srvPut(key, blob, onPct){
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    x.open("PUT", "/api/media/" + key);
+    x.setRequestHeader("X-Lucky-Key", PREF.sync.key);
+    x.setRequestHeader("Content-Type", blob.type || "audio/mpeg");
+    x.upload.onprogress = e => { if(e.lengthComputable && onPct) onPct(Math.round(e.loaded/e.total*100)); };
+    x.onload = () => x.status === 200 ? res(JSON.parse(x.responseText || "{}"))
+                                      : rej(new Error(errText(x.status, x.responseText)));
+    x.onerror = () => rej(new Error("mất kết nối tới máy chủ"));
+    x.send(blob);
+  });
+}
+function errText(code, body){
+  let m = ""; try{ m = (JSON.parse(body||"{}").error) || ""; }catch(e){}
+  if(code === 401) return "khoá đẩy không đúng";
+  if(code === 413) return "file vượt quá dung lượng máy chủ cho phép";
+  if(code === 507) return "máy chủ hết dung lượng";
+  return m || ("máy chủ báo lỗi " + code);
+}
+function syncPayload(){
+  const gm = {}; GID.forEach(g => gm[g] = PREF.gmus[g]);
+  return {v:1, cfg:CFG, projName:(projMeta(IDX.cur)||{}).name || "",
+          pref:{snd:PREF.snd, mus:PREF.mus, gmus:gm, dsp:PREF.dsp}};
+}
+async function srvPush(say){
+  if(!PREF.sync.key.trim()) throw new Error("chưa dán khoá đẩy");
+  for(const w of MUSW){
+    const c = trackOf(w); if(!c || c.kind !== "file") continue;
+    const blob = await idbGet(idbKey(w));
+    if(!blob){ continue; }
+    const nm = w === "main" ? "nhạc nền chung" : "nhạc trò " + (GAMES.find(x => x.id === w)||{}).n;
+    say("Đang tải " + nm + " lên máy chủ… 0%");
+    await srvPut(idbKey(w), blob, pct => say("Đang tải " + nm + " lên máy chủ… " + pct + "%"));
+    c.kind = "srv";                      /* từ nay mọi máy lấy từ máy chủ */
+  }
+  say("Đang lưu cài đặt…");
+  const r = await fetch("/api/config", {method:"POST",
+    headers:{"X-Lucky-Key": PREF.sync.key, "Content-Type":"application/json"},
+    body: JSON.stringify(syncPayload())});
+  if(!r.ok) throw new Error(errText(r.status, await r.text()));
+  const j = await r.json();
+  PREF.sync.rev = j.rev || 0; savePref();
+  await srvState();
+  return j.rev;
+}
+function applySrv(j){
+  if(j.cfg){
+    const same = JSON.stringify((CFG||{}).prizes) === JSON.stringify(j.cfg.prizes);
+    CFG = fixCfg(j.cfg); saveCfg();
+    if(!same){ RES = defRes(); saveRes(); selRound = 1; }   /* đổi quà thì kết quả cũ không còn đúng */
+  }
+  if(j.projName) projRename(IDX.cur, j.projName);
+  const q = j.pref || {};
+  if(q.snd) PREF.snd = Object.assign(PREF.snd, q.snd);
+  if(q.mus) PREF.mus = Object.assign(PREF.mus, q.mus);
+  if(q.dsp) PREF.dsp = Object.assign(PREF.dsp, q.dsp);
+  if(q.gmus) GID.forEach(g => { if(q.gmus[g]) PREF.gmus[g] = Object.assign(PREF.gmus[g], q.gmus[g]); });
+  PREF.sync.rev = j.rev || 0; savePref();     /* adm và khoá đẩy giữ nguyên của máy này */
+  setSound(PREF.snd.on); setFx(PREF.dsp.fx); celeOn = PREF.dsp.cele;
+  applyDisplay(); auCur = null; ypId = null;
+}
+async function srvPull(force){
+  try{
+    const r = await fetch("/api/config", {cache:"no-store"});
+    if(!r.ok) return false;
+    const j = await r.json();
+    if(j.empty) return false;
+    if(!force && (j.rev || 0) <= (PREF.sync.rev || 0)) return false;
+    applySrv(j); return true;
+  }catch(e){ return false; }
+}
+
 /* ===================== KHOÁ TRANG QUẢN TRỊ ===================== */
 let admOk = false;          /* mở khoá một lần cho tới khi tải lại trang */
 async function pwHash(t){
@@ -2180,6 +2295,48 @@ async function tryPw(){
   if(h === PREF.adm.h){ admOk = true; $("kModal").removeAttribute("open"); openSet("proj"); }
   else { $("kErr").textContent = "Mật khẩu chưa đúng."; $("kAsk").select(); }
 }
+/* ---- thẻ Đồng bộ ---- */
+const syMsg = t => { $("syMsg").textContent = t; };
+async function fillSync(){
+  $("syKey").value = PREF.sync.key || "";
+  $("syState").textContent = "Đang kiểm tra máy chủ…";
+  const on = await srvState();
+  $("syBox").hidden = !on; $("syBtns").hidden = !on;
+  if(!on){
+    $("syState").innerHTML = "Máy chủ chưa bật tính năng đồng bộ. Cần chạy một lần trên VPS: <b>sudo bash deploy/install-sync.sh</b> trong thư mục kho mã, rồi mở lại trang này.";
+    return;
+  }
+  const mb = n => (n/1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
+  const nf = Object.keys(SRV.media).filter(k => !k.endsWith(".type")).length;
+  $("syState").textContent = "Máy chủ đã sẵn sàng · " + nf + " file nhạc · đã dùng " + mb(SRV.used)
+    + (PREF.sync.rev ? " · máy này đang khớp bản " + new Date(PREF.sync.rev).toLocaleString("vi-VN") : " · máy này chưa đồng bộ lần nào");
+}
+let syBusy = false;
+$("syPush").onclick = async () => {
+  if(syBusy) return;
+  PREF.sync.key = $("syKey").value.trim(); savePref();
+  if(!PREF.sync.key){ syMsg("Hãy dán khoá đẩy trước đã."); return; }
+  syBusy = true; $("syPush").disabled = true;
+  try{
+    readPrefs();                       /* lấy nốt thay đổi đang gõ dở trong các thẻ khác */
+    if(draft) { CFG = clone(draft); saveCfg(); }
+    const rev = await srvPush(syMsg);
+    syMsg("Xong. Mọi máy mở trang từ giờ sẽ nhận bản " + new Date(rev).toLocaleString("vi-VN") + ".");
+    fillPrefs(); fillGameMus(); await fillSync();
+  }catch(e){ syMsg("Chưa đẩy được — " + (e.message || e) + "."); }
+  syBusy = false; $("syPush").disabled = false;
+};
+$("syPull").onclick = async () => {
+  if(syBusy) return;
+  syBusy = true; syMsg("Đang lấy về…");
+  const ok = await srvPull(true);
+  syMsg(ok ? "Đã lấy cài đặt từ máy chủ về máy này." : "Máy chủ chưa có cài đặt nào, hoặc không gọi được.");
+  if(ok){ draft = clone(CFG); fillPrefs(); fillGameMus(); fillGamePane(); drawPrizeRows(); render(); syncMusic(true); }
+  await fillSync();
+  syBusy = false;
+};
+$("syKey").addEventListener("change", e => { PREF.sync.key = e.target.value.trim(); savePref(); });
+
 $("kOk").onclick = tryPw;
 $("kCancel").onclick = () => $("kModal").removeAttribute("open");
 $("kAsk").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); tryPw(); } });
@@ -2292,14 +2449,13 @@ $("aWinTest").onclick = () => { const keep = sound; sound = true;
 $("mPick").onclick = () => $("mFile").click();
 $("mFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if(!f) return;
-  if(f.size > 40*1024*1024){ alertBar("File nhạc nặng quá 40 MB, hãy dùng file nhỏ hơn hoặc nén lại."); return; }
-  $("sumMus").textContent = "Đang lưu nhạc…";
+  $("sumMus").textContent = "Đang lưu nhạc… (" + MBs(f.size) + ")";
   const ok = await idbPut("bgm", f);
-  if(!ok){ $("sumMus").textContent = "Không lưu được file nhạc vào trình duyệt."; return; }
+  if(!ok){ $("sumMus").textContent = "Không lưu được — trình duyệt hết chỗ trống. Xoá bớt nhạc cũ hoặc dùng file nhẹ hơn."; return; }
   PREF.mus.kind = "file"; PREF.mus.fileName = f.name; savePref();
   $("mKind").value = "file"; $("mFileWrap").hidden = false; $("mUrlWrap").hidden = true;
   if(auCur === "main") auCur = null;
-  $("sumMus").textContent = "Đã lưu: " + f.name + " (" + (f.size/1048576).toFixed(1) + " MB). Bấm nút Nhạc nền trên thanh đầu trang để nghe.";
+  $("sumMus").textContent = "Đã lưu: " + f.name + " (" + MBs(f.size) + "). Bấm nút Nhạc nền trên thanh đầu trang để nghe.";
 };
 $("mClear").onclick = async () => {
   await idbDel("bgm"); musicPause(); auCur = null;
@@ -2582,6 +2738,15 @@ render();
 if(PREF.mus.auto) syncMusic();
 updMusBtn();
 setTimeout(probeFps, 2500);
+/* máy chủ có bản cài đặt mới hơn thì nhận về ngay, để máy nào vào cũng giống nhau */
+srvPull(false).then(got => {
+  if(!got) return;
+  if(VIEW !== "home" && CFG.g[GAME] && CFG.g[GAME].rounds){
+    selRound = 1;
+    for(let i=1;i<=CFG.g[GAME].rounds;i++) if(!(RES[GAME].rounds||{})[i]){ selRound = i; break; }
+  }
+  render(); syncMusic(true); updMusBtn();
+});
 </script>
 </body>
 </html>

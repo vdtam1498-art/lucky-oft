@@ -58,3 +58,58 @@ Từ đó, bản nào đẩy lên GitHub sẽ tự lên web sau tối đa 2 phú
 - Kết quả bốc thăm lưu trong trình duyệt của máy đang trình chiếu (localStorage), không lưu trên máy chủ. Tải lại trang không mất kết quả, nhưng mở trên máy khác sẽ là phiên bốc thăm riêng.
 - Danh sách giải nằm trong biến `PRIZES` ở cuối `index.html`.
 - `robots.txt` chặn công cụ tìm kiếm lập chỉ mục trang, vì đây là trang sự kiện nội bộ. Muốn cho Google tìm thấy thì sửa `Disallow: /` thành `Allow: /`.
+
+---
+
+## Đồng bộ cài đặt cho mọi máy (tuỳ chọn)
+
+Mặc định mỗi máy giữ cài đặt riêng trong trình duyệt. Muốn máy nào vào
+`lucky.oftbyohta.com` cũng thấy đúng danh sách quà, cài đặt trò và nhạc mà bạn
+đã setup, hãy cài thêm dịch vụ đồng bộ. **Chỉ cần chạy một lần.**
+
+### Cài
+
+Trên VPS, trong thư mục kho mã (nơi có `update.sh`):
+
+```bash
+cd ~/lucky-oft          # hoặc đường dẫn kho mã trên máy chủ
+git pull
+sudo bash deploy/install-sync.sh
+```
+
+Lệnh in ra **khoá đẩy** ở cuối. Chép khoá đó, mở trang web trên máy bạn dùng để
+setup, vào **Quản trị → Đồng bộ**, dán khoá vào rồi bấm **ĐẨY CÀI ĐẶT LÊN MÁY CHỦ**.
+
+Xem lại khoá: `sudo cat /var/lib/lucky/pushkey`
+
+### Nó làm gì trên máy chủ
+
+| Thành phần | Đường dẫn |
+|---|---|
+| Dữ liệu (cài đặt + nhạc) | `/var/lib/lucky/` |
+| Chương trình | `/usr/local/lib/lucky/lucky_sync.py` |
+| Dịch vụ | `lucky-sync.service`, nghe `127.0.0.1:8099` |
+| Đoạn cấu hình nginx | `/etc/nginx/snippets/lucky-api.conf` |
+| Dòng thêm vào vhost | `include snippets/lucky-api.conf;` |
+
+Script **sao lưu vhost trước khi sửa**, chạy `nginx -t`, và **tự khôi phục bản
+sao lưu nếu nginx báo lỗi** — không có trường hợp nào làm sập trang. Chạy lại
+nhiều lần cũng không sao.
+
+Giới hạn mặc định: 400 MB mỗi file nhạc, tổng 3 GB. Đổi trong
+`/etc/systemd/system/lucky-sync.service` bằng `LUCKY_MAX_FILE` / `LUCKY_MAX_TOTAL`.
+
+### Gỡ
+
+```bash
+sudo bash deploy/uninstall-sync.sh
+```
+
+Trả nginx về như cũ, dữ liệu trong `/var/lib/lucky` vẫn còn.
+
+### Cần biết
+
+- `GET /api/config` công khai — danh sách quà ai cũng đọc được. Trang vốn đã công khai nên điều này không làm lộ thêm gì, nhưng đừng để thông tin nhạy cảm vào tên quà.
+- Ghi dữ liệu thì **bắt buộc có khoá đẩy**. Ai có khoá là sửa được cài đặt trang — giữ kín.
+- **Kết quả đã quay không đồng bộ.** Mỗi máy giữ kết quả riêng, để máy chiếu quay không bị máy khác làm loạn.
+- Nhận cài đặt mới xong, nếu danh sách quà thay đổi thì kết quả cũ trên máy đó bị xoá — vì kết quả cũ không còn khớp với quà mới.
