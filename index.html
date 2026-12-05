@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 06:16 UTC -->
+<!-- build: 2026-12-05 06:39 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -230,7 +230,6 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .hcard b{font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);font-weight:700;line-height:1.25}
 .hcard i{font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.4}
 .hcard .tag{position:absolute;top:10px;right:11px;font-size:10.5px;font-weight:800;color:#8FD6A8}
-.homeNote{margin-top:22px;font-size:12.5px;color:var(--mute)}
 body.v-home .menuWrap,body.v-home .layout{display:none}
 .stats{display:none}   /* không đếm số còn lại / suất đã phát trên thanh đầu trang */
 body:not(.v-home) #vHome{display:none}
@@ -386,6 +385,16 @@ body.nofx .pcard.k1,body.lowfx .pcard.k1{animation:none}
 .pbody .nm{font-family:var(--serif);font-weight:700;line-height:1.28;font-size:clamp(14px,1.4vw,18.5px);text-wrap:balance}
 .pbody .sub{font-size:11px;color:#8A5D08;line-height:1.35}
 .pcard.hid .pbody{opacity:0}
+/* Đang quay thì phần quà bị giấu, nếu để nguyên sẽ chừa một mảng trống lớn dưới con số.
+   Cho ô số phủ kín thẻ trong lúc quay — không đổi kích thước thẻ nên không bị giật layout. */
+.pcard.hid .slot,body.show .pcard.hid .slot{position:absolute;inset:0;height:auto;border-radius:12px;border-bottom:0;z-index:2}
+/* ô số rời khỏi dòng chảy nên phải bù lại đúng chiều cao nó vốn chiếm, thẻ mới không co giật */
+.pcard.hid,.pcard.blank{min-height:calc(clamp(80px,8.4vw,106px) + clamp(92px,10.5vw,128px))}
+body.show .pcard.hid,body.show .pcard.blank{min-height:calc(clamp(50px,11.4vh,132px) + clamp(58px,9vh,120px))}
+.pcard.hid .cell{font-size:clamp(52px,7.2vw,96px)}
+.pcard.hid.nm .cell{font-size:clamp(19px,2.4vw,34px)}
+body.show .pcard.hid .cell{font-size:clamp(40px,12vh,132px)}
+body.show .pcard.hid.nm .cell{font-size:clamp(16px,4vh,44px)}
 .pcard .pbody{transition:opacity .45s var(--ease)}
 .pcard.blank{border-style:dashed;border-color:rgba(245,200,76,.28)}
 .pcard.blank .pbody{background:rgba(253,246,226,.08);color:rgba(245,200,76,.3);min-height:78px}
@@ -578,7 +587,11 @@ body.show .title{font-size:clamp(20px,2.9vh,34px)}
 body.show .layout{grid-template-columns:1fr;padding:10px 14px;max-width:none}
 body.show .stage{min-height:calc(100vh - 128px);display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:10px 14px 12px}
 body.show .pname,body.show .hint{max-width:min(24ch,92vw)}
+/* các khung nội dung là flex item của .stage (align-items:center) nên bị co về vừa nội dung;
+   phải cho giãn hết bề ngang, nếu không lưới thẻ quà sẽ hẹp và chữ số tràn ra ngoài */
+body.show #vSlot,body.show #vWheel,body.show #vEnv,body.show #vTree,body.show #vBingo{width:100%}
 body.show .pgrid,body.show .envWrap{width:100%}
+body.show .pgrid{max-width:min(1500px,96vw);margin-inline:auto}
 body.show .hint{display:none}
 body.show.m-slot .pname{font-size:clamp(17px,2.5vh,30px);margin-top:7px}
 body.show .pgrid{gap:clamp(8px,1.3vh,13px);margin:clamp(9px,1.6vh,20px) 0}
@@ -728,7 +741,6 @@ body.nofx .sun,body.lowfx .sun{animation:none}
   <div class="homeWrap">
     <p class="greet" id="hGreet"></p>
     <div class="homeGrid" id="homeGrid"></div>
-    <p class="homeNote" id="homeNote"></p>
   </div>
 </section>
 
@@ -1584,10 +1596,6 @@ function renderHome(){
       + (n ? '<span class="tag">● đã quay '+n+'</span>' : '')
       + '</button>';
   }).join("");
-  const tong = units().length;
-  $("homeNote").innerHTML = tong
-    ? 'Dự án <b style="color:var(--gold-hi)">'+esc((projMeta(IDX.cur)||{}).name||"")+'</b> · '+CFG.prizes.length+' giải · '+tong+' suất quà'
-    : 'Chưa có phần quà nào — bấm <b style="color:var(--gold-hi)">Quản trị</b> trên thanh đầu trang để thiết lập.';
   startGreet();
 }
 function startGreet(){
