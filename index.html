@@ -1811,28 +1811,57 @@ function viNumber(n){
   const th = Math.floor(n/1000), r = n%1000;
   return vi100(th) + " nghìn" + (r ? " " + vi1000(r, true) : "");
 }
-function speakNumber(t){
-  if(!VOICE_OK || !voiceOn) return;
-  const str = String(t).trim();
+/* File giọng riêng: audio/<số>.mp3 (hoặc .wav .m4a .ogg). Không có file -> đọc bằng giọng máy. */
+const AUD_EXT = ["mp3","wav","m4a","ogg"], AUD_FOUND = {};
+let curAud = null;
+function stopVoice(){
+  if(curAud){ try{ curAud.pause(); }catch(e){} curAud = null; }
+  if(VOICE_OK) speechSynthesis.cancel();
+}
+function tryAudio(names, i, done){
+  if(i >= names.length) return done(false);
+  const key = names[i];
+  if(AUD_FOUND[key] === false) return tryAudio(names, i+1, done);
+  const a = new Audio(AUD_FOUND[key] || key);
+  a.onerror = () => { if(curAud !== a) return; AUD_FOUND[key] = false; tryAudio(names, i+1, done); };
+  a.onplaying = () => { AUD_FOUND[key] = key; };
+  curAud = a;
+  const pr = a.play();
+  if(pr && pr.catch) pr.catch(() => { if(a.error) return; });
+}
+function audioNames(str){
+  const k = [str]; const n = String(parseInt(str, 10));
+  if(/^\d+$/.test(str) && n !== str) k.push(n);
+  const out = [];
+  k.forEach(x => AUD_EXT.forEach(e => out.push("audio/" + encodeURIComponent(x) + "." + e)));
+  return out;
+}
+function speakTTS(str){
+  if(!VOICE_OK) return;
   let say;
   if(/^\d{1,5}$/.test(str)){
     say = "Số " + viNumber(parseInt(str, 10)) + ".";
     if(str.length > 1) say += " " + str.split("").map(d => VD[+d]).join(", ") + ".";
   } else say = "Số " + str + ".";
   try{
-    speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(say);
     u.lang = "vi-VN"; if(viVoice) u.voice = viVoice;
     u.rate = .88; u.pitch = 1.05; u.volume = 1;
     speechSynthesis.speak(u);
   }catch(e){}
 }
+function speakNumber(t){
+  if(!voiceOn) return;
+  const str = String(t).trim();
+  stopVoice();
+  tryAudio(audioNames(str), 0, ok => { if(!ok) speakTTS(str); });
+}
 function syncVoiceBtn(){
   const b = $("bVoice"); if(!b) return;
-  b.hidden = !VOICE_OK || VIEW !== "bingo";
+  b.hidden = VIEW !== "bingo";
   b.classList.toggle("on", voiceOn); b.setAttribute("aria-pressed", String(voiceOn));
   b.querySelector("span").textContent = voiceOn ? "Trợ lý đọc số: bật" : "Trợ lý đọc số: tắt";
-  if(VOICE_OK && VIEW !== "bingo") speechSynthesis.cancel();
+  if(VIEW !== "bingo") stopVoice();
 }
 
 /* ===================== TRÒ 6: QUAY SỐ NGẪU NHIÊN (BINGO) ===================== */
@@ -2622,7 +2651,7 @@ $("mClear").onclick = async () => {
   $("sumMus").textContent = "Đã xoá nhạc nền khỏi trình duyệt.";
 };
 $("bVoice").onclick = () => { voiceOn = !voiceOn; localStorage.setItem("lucky_voice", voiceOn ? "1" : "0");
-  if(!voiceOn && VOICE_OK) speechSynthesis.cancel(); syncVoiceBtn();
+  if(!voiceOn) stopVoice(); syncVoiceBtn();
   if(voiceOn){ const c = RES.bingo.calls; speakNumber(c.length ? c[c.length-1] : "một"); } };
 $("bingoSlot").onclick = () => { const c = RES.bingo.calls; if(!busy && c.length) speakNumber(c[c.length-1]); };
 $("bingoSlot").style.cursor = "pointer"; $("bingoSlot").title = "Bấm để nghe đọc lại số";
