@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-04 14:58 UTC -->
+<!-- build: 2026-12-05 01:19 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -197,26 +197,33 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 /* ---------- DANH MỤC TRÒ QUAY ---------- */
 .menuWrap{max-width:1560px;margin:13px auto 0;padding:0 18px}
 .menuHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+@media (max-width:760px){.menuHead em{display:none}.menuWrap{padding:0 12px}}
 .menuHead h2{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
-.menu{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-@media (max-width:1100px){.menu{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.menu{grid-template-columns:repeat(2,1fr)}}
-.gcard{position:relative;text-align:left;padding:11px 12px;border-radius:13px;overflow:hidden;
-  background:linear-gradient(170deg,rgba(104,8,8,.72),rgba(38,1,1,.82));
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.gcard{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:9px 11px;
+  border-radius:12px;min-width:0;background:linear-gradient(170deg,rgba(104,8,8,.72),rgba(38,1,1,.82));
   border:1px solid rgba(245,200,76,.28);transition:all .22s var(--ease)}
 .gcard:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
 .gcard:disabled{opacity:.5;cursor:not-allowed}
 .gcard.on{border-color:var(--gold-hi);background:linear-gradient(170deg,rgba(201,32,26,.6),rgba(104,8,8,.78));
-  box-shadow:0 0 0 1px var(--gold) inset,0 12px 28px -14px rgba(245,200,76,.6)}
-.gcard .ic{width:34px;height:34px;color:var(--gold-hi);margin-bottom:6px}
+  box-shadow:0 0 0 1px var(--gold) inset,0 10px 24px -14px rgba(245,200,76,.6)}
+.gcard .ic{width:21px;height:21px;flex:none;color:var(--gold-hi)}
 .gcard.on .ic{color:#FFF}
-.gcard b{display:block;font-size:13.5px;font-weight:700;line-height:1.25}
-.gcard i{display:block;font-style:normal;font-size:11px;color:var(--mute);line-height:1.35;margin-top:3px}
-.gcard .dot{position:absolute;top:9px;right:10px;font-size:10px;font-weight:800;color:#8FD6A8}
+.gcard b{font-size:12.5px;font-weight:700;line-height:1.2;min-width:0}
+.gcard .dot{flex:none;margin-left:auto;font-size:10px;font-weight:800;color:#8FD6A8}
+@media (max-width:1240px){.gcard b{font-size:11.5px}.gcard{padding:8px 9px;gap:6px}}
+/* màn hẹp: giữ đúng một hàng, vuốt ngang */
+@media (max-width:1040px){
+  .menu{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+    gap:7px;padding-bottom:5px;scrollbar-width:thin}
+  .gcard{flex:0 0 auto;scroll-snap-align:start}
+  .gcard b{font-size:12px;white-space:nowrap}
+}
 
 /* ---------- SÂN KHẤU ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:15px;padding:13px 18px 26px;max-width:1560px;margin:0 auto;align-items:start}
 @media (max-width:1180px){.layout{grid-template-columns:1fr;padding:12px}}
+.layout>div,.layout>aside{min-width:0}
 .panel{position:relative;border-radius:var(--r);background:linear-gradient(170deg,rgba(104,8,8,.78),rgba(38,1,1,.86));
   border:1px solid rgba(245,200,76,.34);box-shadow:0 0 0 1px rgba(255,243,184,.07) inset,0 20px 52px -26px #000}
 .panel::before,.panel::after{content:"";position:absolute;width:19px;height:19px;pointer-events:none;border:2px solid var(--gold);opacity:.65}
@@ -231,6 +238,7 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .gear{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:600;
   color:var(--gold-hi);background:rgba(255,243,184,.08);border:1px solid rgba(245,200,76,.42);transition:all .2s var(--ease)}
 .gear:hover{background:rgba(255,243,184,.18);border-color:var(--gold)}
+@media (max-width:760px){.gear{padding:8px 14px;font-size:12.5px}.tier{padding:7px 16px}}
 .pname{font-family:"Playfair Display",serif;font-weight:700;line-height:1.16;margin:9px auto 0;max-width:19ch;
   font-size:clamp(22px,2.7vw,37px);text-wrap:balance;color:var(--gold-hi);text-shadow:0 1px 0 #6B4A09,0 3px 14px rgba(0,0,0,.6)}
 .pmeta{margin-top:9px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
@@ -298,7 +306,7 @@ body.nofx .pcard.k1,body.lowfx .pcard.k1{animation:none}
 .pcard.blank .pbody{background:rgba(253,246,226,.08);color:rgba(245,200,76,.3);min-height:78px}
 
 /* ---------- VÒNG QUAY MAY MẮN ---------- */
-.wheelBox{position:relative;width:min(clamp(260px,44vh,480px),88vw);aspect-ratio:1;margin:16px auto 12px}
+.wheelBox{position:relative;width:min(clamp(200px,44vh,480px),100%);aspect-ratio:1;margin:16px auto 12px}
 .wheelBox svg{width:100%;height:100%;transform-origin:50% 50%}
 .wheelPin{position:absolute;left:50%;top:-14px;translate:-50% 0;width:52px;z-index:2;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
@@ -313,7 +321,7 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 /* ---------- BAO LÌ XÌ / HÁI LỘC ---------- */
 .envWrap{margin:14px 0 12px}
 .envGrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
-.treeBox{position:relative;width:min(800px,97%);margin:0 auto;aspect-ratio:1/.86}
+.treeBox{position:relative;width:min(800px,100%);margin:0 auto;aspect-ratio:1/.86}
 .treeBox>svg.tree{position:absolute;inset:0;width:100%;height:100%}
 .treeBox .env{position:absolute;width:clamp(32px,5.5%,50px);translate:-50% -50%}
 .treeBox .env::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:12px;
@@ -342,14 +350,14 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 .envHint{margin-top:10px;font-size:13px;color:var(--gold-hi)}
 
 /* ---------- QUAY SỐ NGẪU NHIÊN (BINGO) ---------- */
-.bingoBox{margin:16px auto 10px;width:min(clamp(190px,33vh,340px),72vw);aspect-ratio:1}
+.bingoBox{margin:16px auto 10px;width:min(clamp(170px,33vh,340px),100%);aspect-ratio:1}
 .bingoBox .slot{width:100%;height:100%;border-radius:20px}
 .bingoBox .cell{font-size:clamp(84px,20vh,200px)}
 .bingoRecent{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0 0 6px;min-height:30px}
 .bingoRecent b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;border-radius:8px;padding:3px 11px;
   background:rgba(255,243,184,.1);border:1px solid rgba(245,200,76,.35);color:var(--gold-hi)}
 .bingoRecent b.new{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;border-color:#fff}
-body.show .bingoBox{margin:10px auto 6px;width:min(clamp(170px,36vh,380px),66vw)}
+body.show .bingoBox{margin:10px auto 6px;width:min(clamp(160px,36vh,380px),100%)}
 body.show .bingoRecent{margin-bottom:4px}
 
 /* ---------- ẤN TRIỆN ---------- */
@@ -472,7 +480,7 @@ body.show .pbody.wimg .btxt{padding:6px 9px}
 body.show .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
 body.show .seal{width:clamp(96px,13vh,170px)}
 body.show .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
-body.show .wheelBox{width:min(clamp(190px,38vh,430px),78vw);margin:7px auto 5px}
+body.show .wheelBox{width:min(clamp(180px,38vh,430px),100%);margin:7px auto 5px}
 body.show #wheelOut .pcard .slot{height:clamp(42px,7.6vh,88px)}
 body.show #wheelOut .pcard .cell{font-size:clamp(26px,5.6vh,64px)}
 body.show .treeBox{width:min(58vh,92%)}
@@ -1059,16 +1067,18 @@ function render(){
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
-  $("leftL").textContent = g === "bingo" ? "SỐ CHƯA GỌI" : isNum(g) ? "SỐ CÒN LẠI" : "TÊN CÒN LẠI";
-  $("left").textContent = freeT(g).length;
+  const tkOn = hasTk(g);
+  $("leftL").textContent = g === "bingo" ? "SỐ CHƯA GỌI" : !tkOn ? "SUẤT QUÀ CÒN"
+    : isNum(g) ? "SỐ CÒN LẠI" : "TÊN CÒN LẠI";
+  $("left").textContent = tkOn ? freeT(g).length : freeU(g).length;
   $("given").textContent = g === "bingo" ? usedT(g).size : usedU(g).size;
   document.querySelectorAll(".stat")[1].querySelector("span").textContent = g === "bingo" ? "SỐ ĐÃ GỌI" : "SUẤT ĐÃ PHÁT";
   $("boardH").textContent = g === "bingo" ? "Bảng số bingo" : isNum(g) ? "Bảng số dự thưởng" : "Danh sách tham gia";
   $("boardL").textContent = g === "bingo" ? "mờ & nét đứt = đã gọi" : "mờ & nét đứt = đã trúng";
   $("menu").innerHTML = GAMES.map(x =>
-    '<button type="button" class="gcard'+(x.id===g?" on":"")+'" data-g="'+x.id+'"'+(busy?" disabled":"")+'>'
+    '<button type="button" class="gcard'+(x.id===g?" on":"")+'" data-g="'+x.id+'" title="'+esc(x.d)+'"'+(busy?" disabled":"")+'>'
     + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[x.id]+'</svg>'
-    + '<b>'+x.n+'</b><i>'+x.d+'</i>'
+    + '<b>'+x.n+'</b>'
     + (picksOf(x.id).length ? '<span class="dot">● '+picksOf(x.id).length+'</span>' : '')
     + '</button>').join("");
   const w = checkCfg(g);
@@ -1420,7 +1430,9 @@ function renderEnv(g){
   $("bUndo").hidden = !(RES[g].opened.length && !busy && !pend);
   $("bUndo").style.marginTop = tk ? "" : "4px";
   $("bUndo").classList.remove("armed"); $("bUndo").textContent = "Hủy lần mở gần nhất";
-  $("hint").innerHTML = busy||pend ? "" : !can ? "Đã hết bao hoặc hết vé." : "Gọi ngẫu nhiên 1 vé trong <b>"+freeT(g).length+"</b> vé còn lại — nhấn <kbd>Space</kbd>";
+  $("hint").innerHTML = (busy || pend || !tk) ? ""
+    : !can ? "Đã hết bao hoặc hết vé."
+    : "Gọi ngẫu nhiên 1 vé trong <b>"+freeT(g).length+"</b> vé còn lại — nhấn <kbd>Space</kbd>";
 }
 function drawEnvTicket(){
   const g = GAME;
