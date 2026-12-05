@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 04:21 UTC -->
+<!-- build: 2026-12-05 04:48 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -167,11 +167,18 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .topbar .stat{background:rgba(40,3,3,.5)}
 .projwrap select{background:rgba(28,1,1,.85)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand .oftlogo{width:36px;height:36px;flex:none;display:block;border-radius:50%;
-  box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 1.5px rgba(245,200,76,.55)}
-.brand:hover .oftlogo{box-shadow:0 2px 14px rgba(0,0,0,.5),0 0 0 2px var(--gold-hi)}
-@media (max-width:640px){.brand .oftlogo{width:31px;height:31px}}
-.brand b{font-size:15.5px;font-weight:700;white-space:nowrap}
+.brand .oftlogo{width:34px;height:34px;flex:none;display:block;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.55));transition:filter .22s var(--ease)}
+.brand:hover .oftlogo{filter:drop-shadow(0 2px 9px rgba(245,200,76,.55))}
+@media (max-width:640px){.brand .oftlogo{width:29px;height:29px}}
+/* chữ thương hiệu mạ vàng ròng */
+.brand b{font-size:15.5px;font-weight:800;white-space:nowrap;letter-spacing:.015em;color:var(--gold-hi)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .brand b{background:linear-gradient(168deg,#FFFDF2 2%,#FFF3B8 26%,#FBDB84 50%,#E3B23C 66%,#FFF6CF 86%,#F7D571 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+}
+@media (max-width:640px){.brand b{font-size:14px}}
 .stats{display:flex;gap:8px}
 .stat{min-width:76px;text-align:center;padding:5px 11px;border-radius:11px;
   background:rgba(255,243,184,.07);border:1px solid rgba(245,200,76,.3)}
@@ -273,16 +280,8 @@ body.nofx .readyBox,body.lowfx .readyBox{animation:none}
 .menuHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 @media (max-width:760px){.menuHead em{display:none}.menuWrap{padding:0 12px}}
 /* đang ở trong một trò thì chỉ hiện đúng trò đó, bấm "Đổi trò" mới mở lại cả danh sách */
-.swapG{display:none;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
-  color:var(--gold-hi);background:rgba(255,243,184,.08);border:1px solid rgba(245,200,76,.4);transition:all .2s var(--ease)}
-.swapG:hover{background:rgba(255,243,184,.18);border-color:var(--gold)}
-.swapG svg{transition:transform .25s var(--ease)}
-body.ingame .menuHead em{display:none}
-body.ingame .swapG{display:inline-flex}
-body.menuAll .swapG svg{transform:rotate(180deg)}
-body.ingame:not(.menuAll) .menu{display:flex}
-body.ingame:not(.menuAll) .gcard:not(.on){display:none}
-body.ingame:not(.menuAll) .gcard.on{flex:0 1 auto;min-width:min(260px,100%);padding:10px 16px}
+/* vào một trò rồi thì ẩn hẳn danh mục; muốn đổi trò thì bấm logo để về trang chủ */
+body.ingame .menuWrap{display:none}
 .menuHead h2{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
 .menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .gcard{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:9px 11px;
@@ -658,7 +657,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
 </style>
 
 <header class="topbar">
-  <button class="brand" id="bHome" type="button" title="Về trang chủ"><svg class="oftlogo" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="oftC"><circle cx="50" cy="50" r="48"/></clipPath><circle cx="50" cy="50" r="49" fill="#fff"/><g clip-path="url(#oftC)"><rect width="26.27" height="100" fill="#15A05D"/><path fill="#EC1D37" d="M47.95 94.68C45.5 94.56 41.47 94.02 40.93 93.73C40.48 93.5 40.45 91.98 40.46 67.79C40.46 53.65 40.56 41.94 40.68 41.76C40.83 41.51 42.52 41.4 46.96 41.35L53.03 41.27L53.67 39.64C54.61 37.24 57.82 28.56 58.04 27.84L58.22 27.23L49.4 27.16L40.59 27.09L40.51 20.82C40.47 17.37 40.5 14.15 40.59 13.67L40.75 12.79L51.17 12.85L61.59 12.91L61.66 45.7C61.73 76.7 61.76 78.5 62.21 78.5C64.04 78.5 71.43 73.67 74.61 70.4L75.91 69.07L75.98 40.99L76.05 12.91L80.12 12.83L84.2 12.76L85.93 14.61C88.19 17.02 91.55 22.02 93.22 25.45C104.77 49.21 95.17 77.77 71.68 89.54C64.29 93.24 55.84 95.07 47.95 94.68Z"/></g></svg><b>Bốc thăm trúng thưởng</b></button>
+  <button class="brand" id="bHome" type="button" title="Về trang chủ — chọn trò khác"><svg class="oftlogo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="oftG" x1="6%" y1="0%" x2="94%" y2="100%"><stop offset="0" stop-color="#8C6716"/><stop offset=".18" stop-color="#E0BC5E"/><stop offset=".34" stop-color="#FFFBE8"/><stop offset=".5" stop-color="#F0CE70"/><stop offset=".66" stop-color="#B98F26"/><stop offset=".82" stop-color="#FBE9A6"/><stop offset="1" stop-color="#9C7418"/></linearGradient></defs><path fill="url(#oftG)" d="M48.23 96.86C46.68 96.79 45.66 96.7 44.08 96.49C41.47 96.15 40.43 95.94 40.32 95.74C40.25 95.61 40.26 41.58 40.33 41.45C40.38 41.35 40.71 41.34 46.84 41.34L53.31 41.34L53.41 41.1C53.47 40.96 53.76 40.2 54.06 39.4C54.36 38.61 54.89 37.2 55.24 36.28C55.59 35.35 56.4 33.21 57.03 31.52C57.67 29.83 58.36 28 58.57 27.46C58.77 26.92 58.94 26.45 58.94 26.42C58.94 26.39 55.16 26.36 49.63 26.35C44.52 26.35 40.32 26.33 40.3 26.31C40.24 26.25 40.23 11.62 40.29 11.56C40.34 11.52 43.7 11.51 51.37 11.52L62.38 11.53L62.37 45.67C62.36 64.45 62.37 79.91 62.39 80.03C62.44 80.31 62.47 80.31 63.5 79.9C67.43 78.33 71.27 75.95 74.34 73.18C75.31 72.31 76.71 70.81 77.1 70.22L77.31 69.91L77.33 40.72L77.36 11.53L81.64 11.52L85.91 11.5L86.85 12.51C87.96 13.69 88 13.74 89.08 15.08C92.45 19.25 94.99 23.61 97.01 28.73C98.17 31.68 99.05 34.87 99.78 38.81C99.84 39.15 99.93 39.63 99.97 39.86C100.14 40.78 100.02 43 99.77 43.34C99.68 43.48 99.67 43.72 99.64 46.93C99.63 48.82 99.58 50.73 99.55 51.17C99.29 54.39 98.6 57.99 97.55 61.53C97.2 62.72 96.99 63.52 96.73 64.75C96.4 66.31 95.9 67.63 94.97 69.49C92.3 74.77 88.68 79.56 84.36 83.54C74.41 92.7 61.46 97.48 48.23 96.86ZM24.91 90.1C24.76 90.02 24.37 89.78 24.06 89.57C23.75 89.37 23.2 89.01 22.84 88.79C21.24 87.79 18.71 85.88 16.92 84.32C15.91 83.44 13.38 80.89 12.42 79.8C5.16 71.47 1.09 61.82 0.13 50.63C-0.01 48.97 -0.01 44.66 0.13 43C1.09 31.86 5.33 21.89 12.68 13.46C13.14 12.93 14.2 11.82 15.03 10.99C17.06 8.96 18.18 7.98 20.37 6.34C21.9 5.19 25.01 3.13 25.22 3.13C25.3 3.13 25.29 -2.55 25.29 46.81C25.28 70.63 25.28 90.15 25.28 90.19C25.29 90.29 25.24 90.28 24.91 90.1Z"/></svg><b>OFT by オオタ</b></button>
   <div class="projwrap"><select id="pSel" title="Chọn dự án"></select></div>
   <div class="stats">
     <div class="stat"><b id="left">0</b><span id="leftL">SỐ CÒN LẠI</span></div>
@@ -691,9 +690,8 @@ body.nofx .sun,body.lowfx .sun{animation:none}
 </section>
 
 <div class="menuWrap">
-  <div class="menuHead"><h2 id="menuH">Chọn hình thức quay số</h2>
-    <em style="font-style:normal;font-size:11.5px;color:var(--mute)">mỗi trò có cài đặt và kết quả riêng</em>
-    <button class="swapG" id="bSwap" type="button">Đổi trò<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div class="menuHead"><h2>Chọn hình thức quay số</h2>
+    <em style="font-style:normal;font-size:11.5px;color:var(--mute)">mỗi trò có cài đặt và kết quả riêng</em></div>
   <div class="menu" id="menu"></div>
 </div>
 
@@ -1533,7 +1531,6 @@ function setUrl(v){
   catch(e){ try{ location.hash = slug ? "#" + slug : ""; }catch(e2){} }
 }
 function go(v, push){
-  if(typeof setMenuAll === "function") setMenuAll(false);
   if(busy) return;
   VIEW = v;
   if(v !== "home"){ GAME = v; localStorage.setItem(K_GAME, v); selRound = 1;
@@ -1581,7 +1578,6 @@ $("bReady").onclick = () => { readyG.add(VIEW); $("ready").hidden = true; syncMu
 function render(){
   document.body.classList.toggle("v-home", VIEW === "home");
   document.body.classList.toggle("ingame", VIEW !== "home");
-  $("menuH").textContent = VIEW === "home" ? "Chọn hình thức quay số" : "Hình thức đang quay";
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
@@ -2383,11 +2379,6 @@ $("syPull").onclick = async () => {
 };
 $("syKey").addEventListener("change", e => { PREF.sync.key = e.target.value.trim(); savePref(); });
 
-function setMenuAll(v){
-  document.body.classList.toggle("menuAll", v);
-  $("bSwap").firstChild.textContent = v ? "Thu gọn" : "Đổi trò";
-}
-$("bSwap").onclick = () => setMenuAll(!document.body.classList.contains("menuAll"));
 $("kOk").onclick = tryPw;
 $("kCancel").onclick = () => $("kModal").removeAttribute("open");
 $("kAsk").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); tryPw(); } });
