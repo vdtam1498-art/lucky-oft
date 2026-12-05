@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 03:54 UTC -->
+<!-- build: 2026-12-05 04:21 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -167,10 +167,10 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .topbar .stat{background:rgba(40,3,3,.5)}
 .projwrap select{background:rgba(28,1,1,.85)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand .sealmini{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
-  background:linear-gradient(160deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));color:#4A0404;
-  font-family:"Playfair Display",serif;font-weight:800;font-size:19px;line-height:1;
-  box-shadow:0 3px 12px rgba(245,200,76,.35),inset 0 -2px 0 rgba(0,0,0,.2)}
+.brand .oftlogo{width:36px;height:36px;flex:none;display:block;border-radius:50%;
+  box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 1.5px rgba(245,200,76,.55)}
+.brand:hover .oftlogo{box-shadow:0 2px 14px rgba(0,0,0,.5),0 0 0 2px var(--gold-hi)}
+@media (max-width:640px){.brand .oftlogo{width:31px;height:31px}}
 .brand b{font-size:15.5px;font-weight:700;white-space:nowrap}
 .stats{display:flex;gap:8px}
 .stat{min-width:76px;text-align:center;padding:5px 11px;border-radius:11px;
@@ -228,18 +228,39 @@ body:not(.v-home) #vHome{display:none}
 .brand{border:0;background:none;padding:0;cursor:pointer}
 
 /* ---------- LỚP PHỦ SẴN SÀNG ---------- */
-.ready{position:absolute;inset:0;z-index:6;display:grid;place-items:center;border-radius:var(--r);
-  background:radial-gradient(circle at 50% 42%,rgba(72,4,4,.5),rgba(26,1,1,.72))}
+.ready{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:16px;border-radius:var(--r);
+  background:radial-gradient(ellipse 58% 68% at 50% 50%,rgba(18,1,1,.5),rgba(18,1,1,0) 72%)}
 .ready[hidden]{display:none}
 /* chưa bấm Sẵn sàng thì chỉ hiện tấm màn, giấu hẳn sân khấu và các bảng phía dưới */
 body.notready .board,body.notready .rail{display:none}
 body.notready .stage>*:not(.ready){display:none}
-body.notready .stage{min-height:clamp(250px,40vh,400px)}
+/* sân khấu lúc chờ ôm sát tấm thiệp, không chừa khoảng trống thừa làm tràn màn hình.
+   Lớp phủ chuyển về dòng chảy bình thường, nếu để position:absolute thì overflow:hidden của .stage cắt mất thiệp. */
+body.notready .ready{position:static;background:none;padding:0;width:100%}
+body.notready .stage{min-height:0;display:grid;place-items:center;padding:clamp(8px,2vh,24px) 14px}
+/* lúc chờ thì bỏ cột phải và khung sân khấu, để tấm thiệp đứng giữa trang */
+body.notready .layout{grid-template-columns:1fr;max-width:none;padding-bottom:8px}
+body.notready .panel{background:none;border-color:transparent;box-shadow:none}
+body.notready .panel::before,body.notready .panel::after{display:none}
 body.show.notready .stage{min-height:calc(100vh - 150px)}
-.readyBox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px}
-.rTitle{margin:0;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold-hi);
-  font-size:clamp(20px,2.6vw,34px);text-shadow:0 2px 12px rgba(0,0,0,.7)}
-.rNote{margin:0;font-size:13px;color:var(--mute)}
+body.show .readyBox{width:min(min(430px,100%),56vh)}
+/* tấm thiệp mời bắt đầu — gọn, cân giữa, không phải khung rỗng trải ngang */
+.readyBox{position:relative;width:min(430px,100%);display:flex;flex-direction:column;align-items:center;
+  gap:clamp(10px,1.8vh,16px);padding:clamp(22px,3.6vh,34px) 26px clamp(18px,2.8vh,26px);border-radius:18px;
+  background:radial-gradient(circle at 50% 18%,rgba(126,12,12,.9),rgba(40,2,2,.94));
+  border:2px solid rgba(245,200,76,.6);
+  box-shadow:0 0 0 1px rgba(255,243,184,.12) inset,0 0 40px rgba(245,200,76,.14),0 30px 70px -26px #000;
+  animation:rIn .45s var(--ease)}
+@keyframes rIn{0%{opacity:0;transform:translateY(14px) scale(.97)}100%{opacity:1;transform:none}}
+body.nofx .readyBox,body.lowfx .readyBox{animation:none}
+.readyBox::before,.readyBox::after{content:"";position:absolute;width:16px;height:16px;pointer-events:none;
+  border:2px solid var(--gold);opacity:.7}
+.readyBox::before{left:9px;top:9px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.readyBox::after{right:9px;bottom:9px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.readyBox .seal{margin:0;width:clamp(106px,min(13.5vw,19vh),162px)}
+.rTitle{margin:0;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold-hi);text-align:center;
+  font-size:clamp(19px,2.2vw,27px);line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.rNote{margin:0;font-size:12.5px;line-height:1.45;color:var(--mute);text-align:center;max-width:30ch}
 .gpick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:9px 12px;border-radius:11px;
   background:rgba(245,200,76,.08);border:1px solid rgba(245,200,76,.3)}
 .gpick label{font-size:12px;color:var(--mute)}
@@ -251,6 +272,17 @@ body.show.notready .stage{min-height:calc(100vh - 150px)}
 .menuWrap{max-width:1560px;margin:13px auto 0;padding:0 18px}
 .menuHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 @media (max-width:760px){.menuHead em{display:none}.menuWrap{padding:0 12px}}
+/* đang ở trong một trò thì chỉ hiện đúng trò đó, bấm "Đổi trò" mới mở lại cả danh sách */
+.swapG{display:none;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
+  color:var(--gold-hi);background:rgba(255,243,184,.08);border:1px solid rgba(245,200,76,.4);transition:all .2s var(--ease)}
+.swapG:hover{background:rgba(255,243,184,.18);border-color:var(--gold)}
+.swapG svg{transition:transform .25s var(--ease)}
+body.ingame .menuHead em{display:none}
+body.ingame .swapG{display:inline-flex}
+body.menuAll .swapG svg{transform:rotate(180deg)}
+body.ingame:not(.menuAll) .menu{display:flex}
+body.ingame:not(.menuAll) .gcard:not(.on){display:none}
+body.ingame:not(.menuAll) .gcard.on{flex:0 1 auto;min-width:min(260px,100%);padding:10px 16px}
 .menuHead h2{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
 .menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .gcard{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:9px 11px;
@@ -626,7 +658,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
 </style>
 
 <header class="topbar">
-  <button class="brand" id="bHome" type="button" title="Về trang chủ"><div class="sealmini">福</div><b>Bốc thăm trúng thưởng</b></button>
+  <button class="brand" id="bHome" type="button" title="Về trang chủ"><svg class="oftlogo" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="oftC"><circle cx="50" cy="50" r="48"/></clipPath><circle cx="50" cy="50" r="49" fill="#fff"/><g clip-path="url(#oftC)"><rect width="26.27" height="100" fill="#15A05D"/><path fill="#EC1D37" d="M47.95 94.68C45.5 94.56 41.47 94.02 40.93 93.73C40.48 93.5 40.45 91.98 40.46 67.79C40.46 53.65 40.56 41.94 40.68 41.76C40.83 41.51 42.52 41.4 46.96 41.35L53.03 41.27L53.67 39.64C54.61 37.24 57.82 28.56 58.04 27.84L58.22 27.23L49.4 27.16L40.59 27.09L40.51 20.82C40.47 17.37 40.5 14.15 40.59 13.67L40.75 12.79L51.17 12.85L61.59 12.91L61.66 45.7C61.73 76.7 61.76 78.5 62.21 78.5C64.04 78.5 71.43 73.67 74.61 70.4L75.91 69.07L75.98 40.99L76.05 12.91L80.12 12.83L84.2 12.76L85.93 14.61C88.19 17.02 91.55 22.02 93.22 25.45C104.77 49.21 95.17 77.77 71.68 89.54C64.29 93.24 55.84 95.07 47.95 94.68Z"/></g></svg><b>Bốc thăm trúng thưởng</b></button>
   <div class="projwrap"><select id="pSel" title="Chọn dự án"></select></div>
   <div class="stats">
     <div class="stat"><b id="left">0</b><span id="leftL">SỐ CÒN LẠI</span></div>
@@ -659,7 +691,9 @@ body.nofx .sun,body.lowfx .sun{animation:none}
 </section>
 
 <div class="menuWrap">
-  <div class="menuHead"><h2>Chọn hình thức quay số</h2><em style="font-style:normal;font-size:11.5px;color:var(--mute)">mỗi trò có cài đặt và kết quả riêng</em></div>
+  <div class="menuHead"><h2 id="menuH">Chọn hình thức quay số</h2>
+    <em style="font-style:normal;font-size:11.5px;color:var(--mute)">mỗi trò có cài đặt và kết quả riêng</em>
+    <button class="swapG" id="bSwap" type="button">Đổi trò<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
   <div class="menu" id="menu"></div>
 </div>
 
@@ -1499,6 +1533,7 @@ function setUrl(v){
   catch(e){ try{ location.hash = slug ? "#" + slug : ""; }catch(e2){} }
 }
 function go(v, push){
+  if(typeof setMenuAll === "function") setMenuAll(false);
   if(busy) return;
   VIEW = v;
   if(v !== "home"){ GAME = v; localStorage.setItem(K_GAME, v); selRound = 1;
@@ -1545,6 +1580,8 @@ $("bReady").onclick = () => { readyG.add(VIEW); $("ready").hidden = true; syncMu
 /* ===================== RENDER CHUNG ===================== */
 function render(){
   document.body.classList.toggle("v-home", VIEW === "home");
+  document.body.classList.toggle("ingame", VIEW !== "home");
+  $("menuH").textContent = VIEW === "home" ? "Chọn hình thức quay số" : "Hình thức đang quay";
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
@@ -1583,7 +1620,8 @@ function render(){
     const gm = GAMES.find(x => x.id === g);
     $("rTitle").textContent = gm.n;
     $("rNote").textContent = cfgOf(g).kind !== "none"
-      ? "Bấm để bắt đầu — nhạc riêng của trò sẽ nổi lên" : "Bấm để bắt đầu";
+      ? "Bấm để bắt đầu — nhạc riêng của trò sẽ nổi lên"
+      : (PREF.mus.kind !== "none" ? "Bấm để bắt đầu — nhạc nền chung vẫn chạy" : "Bấm để bắt đầu");
   }
   const showBoard = hasTk(g);
   document.querySelector(".board").hidden = !showBoard;
@@ -2345,6 +2383,11 @@ $("syPull").onclick = async () => {
 };
 $("syKey").addEventListener("change", e => { PREF.sync.key = e.target.value.trim(); savePref(); });
 
+function setMenuAll(v){
+  document.body.classList.toggle("menuAll", v);
+  $("bSwap").firstChild.textContent = v ? "Thu gọn" : "Đổi trò";
+}
+$("bSwap").onclick = () => setMenuAll(!document.body.classList.contains("menuAll"));
 $("kOk").onclick = tryPw;
 $("kCancel").onclick = () => $("kModal").removeAttribute("open");
 $("kAsk").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); tryPw(); } });
