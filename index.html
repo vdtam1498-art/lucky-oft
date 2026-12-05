@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 02:28 UTC -->
+<!-- build: 2026-12-05 02:35 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -1364,13 +1364,13 @@ const blankCard = nameMode => '<div class="pcard blank'+(nameMode?" nm":"")+'"><
 function checkCfg(g){
   const nT = tickets(g).length, nU = units().length, c = CFG.g[g] || {};
   if(g === "bingo"){
-    if(nT === 0) return "Khoảng số đang rỗng. Bấm <b>⚙ Cài đặt trò này</b> để đặt khoảng số, ví dụ 1 đến 90.";
+    if(nT === 0) return "Khoảng số đang rỗng. Mở <b>⚙ Quản trị</b> để đặt khoảng số, ví dụ 1 đến 90.";
     return "";
   }
-  if(nU === 0) return "Chưa có phần quà nào. Bấm <b>⚙ Cài đặt trò này</b> để thêm quà cho dự án.";
+  if(nU === 0) return "Chưa có phần quà nào. Mở <b>⚙ Quản trị</b> để thêm quà cho dự án.";
   if(hasTk(g)){
-    if(g === "name" && nT === 0) return "Chưa có danh sách tên. Bấm <b>⚙ Cài đặt trò này</b> rồi dán danh sách vào.";
-    if(nT === 0) return "Dải số đang rỗng. Vào <b>⚙ Cài đặt trò này</b> để đặt dải số dự thưởng.";
+    if(g === "name" && nT === 0) return "Chưa có danh sách tên. Mở <b>⚙ Quản trị</b> rồi dán danh sách vào.";
+    if(nT === 0) return "Dải số đang rỗng. Mở <b>⚙ Quản trị</b> để đặt dải số dự thưởng.";
   }
   if(g === "slot" || g === "name"){
     const need = c.rounds * c.per;
@@ -1504,7 +1504,7 @@ function renderBoard(){
   $("grid").className = "grid" + (isNum(g) ? "" : " wide");
   $("grid").innerHTML = all.length
     ? all.map(t => '<div class="tile '+(cur.indexOf(t)>=0?"cur":u.has(t)?"won":"")+'">'+esc(t)+'</div>').join("")
-    : '<p class="empty" style="grid-column:1/-1">Chưa có vé nào — mở <b>Cài đặt trò này</b> để thiết lập.</p>';
+    : '<p class="empty" style="grid-column:1/-1">Chưa có vé nào — mở <b>⚙ Quản trị</b> để thiết lập.</p>';
 }
 function renderRail(){
   const g = GAME;
