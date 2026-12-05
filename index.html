@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 02:35 UTC -->
+<!-- build: 2026-12-05 02:55 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -742,6 +742,19 @@ body.nofx .sun,body.lowfx .sun{animation:none}
  </aside>
 </main>
 
+<div class="modal" id="kModal" role="dialog" aria-modal="true" aria-label="Nhập mật khẩu quản trị">
+  <div class="mbox" style="width:min(400px,100%)">
+    <h3 style="margin:0 0 4px">Trang quản trị đã khoá</h3>
+    <p class="msg" style="margin-top:0">Nhập mật khẩu để mở cài đặt.</p>
+    <input id="kAsk" type="password" autocomplete="current-password" placeholder="Mật khẩu" style="width:100%">
+    <p class="sumline" id="kErr" style="min-height:18px"></p>
+    <div class="mrow">
+      <button class="tb" id="kCancel" type="button">Thôi</button>
+      <button class="btn-gold" id="kOk" type="button" style="margin-top:0;padding:9px 24px;font-size:14px">MỞ KHOÁ</button>
+    </div>
+  </div>
+</div>
+<div id="ytbox" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none"></div>
 <div class="modal" id="sModal" role="dialog" aria-modal="true" aria-label="Quản trị trang">
   <div class="mbox sbox">
     <h3 id="sTitle">Quản trị trang</h3>
@@ -861,7 +874,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
               <select id="mKind">
                 <option value="none">Không dùng nhạc nền</option>
                 <option value="file">Tải file nhạc lên máy này</option>
-                <option value="url">Lấy theo đường dẫn</option>
+                <option value="url">Đường dẫn online (YouTube / link file nhạc)</option>
               </select></div>
             <div class="fld" id="mFileWrap"><label>File nhạc (mp3, m4a, ogg, wav)</label>
               <div class="mrow" style="justify-content:flex-start">
@@ -869,8 +882,8 @@ body.nofx .sun,body.lowfx .sun{animation:none}
                 <button class="tb" id="mClear" type="button">Xoá nhạc</button>
               </div>
               <input type="file" id="mFile" accept="audio/*" hidden></div>
-            <div class="fld" id="mUrlWrap" hidden><label>Đường dẫn file nhạc</label>
-              <input id="mUrl" placeholder="nhac/xuan.mp3 hoặc https://..."></div>
+            <div class="fld" id="mUrlWrap" hidden><label>Dán link YouTube hoặc link file nhạc</label>
+              <input id="mUrl" placeholder="https://www.youtube.com/watch?v=... hoặc https://.../xuan.mp3"></div>
             <div class="fld"><label>Âm lượng nhạc nền — <b id="mVolL">30%</b></label><input id="mVol" type="range" min="0" max="100"></div>
             <div class="fld"><label>Tự phát khi mở trang</label>
               <select id="mAuto"><option value="1">Có</option><option value="0">Không</option></select></div>
@@ -878,6 +891,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
               <select id="mDuck"><option value="1">Có — nghe rõ tiếng quay hơn</option><option value="0">Không</option></select></div>
           </div>
           <p class="sumline" id="sumMus"></p>
+          <p class="msg">Dán link YouTube thì máy chạy tiệc phải có mạng, và video phải cho phép nhúng — vài video bị chủ kênh chặn nhúng sẽ không phát được, khi đó hãy tải file nhạc lên. YouTube có thể chèn quảng cáo trước khi nhạc nổi. Zing MP3 và NhacCuaTui không cho nhúng nên chỉ dùng được nếu bạn có link file .mp3 trực tiếp.</p>
           <p class="msg" style="margin-bottom:0">Nhạc tải lên được lưu ngay trong trình duyệt của máy này, không đẩy lên máy chủ và không đi kèm file cài đặt. Trình duyệt chặn tự phát nhạc cho tới khi bạn bấm vào trang một lần — nếu nhạc chưa chạy, bấm nút loa trên thanh đầu trang.</p>
         </div>
         <div class="sect">
@@ -887,7 +901,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
               <select id="gmKind">
                 <option value="none">Không — dùng nhạc nền chung</option>
                 <option value="file">Tải file nhạc lên máy này</option>
-                <option value="url">Lấy theo đường dẫn</option>
+                <option value="url">Đường dẫn online (YouTube / link file nhạc)</option>
               </select></div>
             <div class="fld" id="gmFileWrap" hidden><label>File nhạc</label>
               <div class="mrow" style="justify-content:flex-start">
@@ -895,8 +909,8 @@ body.nofx .sun,body.lowfx .sun{animation:none}
                 <button class="tb" id="gmClear" type="button">Xoá nhạc</button>
               </div>
               <input type="file" id="gmFile" accept="audio/*" hidden></div>
-            <div class="fld" id="gmUrlWrap" hidden><label>Đường dẫn file nhạc</label>
-              <input id="gmUrl" placeholder="nhac/long-quay.mp3"></div>
+            <div class="fld" id="gmUrlWrap" hidden><label>Dán link YouTube hoặc link file nhạc</label>
+              <input id="gmUrl" placeholder="https://www.youtube.com/watch?v=..."></div>
             <div class="fld"><label>Âm lượng — <b id="gmVolL">40%</b></label><input id="gmVol" type="range" min="0" max="100"></div>
           </div>
           <p class="sumline" id="sumGMus"></p>
@@ -925,6 +939,19 @@ body.nofx .sun,body.lowfx .sun{animation:none}
             <div class="fld"><label>Bảng chúc mừng sau mỗi lượt</label>
               <select id="dCele"><option value="1">Hiện</option><option value="0">Không hiện</option></select></div>
           </div>
+        </div>
+        <div class="sect">
+          <h4>Khoá trang quản trị</h4>
+          <div class="fgrid">
+            <div class="fld"><label>Hỏi mật khẩu khi mở Quản trị</label>
+              <select id="kOn"><option value="0">Không</option><option value="1">Có</option></select></div>
+            <div class="fld" id="kWrap" hidden><label>Mật khẩu mới</label>
+              <input id="kPw" type="password" autocomplete="new-password" placeholder="để trống nếu giữ mật khẩu cũ"></div>
+            <div class="fld" id="kWrap2" hidden><label>Nhập lại mật khẩu mới</label>
+              <input id="kPw2" type="password" autocomplete="new-password"></div>
+          </div>
+          <p class="sumline" id="sumKey"></p>
+          <p class="msg" style="margin-bottom:0">Khoá này chỉ để khách dự tiệc không nghịch vào cài đặt giữa chương trình. Nó chạy ngay trong trình duyệt nên người rành kỹ thuật vẫn mở được — đừng dùng mật khẩu bạn đang dùng ở nơi khác. Quên mật khẩu thì xoá dữ liệu trang này trong trình duyệt là mở lại được.</p>
         </div>
       </div>
 
@@ -1119,6 +1146,7 @@ function defPref(){
   const gm = {}; GID.forEach(g => gm[g] = {kind:"none", url:"", fileName:"", vol:40});
   return {snd:{on:false, vol:45, style:"tick", win:true, winVol:60},
           mus:{kind:"none", url:"", fileName:"", vol:30, auto:true, duck:true},
+          adm:{on:false, h:""},
           gmus:gm,
           dsp:{fx:true, petals:"vua", drum:true, speed:"vua", cele:true}};
 }
@@ -1127,6 +1155,7 @@ let PREF = (() => {
   if(v){
     for(const k in d) v[k] = Object.assign({}, d[k], v[k] || {});
     GID.forEach(g => v.gmus[g] = Object.assign({kind:"none",url:"",fileName:"",vol:40}, v.gmus[g] || {}));
+  v.adm = Object.assign({on:false, h:""}, v.adm || {});
     return v;
   }
   d.snd.on = localStorage.getItem(K_SND) === "1";       // chuyển từ bản cũ
@@ -1261,18 +1290,62 @@ async function idbGet(k){ try{ const d = await idb(); return new Promise(res => 
 async function idbDel(k){ try{ const d = await idb(); d.transaction("f","readwrite").objectStore("f").delete(k); }catch(e){} }
 
 let AU = null, auUrl = null, auCur = null, musWanted = false, musArmed = false;
+/* ---- phát nhạc từ YouTube (iframe ẩn) ---- */
+const ytId = u => { if(!u) return "";
+  const m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  if(m) return m[1];
+  return /^[A-Za-z0-9_-]{11}$/.test(String(u).trim()) ? String(u).trim() : ""; };
+let YP = null, ypReady = false, ypPend = null, ypOn = false, ypId = null;
+function ytBoot(){
+  if(window.YT && window.YT.Player) return ytMake();
+  if(document.getElementById("ytapi")) return;
+  window.onYouTubeIframeAPIReady = ytMake;
+  const sc = document.createElement("script"); sc.id = "ytapi"; sc.src = "https://www.youtube.com/iframe_api";
+  sc.onerror = () => { ytErr = true; };
+  document.head.appendChild(sc);
+}
+let ytErr = false;
+function ytMake(){
+  if(YP || !window.YT || !YT.Player) return;
+  try{
+    YP = new YT.Player("ytbox", {height:"1", width:"1",
+      playerVars:{autoplay:0, controls:0, disablekb:1, playsinline:1, rel:0},
+      events:{
+        onReady:() => { ypReady = true; if(ypPend){ const q = ypPend; ypPend = null; ytGo(q.id, q.vol); } },
+        onError:() => { ytErr = true; ypOn = false; updMusBtn(); },
+        onStateChange:e => { if(e.data === 0 && ypOn){ try{ YP.seekTo(0); YP.playVideo(); }catch(x){} } updMusBtn(); }}});
+  }catch(e){ ytErr = true; }
+}
+function ytGo(id, vol){
+  ypOn = true;
+  if(!ypReady){ ypPend = {id, vol}; ytBoot(); return; }
+  try{
+    YP.setVolume(Math.max(0, Math.min(100, Math.round(vol))));
+    if(ypId !== id){ ypId = id; YP.loadVideoById(id); } else YP.playVideo();
+  }catch(e){ ytErr = true; }
+}
+function ytStop(){ ypOn = false; try{ if(YP && YP.pauseVideo) YP.pauseVideo(); }catch(e){} }
 const cfgOf = w => w === "main" ? PREF.mus : (PREF.gmus[w] || {kind:"none", vol:40});
 const idbKey = w => w === "main" ? "bgm" : "bgm-" + w;
 const musOn = () => PREF.mus.kind !== "none" || GID.some(g => PREF.gmus[g].kind !== "none");
 function auEl(){ if(!AU){ AU = new Audio(); AU.loop = true; AU.preload = "auto"; } return AU; }
 function musicVol(mul){
-  if(!AU) return;
   const c = cfgOf(auCur || "main");
-  AU.volume = Math.max(0, Math.min(1, ((c.vol || 30)/100) * mul));
+  const v = Math.max(0, Math.min(1, ((c.vol || 30)/100) * mul));
+  if(ypOn){ try{ YP && YP.setVolume && YP.setVolume(Math.round(v*100)); }catch(e){} }
+  if(AU) AU.volume = v;
 }
 async function playTrack(w){
   const c = cfgOf(w);
   if(c.kind === "none") return false;
+  const yid = c.kind === "url" ? ytId(c.url) : "";
+  if(yid){
+    if(AU) AU.pause();
+    auCur = w; musWanted = true;
+    ytGo(yid, c.vol || 30);
+    armFirstGesture(); updMusBtn(); return true;
+  }
+  ytStop();
   const a = auEl();
   if(auCur !== w){
     if(auUrl){ URL.revokeObjectURL(auUrl); auUrl = null; }
@@ -1295,25 +1368,27 @@ function desiredTrack(){
 }
 async function syncMusic(force){
   const w = desiredTrack();
-  if(!force && auCur === w && AU && !AU.paused) return;
-  if(cfgOf(w).kind === "none"){
-    if(w === "main" && auCur && auCur !== "main" && AU && !AU.paused) return;   // không có nhạc chung thì để yên
-    if(w === "main"){ musicPause(); }
-    return;
-  }
+  if(!force && auCur === w && musPlaying()) return;
+  /* về trang chủ hay sang trò không có nhạc riêng thì luôn trả lại nhạc chung;
+     nhạc chung để "Không" thì tắt hẳn, không để nhạc của trò trước chạy tiếp */
+  if(cfgOf(w).kind === "none"){ musicPause(); auCur = w === "main" ? null : auCur; return; }
   await playTrack(w);
 }
-function musicPause(){ if(AU) AU.pause(); musWanted = false; updMusBtn(); }
+function musicPause(){ if(AU) AU.pause(); ytStop(); musWanted = false; updMusBtn(); }
+const musPlaying = () => ypOn || !!(AU && !AU.paused && !AU.ended);
 function armFirstGesture(){
   if(musArmed) return; musArmed = true;
-  const go = () => { if(musWanted && AU) AU.play().then(updMusBtn).catch(()=>{});
+  const go = () => { if(musWanted){
+      if(ypOn){ try{ YP && YP.playVideo && YP.playVideo(); }catch(e){} setTimeout(updMusBtn, 400); }
+      else if(AU) AU.play().then(updMusBtn).catch(()=>{});
+    }
     removeEventListener("pointerdown", go); removeEventListener("keydown", go); musArmed = false; };
   addEventListener("pointerdown", go); addEventListener("keydown", go);
 }
 function updMusBtn(){
   const b = $("bMus"); if(!b) return;
   b.hidden = !musOn();
-  const playing = AU && !AU.paused && !AU.ended;
+  const playing = musPlaying();
   b.classList.toggle("on", !!playing);
   $("mIcOn").style.display = playing ? "" : "none";
   $("mIcOff").style.display = playing ? "none" : "";
@@ -2020,7 +2095,7 @@ function fillGameMus(){
   $("gmVolL").textContent = c.vol + "%";
   $("gmFileWrap").hidden = c.kind !== "file"; $("gmUrlWrap").hidden = c.kind !== "url";
   $("sumGMus").textContent = c.kind === "file" ? (c.fileName ? "Đang dùng: " + c.fileName : "Chưa chọn file nhạc nào.")
-    : c.kind === "url" ? (c.url ? "Đang dùng đường dẫn ở trên." : "Chưa nhập đường dẫn.")
+    : c.kind === "url" ? (c.url ? (ytId(c.url) ? "Đang dùng YouTube: " + ytId(c.url) : "Đang dùng link file nhạc ở trên.") : "Chưa nhập đường dẫn.")
     : "Trò này dùng chung nhạc nền của trang.";
 }
 function fillGamePane(){
@@ -2043,7 +2118,12 @@ function fillPrefs(){
   $("mAuto").value = m.auto ? "1" : "0"; $("mDuck").value = m.duck ? "1" : "0";
   $("mFileWrap").hidden = m.kind !== "file"; $("mUrlWrap").hidden = m.kind !== "url";
   $("sumMus").textContent = m.kind === "file" ? (m.fileName ? "Đang dùng: " + m.fileName : "Chưa chọn file nhạc nào.")
-    : m.kind === "url" ? (m.url ? "Đang dùng đường dẫn ở trên." : "Chưa nhập đường dẫn.") : "Nhạc nền đang tắt.";
+    : m.kind === "url" ? (m.url ? (ytId(m.url) ? "Đang dùng YouTube: " + ytId(m.url) : "Đang dùng link file nhạc ở trên.") : "Chưa nhập đường dẫn.") : "Nhạc nền đang tắt.";
+  const k = PREF.adm;
+  $("kOn").value = k.on ? "1" : "0"; $("kPw").value = ""; $("kPw2").value = "";
+  $("kWrap").hidden = !k.on; $("kWrap2").hidden = !k.on;
+  $("sumKey").textContent = k.on ? (k.h ? "Đang có mật khẩu. Để trống hai ô trên nếu muốn giữ nguyên." : "Chưa đặt mật khẩu — hãy nhập rồi bấm LƯU CÀI ĐẶT.")
+    : "Ai cũng mở được Quản trị.";
   $("dFx").value = d.fx ? "1" : "0"; $("dPet").value = d.petals; $("dDrum").value = d.drum ? "1" : "0";
   $("dSpeed").value = d.speed; $("dCele").value = d.cele ? "1" : "0";
 }
@@ -2056,15 +2136,61 @@ function readPrefs(){
   m.auto = $("mAuto").value === "1"; m.duck = $("mDuck").value === "1";
   d.fx = $("dFx").value === "1"; d.petals = $("dPet").value; d.drum = $("dDrum").value === "1";
   d.speed = $("dSpeed").value; d.cele = $("dCele").value === "1";
+  /* mật khẩu quản trị */
+  const kOn = $("kOn").value === "1", p1 = $("kPw").value, p2 = $("kPw2").value;
+  if(!kOn){ PREF.adm.on = false; }
+  else if(p1 || p2){
+    if(p1 !== p2){ $("sumKey").textContent = "Hai ô mật khẩu chưa khớp — chưa đổi được mật khẩu."; }
+    else if(p1.length < 4){ $("sumKey").textContent = "Mật khẩu cần ít nhất 4 ký tự — chưa đổi được."; }
+    else { PREF.adm.on = true; admOk = true;
+      pwHash(p1).then(h => { PREF.adm.h = h; savePref(); $("sumKey").textContent = "Đã đặt mật khẩu mới."; }); }
+  }
+  else if(PREF.adm.h){ PREF.adm.on = true; }
+  else { $("sumKey").textContent = "Chưa có mật khẩu nào — hãy nhập mật khẩu rồi lưu lại."; PREF.adm.on = false; }
   const gc = PREF.gmus[admG];
-  if(gc){ gc.kind = $("gmKind").value; gc.url = $("gmUrl").value.trim(); gc.vol = +$("gmVol").value; }
+  let gChanged = false;
+  if(gc){
+    const gkB = gc.kind, guB = gc.url;
+    gc.kind = $("gmKind").value; gc.url = $("gmUrl").value.trim(); gc.vol = +$("gmVol").value;
+    gChanged = (gc.kind !== gkB || gc.url !== guB);
+  }
   savePref();
   setSound(a.on); setFx(d.fx); celeOn = d.cele;
   applyDisplay();
-  if(m.kind !== kindBefore || m.url !== urlBefore){ auCur = null; musicPause(); }
+  if(m.kind !== kindBefore || m.url !== urlBefore || (gChanged && auCur === admG)){ auCur = null; ypId = null; musicPause(); }
   musicVol(1); syncMusic();
   updMusBtn();
 }
+/* ===================== KHOÁ TRANG QUẢN TRỊ ===================== */
+let admOk = false;          /* mở khoá một lần cho tới khi tải lại trang */
+async function pwHash(t){
+  try{
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("oft-lucky|" + t));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
+  }catch(e){ let h = 5381; for(const c of ("oft-lucky|"+t)) h = ((h*33) ^ c.charCodeAt(0)) >>> 0; return "f" + h.toString(16); }
+}
+const admLocked = () => !!(PREF.adm && PREF.adm.on && PREF.adm.h) && !admOk;
+function askPw(){
+  $("kErr").textContent = ""; $("kAsk").value = "";
+  $("kModal").setAttribute("open","");
+  setTimeout(() => $("kAsk").focus(), 30);
+}
+async function tryPw(){
+  const h = await pwHash($("kAsk").value);
+  if(h === PREF.adm.h){ admOk = true; $("kModal").removeAttribute("open"); openSet("proj"); }
+  else { $("kErr").textContent = "Mật khẩu chưa đúng."; $("kAsk").select(); }
+}
+$("kOk").onclick = tryPw;
+$("kCancel").onclick = () => $("kModal").removeAttribute("open");
+$("kAsk").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); tryPw(); } });
+$("kModal").onclick = e => { if(e.target.id === "kModal") $("kModal").removeAttribute("open"); };
+$("kOn").addEventListener("change", e => {
+  const on = e.target.value === "1";
+  $("kWrap").hidden = !on; $("kWrap2").hidden = !on;
+  $("sumKey").textContent = on && PREF.adm.h ? "Đang có mật khẩu. Để trống hai ô trên nếu muốn giữ nguyên."
+    : on ? "Đặt mật khẩu rồi bấm LƯU CÀI ĐẶT." : "Ai cũng mở được Quản trị.";
+});
+
 function openSet(tab){
   if(busy) return;
   draft = clone(CFG);
@@ -2115,7 +2241,7 @@ function saveSet(){
   saveCfg(); $("sModal").removeAttribute("open"); render();
   alertBar("Đã lưu dự án <b>" + esc((projMeta(IDX.cur)||{}).name || "") + "</b>.", 3500);
 }
-$("bSet").onclick = () => openSet("proj");
+$("bSet").onclick = () => { if(admLocked()) askPw(); else openSet("proj"); };
 $("sCancel").onclick = () => $("sModal").removeAttribute("open");
 $("sSave").onclick = saveSet;
 $("pSel").onchange = e => { if(busy){ e.target.value = IDX.cur; return; } projOpen(e.target.value); render(); };
@@ -2145,7 +2271,11 @@ $("sModal").onclick = e => { if(e.target.id === "sModal") $("sModal").removeAttr
 /* các nút trong thẻ Âm thanh / Hiển thị */
 ["aVol","aWinVol","mVol","gmVol"].forEach(id => $(id).addEventListener("input", e => {
   $(id + "L").textContent = e.target.value + "%";
-  if((id === "mVol" && auCur === "main") || (id === "gmVol" && auCur === admG)) if(AU) AU.volume = Math.min(1, e.target.value/100);
+  if((id === "mVol" && auCur === "main") || (id === "gmVol" && auCur === admG)){
+    const v = Math.min(1, e.target.value/100);
+    if(ypOn){ try{ YP && YP.setVolume && YP.setVolume(Math.round(v*100)); }catch(x){} }
+    if(AU) AU.volume = v;
+  }
 }));
 $("mKind").addEventListener("change", e => {
   $("mFileWrap").hidden = e.target.value !== "file";
@@ -2297,6 +2427,7 @@ addEventListener("keydown", e => {
   if(/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) return;
   if($("cele").hasAttribute("open")){
     if(e.code==="Space"||e.key==="Enter"||e.key==="Escape"){ e.preventDefault(); celeHide(); } return; }
+  if($("kModal").hasAttribute("open")){ if(e.key==="Escape") $("kModal").removeAttribute("open"); return; }
   if($("sModal").hasAttribute("open")){ if(e.key==="Escape") $("sModal").removeAttribute("open"); return; }
   if($("modal").hasAttribute("open")){ if(e.key==="Escape") $("modal").removeAttribute("open"); return; }
   if(!$("ready").hidden){
