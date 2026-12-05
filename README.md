@@ -72,9 +72,9 @@ Mặc định mỗi máy giữ cài đặt riêng trong trình duyệt. Muốn m
 Trên VPS, trong thư mục kho mã (nơi có `update.sh`):
 
 ```bash
-cd ~/lucky-oft          # hoặc đường dẫn kho mã trên máy chủ
+cd /opt/lucky-oft
 git pull
-sudo bash deploy/install-sync.sh
+bash deploy/install-sync.sh
 ```
 
 Lệnh in ra **khoá đẩy** ở cuối. Chép khoá đó, mở trang web trên máy bạn dùng để
@@ -102,7 +102,7 @@ Giới hạn mặc định: 400 MB mỗi file nhạc, tổng 3 GB. Đổi trong
 ### Gỡ
 
 ```bash
-sudo bash deploy/uninstall-sync.sh
+bash /opt/lucky-oft/deploy/uninstall-sync.sh
 ```
 
 Trả nginx về như cũ, dữ liệu trong `/var/lib/lucky` vẫn còn.
