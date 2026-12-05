@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 05:54 UTC -->
+<!-- build: 2026-12-05 06:16 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -338,7 +338,7 @@ body.ingame .menuWrap{display:none}
   background:linear-gradient(180deg,#120000 0%,#3A0303 15%,#7E0A0A 50%,#3A0303 85%,#120000 100%);
   box-shadow:0 0 0 3px var(--gold-lo),0 0 0 5px var(--gold-hi),0 14px 32px -14px #000,inset 0 0 30px rgba(0,0,0,.75)}
 .strip{position:absolute;inset:0;will-change:transform}
-.cell{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;font-weight:800;
+.cell{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;font-weight:800;
   font-variant-numeric:tabular-nums;color:var(--gold-hi);text-shadow:0 0 18px rgba(245,200,76,.55),0 2px 0 #6B4A09;
   line-height:1.05;overflow:hidden}
 .slot.blank{background:rgba(255,243,184,.045);box-shadow:0 0 0 2px rgba(245,200,76,.3)}
@@ -491,21 +491,49 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
 .tile.won{background:transparent;color:rgba(245,200,76,.2);border-style:dashed;border-color:rgba(245,200,76,.16)}
 .tile.cur{background:linear-gradient(170deg,#FFFBE8,var(--gold-hi) 35%,var(--gold));color:#4A0404;border-color:#fff;
   box-shadow:0 0 0 3px rgba(245,200,76,.28),0 8px 18px -8px rgba(245,200,76,.9);transform:scale(1.07)}
-.rail{padding:13px;max-height:calc(100vh - 86px);overflow:auto;position:sticky;top:70px;scrollbar-width:thin}
+.rail{padding:13px 9px 13px 13px;max-height:calc(100vh - 86px);overflow:hidden;position:sticky;top:70px;
+  display:flex;flex-direction:column;gap:10px}
+.railScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:7px;
+  /* mờ dần hai đầu để thấy còn nội dung phía trên/dưới */
+  mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 14px),transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 14px),transparent 100%)}
+/* thanh cuộn vàng, thay cho thanh mặc định của trình duyệt */
+.railScroll,.sbody,.envWrap{scrollbar-width:thin;scrollbar-color:rgba(245,200,76,.5) transparent}
+.railScroll::-webkit-scrollbar,.sbody::-webkit-scrollbar,.envWrap::-webkit-scrollbar{width:9px;height:9px}
+.railScroll::-webkit-scrollbar-track,.sbody::-webkit-scrollbar-track,.envWrap::-webkit-scrollbar-track{
+  background:rgba(0,0,0,.3);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+.railScroll::-webkit-scrollbar-thumb,.sbody::-webkit-scrollbar-thumb,.envWrap::-webkit-scrollbar-thumb{
+  border-radius:999px;border:2px solid transparent;background-clip:padding-box;
+  background-image:linear-gradient(180deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));
+  box-shadow:inset 0 0 0 1px rgba(43,1,1,.35)}
+.railScroll::-webkit-scrollbar-thumb:hover,.sbody::-webkit-scrollbar-thumb:hover{
+  background-image:linear-gradient(180deg,#FFFBE8,var(--gold-hi) 50%,var(--gold))}
+.railScroll::-webkit-scrollbar-corner{background:transparent}
+@media (max-width:1180px){.rail{position:static;max-height:none;overflow:visible}
+  .railScroll{overflow:visible;mask-image:none;-webkit-mask-image:none;padding-right:0}}
 @media (max-width:1180px){.rail{position:static;max-height:none}}
-.item{display:block;width:100%;text-align:left;border-radius:11px;padding:10px 12px 10px 14px;margin-bottom:6px;
-  background:rgba(255,243,184,.045);border:1px solid transparent;border-left:4px solid var(--tc,var(--gold));
-  transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
-.item:hover:not(:disabled){background:rgba(255,243,184,.11);transform:translateX(2px)}
-.item.sel{background:rgba(245,200,76,.15);border-color:rgba(245,200,76,.5)}
+.item{position:relative;display:block;width:100%;text-align:left;border-radius:12px;padding:9px 12px 10px 15px;margin-bottom:7px;
+  background:linear-gradient(170deg,rgba(255,243,184,.075),rgba(255,243,184,.03));
+  border:1px solid rgba(245,200,76,.16);border-left:3px solid var(--tc,var(--gold));
+  transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
+.item:hover:not(:disabled){background:linear-gradient(170deg,rgba(255,243,184,.15),rgba(255,243,184,.06));
+  border-color:rgba(245,200,76,.4);transform:translateX(2px)}
+.item.sel{background:linear-gradient(170deg,rgba(245,200,76,.22),rgba(245,200,76,.08));
+  border-color:rgba(245,200,76,.6);box-shadow:0 0 0 1px rgba(245,200,76,.25),0 10px 22px -14px rgba(245,200,76,.8)}
+.item.sel::after{content:"";position:absolute;left:-3px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
 .item.sel .r2{color:var(--gold-hi)}
-.r1{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.07em;color:var(--mute);text-transform:uppercase}
+.item:disabled{opacity:.75}
+.r1{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.09em;
+  color:var(--mute);text-transform:uppercase}
 .r2{font-size:13.5px;font-weight:600;line-height:1.35;margin-top:3px}
 .pair{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;line-height:1.3}
+.pair+.pair{padding-top:4px;border-top:1px solid rgba(245,200,76,.1)}
 .chip{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;font-weight:800;font-size:12px;
   border-radius:6px;padding:1px 8px;flex:none;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pair span{color:var(--mute)}
-.ok{color:#8FD6A8;font-weight:700}
+.ok{display:inline-block;color:#9FE2B6;font-weight:800;font-size:9.5px;letter-spacing:.08em;
+  padding:1px 7px;border-radius:999px;background:rgba(60,160,105,.2);border:1px solid rgba(143,214,168,.4)}
 .t1{--tc:var(--t1)}.t2{--tc:var(--t2)}.t3{--tc:var(--t3)}.t4{--tc:var(--t4)}.t5{--tc:var(--t5)}.tr{--tc:var(--gold)}
 .empty{padding:16px 6px;text-align:center;color:var(--mute);font-size:12.5px;line-height:1.5}
 
@@ -770,7 +798,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
  </div>
  <aside class="rail panel">
    <div class="shead"><h3 id="railH">Kết quả</h3><em>bấm để xem</em></div>
-   <div id="list"></div>
+   <div class="railScroll"><div id="list"></div></div>
  </aside>
 </main>
 
@@ -1456,12 +1484,14 @@ function setBusy(v){ busy = v; if(PREF.mus.duck) musicVol(v ? .28 : 1); }
 
 /* ===================== Ô QUAY ===================== */
 const STEPS = 26;
+/* Ô quay dùng đơn vị phần trăm, không đo pixel: đổi cỡ màn hình hay bật trình chiếu
+   giữa lúc đang quay thì con số vẫn khớp ô, không bị lệch nửa chừng. */
 function spin(slot, target, face, dur, done){
-  const strip = slot.firstElementChild, h = slot.getBoundingClientRect().height;
+  const strip = slot.firstElementChild;
   const pool = face.length ? face : [target];
   let html = "";
-  for(let k=0;k<STEPS;k++) html += '<div class="cell" style="height:'+h+'px">' + esc(pool[rnd(pool.length)]) + '</div>';
-  html += '<div class="cell" style="height:'+h+'px">' + esc(target) + '</div>';
+  for(let k=0;k<STEPS;k++) html += '<div class="cell">' + esc(pool[rnd(pool.length)]) + '</div>';
+  html += '<div class="cell">' + esc(target) + '</div>';
   strip.innerHTML = html;
   if(dur){
     strip.style.transition = "none"; strip.style.transform = "translateY(0)";
@@ -1470,7 +1500,7 @@ function spin(slot, target, face, dur, done){
     let t = 55, el = 0;
     (function tk(){ if(el > dur-120) return; tick(); el += t; t = Math.min(240,t*1.085); setTimeout(tk,t); })();
   }
-  strip.style.transform = "translateY(" + (-STEPS*h) + "px)";
+  strip.style.transform = "translateY(" + (-STEPS*100) + "%)";
   setTimeout(done, dur+30);
 }
 function bodyHTML(p, thumb){
@@ -1675,6 +1705,13 @@ function renderRail(){
 
 /* ===================== TRÒ 1 & 5: LỒNG QUAY SỐ / RÚT THĂM THEO TÊN ===================== */
 function colsFor(n){ return n<=3 ? n : n<=8 ? 3 : n<=12 ? 4 : 5; }
+let nextR = 0;                      /* lượt trống kế tiếp, 0 nghĩa là hết lượt */
+function nextFreeRound(g){
+  const c = CFG.g[g], R = RES[g].rounds || {};
+  for(let i = selRound + 1; i <= c.rounds; i++) if(!R[i]) return i;
+  for(let i = 1; i < selRound; i++) if(!R[i]) return i;
+  return 0;
+}
 function renderSlot(){
   const g = GAME, c = CFG.g[g], nameMode = g === "name";
   if(selRound > c.rounds) selRound = 1;
@@ -1691,10 +1728,16 @@ function renderSlot(){
     ? d.ts.map((t,i) => cardHTML(t, prizeOfUid(d.us[i]), nameMode)).join("")
     : Array(c.per).fill(blankCard(nameMode)).join("");
   const can = !checkCfg(g).includes("Cấu hình") && freeT(g).length >= c.per && freeU(g).length >= c.per;
-  setSeal(busy ? "ĐANG<br>QUAY…" : d ? "ĐÃ<br>XONG" : "QUAY<br>LƯỢT " + selRound, !!d && !busy, busy || !!d || !can);
+  /* lượt này xong rồi thì nút chính chuyển thành "sang lượt sau", để lúc trình chiếu
+     (cột phải bị ẩn) người dẫn vẫn đi tiếp được mà không phải thoát ra */
+  nextR = (d && !busy) ? nextFreeRound(g) : 0;
+  setSeal(busy ? "ĐANG<br>QUAY…" : nextR ? "LƯỢT<br>" + nextR : d ? "ĐÃ<br>XONG" : "QUAY<br>LƯỢT " + selRound,
+          !!d && !busy && !nextR, busy || (!!d && !nextR) || (!d && !can));
   $("bUndo").hidden = !(d && !busy);
   $("bUndo").classList.remove("armed"); $("bUndo").textContent = "Hủy lượt " + selRound + " để quay lại";
-  $("hint").innerHTML = busy ? "" : d ? "Lượt này đã có kết quả — chọn lượt khác ở cột bên phải."
+  $("hint").innerHTML = busy ? ""
+    : nextR ? "Lượt này đã quay xong — bấm để sang <b>lượt " + nextR + "</b>."
+    : d ? "Đã quay hết các lượt. Muốn quay lại lượt nào thì chọn ở cột bên phải."
     : !can ? "Không đủ vé hoặc suất quà còn lại cho lượt này."
     : "Quay ngẫu nhiên <b>"+c.per+"</b> trong <b>"+freeT(g).length+"</b> vé còn lại, ghép với <b>"+c.per+"</b> suất quà bất kỳ — nhấn <kbd>Space</kbd>";
 }
@@ -2024,6 +2067,7 @@ function celeHide(){
   $("cele").removeAttribute("open");
 }
 const draw = () => { const g = GAME;
+  if((g==="slot"||g==="name") && nextR){ selRound = nextR; render(); return; }   /* sang lượt kế tiếp */
   if(g==="slot"||g==="name") drawSlot();
   else if(g==="wheel") drawWheel();
   else if(g==="bingo") drawBingo();
