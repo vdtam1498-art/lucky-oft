@@ -37,6 +37,14 @@ sync_service() {
         install -D -m 755 "$src" "$dst"
         systemctl restart lucky-sync || true
         echo "[$(date '+%F %T')] Da cap nhat dich vu dong bo va khoi dong lai."
+        return 0
+    fi
+    # File da moi nhung tien trinh co the van la ban cu (truoc day cai dat khong
+    # restart). Hoi thu mot duong dan chi ban moi moi co; khong tra loi thi restart.
+    if grep -q '/api/projects' "$src" \
+       && ! curl -fsS --max-time 3 http://127.0.0.1:8099/api/projects >/dev/null 2>&1; then
+        systemctl restart lucky-sync || true
+        echo "[$(date '+%F %T')] Dich vu dong bo chay ban cu -> da khoi dong lai."
     fi
 }
 
