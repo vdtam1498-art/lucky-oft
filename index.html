@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 13:02 UTC -->
+<!-- build: 2026-12-07 13:06 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -2288,13 +2288,39 @@ function fitEnv(){
   const cellH = (avail - (rows - 1) * gap) / rows;
   const fs = Math.max(9, Math.min(26, cellH * 0.34));
   box.style.setProperty("--efs", fs.toFixed(1) + "px");
-  const need = wordW(FUW, fs, cs.fontFamily) + fs * 0.5 + 8;   /* + nét chữ nghiêng và đệm hai bên */
+  const fu = box.querySelector(".fu");
+  const fam = fu ? getComputedStyle(fu).fontFamily : cs.fontFamily;   /* chữ trên bao dùng font có chân, rộng hơn font giao diện */
+  const need = wordW(FUW, fs, fam) + fs * 0.6 + 9;
   const room = (box.parentElement.clientWidth - (cols - 1) * gap) / cols;
   const cellW = Math.min(room, Math.max(cellH / 1.06, need));
   /* chặn trần tỉ lệ: ít bao mà màn cao thì bao sẽ thành thanh dọc rất hẹp */
   box.style.setProperty("--ear", Math.min(1.55, cellH / Math.max(1, cellW)).toFixed(4));
+  requestAnimationFrame(fitEnvText);
+}
+/* Lưới chống cắt chữ: đo trên DOM thật (canvas không tính letter-spacing, và
+   font Fraunces tải xong mới có bề ngang đúng). Nới bao rộng thêm; hết chỗ
+   ngang mới chịu thu nhỏ chữ. */
+function fitEnvText(){
+  const box = $("envGrid");
+  if(!box || !box.offsetParent) return;
+  const one = box.querySelector(".env"); if(!one) return;
+  let over = 1;
+  box.querySelectorAll(".fu").forEach(f => { if(f.clientWidth > 0) over = Math.max(over, f.scrollWidth / f.clientWidth); });
+  if(over <= 1.002) return;
+  const cs = getComputedStyle(box);
+  const cols = +cs.getPropertyValue("--ecols") || 10;
+  const gap = parseFloat(cs.columnGap) || 8;
+  const ear = parseFloat(cs.getPropertyValue("--ear")) || 1.06;
+  const cellW = one.getBoundingClientRect().width;
+  const room = (box.parentElement.clientWidth - (cols - 1) * gap) / cols;
+  const want = cellW * over + 2;
+  if(want <= room){ box.style.setProperty("--ear", (ear * cellW / want).toFixed(4)); return; }
+  if(room > cellW + 0.5) box.style.setProperty("--ear", (ear * cellW / room).toFixed(4));
+  const fs = parseFloat(cs.getPropertyValue("--efs")) || 14;
+  box.style.setProperty("--efs", Math.max(8, fs * (room / want) * 0.98).toFixed(1) + "px");
 }
 addEventListener("resize", () => requestAnimationFrame(fitEnv));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitEnv());
 function renderEnv(g){
   ensureOrder(g);
   const tree = g === "hailoc", box = tree ? $("treeBox") : $("envGrid");
