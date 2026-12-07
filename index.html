@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 15:04 UTC -->
+<!-- build: 2026-12-07 15:20 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -2374,43 +2374,48 @@ function fitEnvText(){
 }
 /* Tên quà trong bao đã mở: thu nhỏ dần cho tới khi hiện đủ chữ, không bị cắt
    ngang. Dùng chung cho cả lưới bao lì xì lẫn cành mai hái lộc. */
-function fitGot(box){
+function fitGot(box, again){
   if(!box || !box.offsetParent) return;
   const list = [...box.querySelectorAll(".env.opened .got")];
   box.style.removeProperty("--gfs");
   if(!list.length) return;
   const base = parseFloat(getComputedStyle(list[0]).fontSize) || 12;
-  /* Bao có ảnh và bao không ảnh có chỗ đặt chữ khác nhau; trong mỗi kiểu chỉ
-     cần đo cái tên dài nhất, vì các bao còn lại cùng cỡ thì dễ vừa hơn. */
-  const pick = {};
+  /* Mỗi bao một cỡ chữ riêng: tên ngắn giữ chữ to, chỉ tên dài mới phải nhỏ
+     lại. Gộp các bao cùng tên quà và cùng kiểu (có ảnh / không ảnh) lại thành
+     một nhóm, đo một cái rồi áp cho cả nhóm cho đỡ nặng máy. */
+  const groups = {};
   for(const g of list){
-    const k = g.closest(".env").classList.contains("wimg") ? "w" : "n";
-    if(!pick[k] || g.textContent.length > pick[k].textContent.length) pick[k] = g;
+    const k = (g.closest(".env").classList.contains("wimg") ? "w|" : "n|") + g.textContent;
+    (groups[k] = groups[k] || []).push(g);
   }
-  const probe = Object.values(pick);
-  const lines = (g, fs) => {
-    const sp = g.firstElementChild; if(!sp) return;
+  const clampOf = (g, fs) => {
+    const sp = g.firstElementChild; if(!sp) return "1";
     const lh = parseFloat(getComputedStyle(sp).lineHeight) || fs * 1.16;
-    sp.style.setProperty("-webkit-line-clamp", String(Math.max(1, Math.floor((g.clientHeight + 0.5) / lh))));
+    return String(Math.max(1, Math.floor((g.clientHeight + 0.5) / lh)));
   };
-  const fits = fs => {
-    box.style.setProperty("--gfs", fs.toFixed(2) + "px");
-    probe.forEach(g => lines(g, fs));
-    for(const g of probe){
-      const sp = g.firstElementChild; if(!sp) continue;
-      if(sp.scrollHeight > sp.clientHeight + 0.5) return false;
-      if(sp.scrollWidth > sp.clientWidth + 0.5) return false;
+  for(const k in groups){
+    const arr = groups[k], rep = arr[0], sp = rep.firstElementChild;
+    const fits = fs => {
+      rep.style.fontSize = fs.toFixed(2) + "px";
+      if(!sp) return true;
+      sp.style.setProperty("-webkit-line-clamp", clampOf(rep, fs));
+      return sp.scrollHeight <= sp.clientHeight + 0.5 && sp.scrollWidth <= sp.clientWidth + 0.5;
+    };
+    let best = base;
+    if(!fits(base)){
+      let lo = 4.5, hi = base;
+      for(let i = 0; i < 9; i++){ const m = (lo + hi) / 2; if(fits(m)) lo = m; else hi = m; }
+      best = lo; fits(lo);
     }
-    return true;
-  };
-  let best = base;
-  if(!fits(base)){
-    let lo = 5, hi = base;
-    for(let i = 0; i < 9; i++){ const mid = (lo + hi) / 2; if(fits(mid)) lo = mid; else hi = mid; }
-    best = lo; fits(lo);
+    const ln = clampOf(rep, best), px = best.toFixed(2) + "px";
+    arr.forEach(g => { g.style.fontSize = px;
+      const s2 = g.firstElementChild; if(s2) s2.style.setProperty("-webkit-line-clamp", ln); });
   }
-  box.style.setProperty("--gfs", best.toFixed(2) + "px");
-  list.forEach(g => lines(g, best));
+  /* Nếu lúc đo bao chưa kịp dựng xong thì mọi số đo đều bằng 0 và cái gì cũng
+     "vừa". Kiểm lại lần cuối, còn chữ bị cắt thì đo lại sau một nhịp. */
+  const bad = list.some(g => { const sp = g.firstElementChild; return sp &&
+    (sp.scrollHeight > sp.clientHeight + 0.5 || sp.scrollWidth > sp.clientWidth + 0.5); });
+  if(bad && (again || 0) < 4) setTimeout(() => fitGot(box, (again || 0) + 1), 160);
 }
 function fitEnvAll(){ fitEnv(); fitGot($("envGrid")); fitGot($("treeBox")); }
 addEventListener("resize", () => requestAnimationFrame(fitEnvAll));
