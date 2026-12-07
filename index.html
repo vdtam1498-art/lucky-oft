@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 14:39 UTC -->
+<!-- build: 2026-12-07 15:04 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -447,10 +447,18 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 @media (max-width:420px){.envGrid{--ecols:4}}
 .treeBox{position:relative;width:min(800px,100%);margin:0 auto;aspect-ratio:1/.86}
 .treeBox>svg.tree{position:absolute;inset:0;width:100%;height:100%}
-.treeBox .env{position:absolute;width:clamp(32px,5.5%,50px);translate:-50% -50%}
+.treeBox .env{position:absolute;width:clamp(36px,6.6%,60px);translate:-50% -50%;
+  transition:width .25s var(--ease),transform .2s var(--ease),filter .2s var(--ease)}
+/* bao đã mở nở to hơn và nổi lên trên để đọc được tên quà */
+.treeBox .env.opened{width:clamp(49px,8.9%,80px);z-index:4}
 .treeBox .env::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:12px;
   background:linear-gradient(180deg,transparent,rgba(245,200,76,.8));translate:-50% 0}
-.treeBox .env .got{font-size:clamp(6px,.82vw,9px);line-height:1.15}
+.treeBox .env .got{font-size:var(--gfs,min(22cqw,11px));line-height:1.14}
+/* Bao trên cành nhỏ hơn nhiều so với lưới bao lì xì: bỏ ảnh quà đi, dành
+   trọn bao cho tên quà, còn ảnh thì đã hiện to trong bảng chúc mừng. */
+.treeBox .env.opened .evimg{display:none}
+.treeBox .env.opened .got{position:absolute;inset:2px;max-height:none;display:grid;place-items:center}
+.treeBox .env.opened .got>span{-webkit-line-clamp:5}
 .treeBox .env .fu{font-size:min(23cqw,13px)}
 .treeBox .env .tk{font-size:9px;padding:0 4px}
 .env{position:relative;aspect-ratio:3/4;border-radius:9px;cursor:pointer;display:grid;place-items:center;
@@ -468,7 +476,7 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
   box-shadow:0 10px 22px -8px rgba(245,200,76,.7)}
 .env.opened .fu{display:none}
 .env.opened::after{display:none}
-.env .got{display:none;padding:3px;font-size:min(20cqw,14px);font-weight:700;line-height:1.18;color:#4A0404;
+.env .got{display:none;padding:3px 2px;font-size:var(--gfs,min(20cqw,14px));font-weight:700;line-height:1.16;color:#4A0404;
   text-align:center;overflow:hidden}
 .env.opened .got{display:block}
 .env .tk{position:absolute;top:-9px;left:50%;translate:-50% 0;background:linear-gradient(170deg,var(--gold-hi),var(--gold));
@@ -607,17 +615,18 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
   border-bottom:0;border-left:3px solid var(--gold);object-fit:cover}
 #wheelOut .pcard.big .pbody{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;
   justify-content:center;align-items:flex-start;text-align:left;gap:3px;padding:8px 13px}
-.env .evimg{display:none;position:absolute;left:3px;top:3px;width:calc(100% - 6px);height:calc(62% - 3px);
+.env .evimg{display:none;position:absolute;left:3px;top:3px;width:calc(100% - 6px);height:calc(57% - 3px);
   object-fit:cover;border-radius:6px;z-index:1}
 .env.opened{overflow:hidden}
 .env.opened.wimg .evimg{display:block}
-.env.opened.wimg .got{position:absolute;left:2px;right:2px;bottom:2px;max-height:38%;z-index:2}
+.env.opened.wimg .got{position:absolute;left:2px;right:2px;top:57%;bottom:2px;
+  display:grid;place-items:center;z-index:2}
 /* bao không có ảnh quà: tên quà dùng trọn bao, không bị cắt */
 .env.opened.noimg .got{position:absolute;inset:2px;display:grid;place-items:center;z-index:2}
 /* tên quà dài thì cắt bằng dấu ba chấm chứ không cắt ngang dòng chữ */
 .env .got>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;
   max-width:100%;overflow-wrap:anywhere}
-.env.opened.wimg .got>span{-webkit-line-clamp:2}
+.env.opened.wimg .got>span{-webkit-line-clamp:3}
 .lixi .celeimg{display:block;max-height:30vh;max-width:min(360px,80vw);margin:10px auto 0;border-radius:12px;
   border:2px solid var(--gold);box-shadow:0 10px 26px -10px #000}
 .lixi .pzname{margin:11px auto 0;font-family:var(--serif);font-weight:700;line-height:1.25;
@@ -2363,8 +2372,49 @@ function fitEnvText(){
     }
   });
 }
-addEventListener("resize", () => requestAnimationFrame(fitEnv));
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitEnv());
+/* Tên quà trong bao đã mở: thu nhỏ dần cho tới khi hiện đủ chữ, không bị cắt
+   ngang. Dùng chung cho cả lưới bao lì xì lẫn cành mai hái lộc. */
+function fitGot(box){
+  if(!box || !box.offsetParent) return;
+  const list = [...box.querySelectorAll(".env.opened .got")];
+  box.style.removeProperty("--gfs");
+  if(!list.length) return;
+  const base = parseFloat(getComputedStyle(list[0]).fontSize) || 12;
+  /* Bao có ảnh và bao không ảnh có chỗ đặt chữ khác nhau; trong mỗi kiểu chỉ
+     cần đo cái tên dài nhất, vì các bao còn lại cùng cỡ thì dễ vừa hơn. */
+  const pick = {};
+  for(const g of list){
+    const k = g.closest(".env").classList.contains("wimg") ? "w" : "n";
+    if(!pick[k] || g.textContent.length > pick[k].textContent.length) pick[k] = g;
+  }
+  const probe = Object.values(pick);
+  const lines = (g, fs) => {
+    const sp = g.firstElementChild; if(!sp) return;
+    const lh = parseFloat(getComputedStyle(sp).lineHeight) || fs * 1.16;
+    sp.style.setProperty("-webkit-line-clamp", String(Math.max(1, Math.floor((g.clientHeight + 0.5) / lh))));
+  };
+  const fits = fs => {
+    box.style.setProperty("--gfs", fs.toFixed(2) + "px");
+    probe.forEach(g => lines(g, fs));
+    for(const g of probe){
+      const sp = g.firstElementChild; if(!sp) continue;
+      if(sp.scrollHeight > sp.clientHeight + 0.5) return false;
+      if(sp.scrollWidth > sp.clientWidth + 0.5) return false;
+    }
+    return true;
+  };
+  let best = base;
+  if(!fits(base)){
+    let lo = 5, hi = base;
+    for(let i = 0; i < 9; i++){ const mid = (lo + hi) / 2; if(fits(mid)) lo = mid; else hi = mid; }
+    best = lo; fits(lo);
+  }
+  box.style.setProperty("--gfs", best.toFixed(2) + "px");
+  list.forEach(g => lines(g, best));
+}
+function fitEnvAll(){ fitEnv(); fitGot($("envGrid")); fitGot($("treeBox")); }
+addEventListener("resize", () => requestAnimationFrame(fitEnvAll));
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitEnvAll());
 function renderEnv(g){
   ensureOrder(g);
   const tree = g === "hailoc", box = tree ? $("treeBox") : $("envGrid");
@@ -2396,8 +2446,8 @@ function renderEnv(g){
   if(!tree){
     const cols = +getComputedStyle(box).getPropertyValue("--ecols") || 10;
     box.style.setProperty("--erows", Math.max(1, Math.ceil(n / cols)));
-    requestAnimationFrame(fitEnv);
   }
+  requestAnimationFrame(() => { if(!tree) fitEnv(); fitGot(box); });
   const left = n - RES[g].opened.length;
   hint.innerHTML = !tk ? (left ? "Bấm vào một bao bất kỳ để mở ra phần quà." : "Đã mở hết bao.")
     : pend ? "Bấm vào một bao lì xì bất kỳ để mở."
