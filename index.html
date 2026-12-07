@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 09:46 UTC -->
+<!-- build: 2026-12-07 10:44 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -62,8 +62,11 @@ body.nodrum .drum{opacity:.07}
   animation:swing 5.5s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(217,30,24,.55))}
 .lantern.l{left:clamp(8px,7vw,120px)}
 .lantern.r{right:clamp(8px,7vw,120px);animation-delay:-2.7s}
-.lantern.l2{left:clamp(90px,17vw,260px);width:clamp(40px,4.4vw,62px);animation-delay:-1.4s;opacity:.85}
-.lantern.r2{right:clamp(90px,17vw,260px);width:clamp(40px,4.4vw,62px);animation-delay:-4s;opacity:.85}
+.lantern.l2{left:clamp(90px,17vw,260px);width:clamp(40px,4.4vw,62px);animation-delay:-1.4s;opacity:.85;top:16px}
+.lantern.r2{right:clamp(90px,17vw,260px);width:clamp(40px,4.4vw,62px);animation-delay:-4s;opacity:.85;top:16px}
+/* chữ trên đèn lồng — tiếng Việt, mỗi đèn một chữ */
+.ltw{text-anchor:middle;font-family:var(--serif),Georgia,serif;font-size:21px;font-weight:700;
+  fill:#FFE9A8;letter-spacing:.2px;paint-order:stroke;stroke:rgba(122,9,9,.55);stroke-width:2.2px;stroke-linejoin:round}
 @keyframes swing{0%,100%{rotate:-4.5deg}50%{rotate:4.5deg}}
 .branch{position:absolute;top:-6px;width:clamp(170px,26vw,420px);transform-origin:top center;
   animation:sway 7s ease-in-out infinite}
@@ -103,7 +106,6 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
       <g stroke="#7A0909" stroke-width="1.6" opacity=".5" fill="none">
         <ellipse cx="50" cy="78" rx="13" ry="47"/><ellipse cx="50" cy="78" rx="27" ry="47"/></g>
       <ellipse cx="50" cy="78" rx="42" ry="47" fill="none" stroke="#FFD98A" stroke-width="2" opacity=".55"/>
-      <text x="50" y="90" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="34" font-weight="700" fill="#FFE9A8">福</text>
       <rect x="28" y="124" width="44" height="11" rx="3" fill="url(#lgo)"/>
       <g stroke="#F5C84C" stroke-width="2.4" stroke-linecap="round">
         <path d="M38 136v34M46 136v42M54 136v42M62 136v34M50 136v48"/></g>
@@ -147,10 +149,10 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
     </g>
   </svg>
 
-  <svg class="lantern l" viewBox="0 0 100 190"><use href="#lt"/></svg>
-  <svg class="lantern r" viewBox="0 0 100 190"><use href="#lt"/></svg>
-  <svg class="lantern l2" viewBox="0 0 100 190"><use href="#lt"/></svg>
-  <svg class="lantern r2" viewBox="0 0 100 190"><use href="#lt"/></svg>
+  <svg class="lantern l" viewBox="0 0 100 190"><use href="#lt"/><text class="ltw" x="50" y="88">Phúc</text></svg>
+  <svg class="lantern r" viewBox="0 0 100 190"><use href="#lt"/><text class="ltw" x="50" y="88">Lộc</text></svg>
+  <svg class="lantern l2" viewBox="0 0 100 190"><use href="#lt"/><text class="ltw" x="50" y="88">Thọ</text></svg>
+  <svg class="lantern r2" viewBox="0 0 100 190"><use href="#lt"/><text class="ltw" x="50" y="88">Tài</text></svg>
 
   <div class="cauDoi l">Tân niên hạnh phúc bình an tiến</div>
   <div class="cauDoi r">Xuân nhật vinh hoa phú quý lai</div>
@@ -235,7 +237,7 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 body.v-home .menuWrap,body.v-home .layout{display:none}
 /* trang gốc lucky.oftbyohta.com/ — chưa mở dự án nào, mọi thứ để trống */
 body.v-root .menuWrap,body.v-root .layout,body.v-root .stats,body.v-root .projwrap,
-body.v-root #bShow,body.v-root #bFull,body.v-root #bExport,body.v-root #bReset,
+body.v-root #bFull,body.v-root #bExport,body.v-root #bReset,
 body.v-root #bFx,body.v-root #bVoice,body.v-root #bSound{display:none}
 body:not(.v-root) #vRoot{display:none}
 .rootH{margin:6px 0 16px;font-family:var(--serif);font-weight:700;color:var(--gold-hi);
@@ -266,13 +268,12 @@ body.notready .stage>*:not(.ready){display:none}
 /* sân khấu lúc chờ ôm sát tấm thiệp, không chừa khoảng trống thừa làm tràn màn hình.
    Lớp phủ chuyển về dòng chảy bình thường, nếu để position:absolute thì overflow:hidden của .stage cắt mất thiệp. */
 body.notready .ready{position:static;background:none;padding:0;width:100%}
-body.notready .stage{min-height:0;display:grid;place-items:center;padding:clamp(8px,2vh,24px) 14px}
+body.notready .stage{min-height:calc(100vh - var(--above,128px) - 34px);display:grid;place-items:center;padding:clamp(8px,2vh,24px) 14px}
+body.notready .readyBox{width:min(min(430px,100%),56vh)}
 /* lúc chờ thì bỏ cột phải và khung sân khấu, để tấm thiệp đứng giữa trang */
 body.notready .layout{grid-template-columns:1fr;max-width:none;padding-bottom:8px}
 body.notready .panel{background:none;border-color:transparent;box-shadow:none}
 body.notready .panel::before,body.notready .panel::after{display:none}
-body.show.notready .stage{min-height:calc(100vh - 150px)}
-body.show .readyBox{width:min(min(430px,100%),56vh)}
 /* tấm thiệp mời bắt đầu — gọn, cân giữa, không phải khung rỗng trải ngang */
 .readyBox{position:relative;width:min(430px,100%);display:flex;flex-direction:column;align-items:center;
   gap:clamp(10px,1.8vh,16px);padding:clamp(22px,3.6vh,34px) 26px clamp(18px,2.8vh,26px);border-radius:18px;
@@ -326,8 +327,9 @@ body.ingame .menuWrap{display:none}
 }
 
 /* ---------- SÂN KHẤU ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:15px;padding:13px 18px 26px;max-width:1560px;margin:0 auto;align-items:start}
-@media (max-width:1180px){.layout{grid-template-columns:1fr;padding:12px}}
+/* một cột: sân khấu trên, bảng số, rồi thanh kết quả dưới cùng */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding:13px 18px 26px;max-width:1560px;margin:0 auto;align-items:start}
+@media (max-width:1180px){.layout{padding:12px}}
 .layout>div,.layout>aside{min-width:0}
 .panel{position:relative;border-radius:var(--r);background:linear-gradient(170deg,rgba(104,8,8,.78),rgba(38,1,1,.86));
   border:1px solid rgba(245,200,76,.34);box-shadow:0 0 0 1px rgba(255,243,184,.07) inset,0 20px 52px -26px #000}
@@ -408,14 +410,11 @@ body.nofx .pcard.k1,body.lowfx .pcard.k1{animation:none}
 .pcard.hid .pbody{opacity:0}
 /* Đang quay thì phần quà bị giấu, nếu để nguyên sẽ chừa một mảng trống lớn dưới con số.
    Cho ô số phủ kín thẻ trong lúc quay — không đổi kích thước thẻ nên không bị giật layout. */
-.pcard.hid .slot,body.show .pcard.hid .slot{position:absolute;inset:0;height:auto;border-radius:12px;border-bottom:0;z-index:2}
+.pcard.hid .slot{position:absolute;inset:0;height:auto;border-radius:12px;border-bottom:0;z-index:2}
 /* ô số rời khỏi dòng chảy nên phải bù lại đúng chiều cao nó vốn chiếm, thẻ mới không co giật */
 .pcard.hid,.pcard.blank{min-height:calc(clamp(80px,8.4vw,106px) + clamp(92px,10.5vw,128px))}
-body.show .pcard.hid,body.show .pcard.blank{min-height:calc(clamp(50px,11.4vh,132px) + clamp(58px,9vh,120px))}
 .pcard.hid .cell{font-size:clamp(52px,7.2vw,96px)}
 .pcard.hid.nm .cell{font-size:clamp(19px,2.4vw,34px)}
-body.show .pcard.hid .cell{font-size:clamp(40px,12vh,132px)}
-body.show .pcard.hid.nm .cell{font-size:clamp(16px,4vh,44px)}
 .pcard .pbody{transition:opacity .45s var(--ease)}
 .pcard.blank{border-style:dashed;border-color:rgba(245,200,76,.28)}
 .pcard.blank .pbody{background:rgba(253,246,226,.08);color:rgba(245,200,76,.3);min-height:78px}
@@ -437,7 +436,7 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 .envWrap{margin:14px 0 12px}
 /* Lưới bao lì xì cố định 10 cột, không có thanh cuộn: bề ngang lưới bị chặn lại
    sao cho 10 cột x số hàng vẫn nằm gọn trong khoảng chiều cao cho phép. */
-.envGrid{--ecols:10;--erows:1;--egap:9px;--eavail:calc(100vh - 300px);--ear:1.12;
+.envGrid{--ecols:10;--erows:1;--egap:10px;--eavail:calc(100vh - 290px);--ear:1.06;
   display:grid;gap:var(--egap);grid-template-columns:repeat(var(--ecols),1fr);
   width:min(100%, calc((var(--eavail) - (var(--erows) - 1) * var(--egap)) * var(--ecols) / (var(--erows) * var(--ear))
             + (var(--ecols) - 1) * var(--egap)));
@@ -458,8 +457,8 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
   background:linear-gradient(170deg,#E0342C,#9A1310 60%,#73100D);border:2px solid var(--gold);
   box-shadow:0 7px 16px -7px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,243,184,.4);
   transition:transform .2s var(--ease),filter .2s var(--ease)}
-.env .fu{font-family:var(--serif);font-weight:700;color:var(--gold-hi);font-size:min(2.6cqw + 4px,19px);
-  line-height:1;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.6);
+.env .fu{font-family:var(--serif);font-weight:700;color:var(--gold-hi);font-size:min(30cqw,26px);
+  line-height:1.05;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.6);
   padding:0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .env{container-type:inline-size}
 .env::after{content:"";position:absolute;left:8%;right:8%;top:26%;height:2px;background:rgba(245,200,76,.55)}
@@ -469,7 +468,7 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
   box-shadow:0 10px 22px -8px rgba(245,200,76,.7)}
 .env.opened .fu{display:none}
 .env.opened::after{display:none}
-.env .got{display:none;padding:4px;font-size:clamp(8px,1vw,11px);font-weight:700;line-height:1.2;color:#4A0404;
+.env .got{display:none;padding:3px;font-size:min(20cqw,14px);font-weight:700;line-height:1.18;color:#4A0404;
   text-align:center;overflow:hidden}
 .env.opened .got{display:block}
 .env .tk{position:absolute;top:-9px;left:50%;translate:-50% 0;background:linear-gradient(170deg,var(--gold-hi),var(--gold));
@@ -493,8 +492,6 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 .bingoRecent b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;border-radius:8px;padding:3px 11px;
   background:rgba(255,243,184,.1);border:1px solid rgba(245,200,76,.35);color:var(--gold-hi)}
 .bingoRecent b.new{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;border-color:#fff}
-body.show .bingoBox{margin:8px auto 5px;width:min(clamp(150px,31vh,340px),100%)}
-body.show .bingoRecent{margin-bottom:4px}
 
 /* ---------- ẤN TRIỆN ---------- */
 .seal{position:relative;width:clamp(100px,10.4vw,128px);aspect-ratio:1;border-radius:50%;margin:4px auto 0;display:grid;place-items:center;
@@ -542,12 +539,14 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
 .tile.won{background:transparent;color:rgba(245,200,76,.2);border-style:dashed;border-color:rgba(245,200,76,.16)}
 .tile.cur{background:linear-gradient(170deg,#FFFBE8,var(--gold-hi) 35%,var(--gold));color:#4A0404;border-color:#fff;
   box-shadow:0 0 0 3px rgba(245,200,76,.28),0 8px 18px -8px rgba(245,200,76,.9);transform:scale(1.07)}
-.rail{padding:13px 9px 13px 13px;max-height:calc(100vh - 86px);overflow:hidden;position:sticky;top:70px;
-  display:flex;flex-direction:column;gap:10px}
-.railScroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:7px;
-  /* mờ dần hai đầu để thấy còn nội dung phía trên/dưới */
-  mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 14px),transparent 100%);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 14px),transparent 100%)}
+.rail{padding:12px 15px 13px;display:flex;flex-direction:column;gap:9px}
+/* thanh kết quả nằm ngang dưới cùng: cao tối đa ~1/4 màn, các thẻ xếp thành hàng */
+.railScroll{max-height:min(32vh,330px);overflow-y:auto;overflow-x:hidden;padding-right:7px;
+  mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 14px),transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 calc(100% - 14px),transparent 100%)}
+#list{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+#list>.item{width:clamp(190px,calc((100% - 32px) / 5),260px);margin-bottom:0}
+#list>.empty,#list>.r3{width:100%}
 /* thanh cuộn vàng, thay cho thanh mặc định của trình duyệt */
 .railScroll,.sbody,.envWrap{scrollbar-width:thin;scrollbar-color:rgba(245,200,76,.5) transparent}
 .railScroll::-webkit-scrollbar,.sbody::-webkit-scrollbar,.envWrap::-webkit-scrollbar{width:9px;height:9px}
@@ -560,9 +559,7 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
 .railScroll::-webkit-scrollbar-thumb:hover,.sbody::-webkit-scrollbar-thumb:hover{
   background-image:linear-gradient(180deg,#FFFBE8,var(--gold-hi) 50%,var(--gold))}
 .railScroll::-webkit-scrollbar-corner{background:transparent}
-@media (max-width:1180px){.rail{position:static;max-height:none;overflow:visible}
-  .railScroll{overflow:visible;mask-image:none;-webkit-mask-image:none;padding-right:0}}
-@media (max-width:1180px){.rail{position:static;max-height:none}}
+@media (max-width:760px){#list>.item{width:100%}}
 .item{position:relative;display:block;width:100%;text-align:left;border-radius:12px;padding:9px 12px 10px 15px;margin-bottom:7px;
   background:linear-gradient(170deg,rgba(255,243,184,.075),rgba(255,243,184,.03));
   border:1px solid rgba(245,200,76,.16);border-left:3px solid var(--tc,var(--gold));
@@ -590,7 +587,8 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
 
 /* ---------- ẢNH PHẦN QUÀ ---------- */
 .pimg{width:100%;height:clamp(84px,9.6vw,128px);object-fit:cover;display:block;background:#2B0101;border-bottom:3px solid var(--gold)}
-.pimg.ph{display:grid;place-items:center;font-family:var(--serif);font-size:clamp(26px,3.4vw,44px);
+.pimg.ph{display:grid;place-items:center;font-family:var(--serif);font-weight:700;letter-spacing:.06em;
+  font-size:clamp(18px,2.2vw,32px);
   color:rgba(245,200,76,.45);background:linear-gradient(170deg,#5E0707,#300202)}
 .pcard.big .pbody{min-height:92px}
 /* Thẻ kết quả vòng quay: nằm ngang, ảnh bên phải — giống thẻ ở lồng quay số.
@@ -603,16 +601,17 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
   border-bottom:0;border-left:3px solid var(--gold);object-fit:cover}
 #wheelOut .pcard.big .pbody{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;
   justify-content:center;align-items:flex-start;text-align:left;gap:3px;padding:8px 13px}
-body.show #wheelOut{max-width:min(440px,100%)}
-body.show #wheelOut .pcard.big{height:clamp(84px,12vh,132px)}
-body.show #wheelOut .pcard.big .pbody{padding:6px 11px;gap:2px}
-body.show #wheelOut .pcard.big .nm{font-size:clamp(13px,2vh,20px);line-height:1.18}
-body.show #wheelOut .pcard.big .sub{font-size:clamp(10px,1.3vh,12px)}
 .env .evimg{display:none;position:absolute;left:3px;top:3px;width:calc(100% - 6px);height:calc(62% - 3px);
   object-fit:cover;border-radius:6px;z-index:1}
 .env.opened{overflow:hidden}
-.env.opened .evimg{display:block}
-.env.opened .got{position:absolute;left:2px;right:2px;bottom:2px;max-height:36%;z-index:2}
+.env.opened.wimg .evimg{display:block}
+.env.opened.wimg .got{position:absolute;left:2px;right:2px;bottom:2px;max-height:38%;z-index:2}
+/* bao không có ảnh quà: tên quà dùng trọn bao, không bị cắt */
+.env.opened.noimg .got{position:absolute;inset:2px;display:grid;place-items:center;z-index:2}
+/* tên quà dài thì cắt bằng dấu ba chấm chứ không cắt ngang dòng chữ */
+.env .got>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;
+  max-width:100%;overflow-wrap:anywhere}
+.env.opened.wimg .got>span{-webkit-line-clamp:2}
 .lixi .celeimg{display:block;max-height:30vh;max-width:min(360px,80vw);margin:10px auto 0;border-radius:12px;
   border:2px solid var(--gold);box-shadow:0 10px 26px -10px #000}
 .lixi .pzname{margin:11px auto 0;font-family:var(--serif);font-weight:700;line-height:1.25;
@@ -638,43 +637,63 @@ body.show #wheelOut .pcard.big .sub{font-size:clamp(10px,1.3vh,12px)}
   font-size:13px;line-height:1.5;box-shadow:0 20px 50px -18px #000;display:none}
 .toast[open]{display:block}
 
-/* ---------- CHẾ ĐỘ TRÌNH CHIẾU ---------- */
-body.show .rail,body.show .board,body.show .hero .badge,body.show .ribbon,body.show .stats,
-body.show .cauDoi,body.show .menuWrap{display:none}
-body.show .hero{padding:8px 16px 0}
-body.show .title{font-size:clamp(20px,2.9vh,34px)}
-body.show .layout{grid-template-columns:1fr;padding:10px 14px;max-width:none}
-body.show .stage{min-height:calc(100vh - var(--above,128px) - 22px);display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:10px 14px 12px}
-body.show .pname,body.show .hint{max-width:min(24ch,92vw)}
+/* ---------- SÂN KHẤU TRONG TRÒ: 1 MÀN HÌNH, NỘI DUNG TO HẾT CỠ ----------
+   Đã bỏ nút Trình chiếu — vào trò là tự trình chiếu luôn: thu gọn phần đầu trang,
+   cho sân khấu cao đúng một màn và mọi thứ bên trong to theo chiều cao màn hình.
+   Bảng số và thanh kết quả nằm dưới sân khấu, cuộn xuống là thấy. */
+body.ingame:not(.notready) .hero .badge,body.ingame:not(.notready) .ribbon,body.ingame:not(.notready) .stats,body.ingame:not(.notready) .cauDoi{display:none}
+body.ingame:not(.notready) .hero{padding:8px 16px 0}
+body.ingame:not(.notready) .title{font-size:clamp(20px,2.9vh,34px)}
+body.ingame:not(.notready) .layout{padding:10px 14px 22px;max-width:none}
+body.ingame:not(.notready) .stage{min-height:calc(100vh - var(--above,128px) - 22px);display:flex;flex-direction:column;
+  justify-content:safe center;align-items:center;padding:10px 14px 12px}
 /* các khung nội dung là flex item của .stage (align-items:center) nên bị co về vừa nội dung;
    phải cho giãn hết bề ngang, nếu không lưới thẻ quà sẽ hẹp và chữ số tràn ra ngoài */
-body.show #vSlot,body.show #vWheel,body.show #vEnv,body.show #vTree,body.show #vBingo{width:100%}
-body.show .pgrid,body.show .envWrap{width:100%}
-body.show .pgrid{max-width:min(1500px,96vw);margin-inline:auto}
-body.show .hint{display:none}
-body.show.m-slot .pname{font-size:clamp(17px,2.5vh,30px);margin-top:7px}
-body.show .pgrid{gap:clamp(8px,1.3vh,13px);margin:clamp(9px,1.6vh,20px) 0}
-body.show .pcard .slot{height:clamp(50px,11.4vh,132px)}
-body.show .pcard .cell{font-size:clamp(30px,8.2vh,96px)}
-body.show .pcard.nm .cell{font-size:clamp(14px,3vh,34px)}
-body.show .pbody{min-height:0;padding:clamp(6px,1vh,12px) 10px;gap:clamp(3px,.55vh,6px)}
-body.show .pbody .tier{font-size:clamp(8px,1.1vh,12px);padding:2px 9px}
-body.show .pbody .nm{font-size:clamp(12px,1.75vh,21px)}
-body.show .pbody{min-height:clamp(58px,9vh,120px)}
-body.show .pbody.wimg .btxt{padding:6px 9px}
-body.show .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
-body.show .seal{width:clamp(84px,10.6vh,136px)}
-body.show .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
+body.ingame:not(.notready) #vSlot,body.ingame:not(.notready) #vWheel,body.ingame:not(.notready) #vEnv,body.ingame:not(.notready) #vTree,body.ingame:not(.notready) #vBingo{width:100%}
+body.ingame:not(.notready) .pname,body.ingame:not(.notready) .hint{max-width:min(24ch,92vw)}
+body.ingame:not(.notready) .hint{display:none}
+body.ingame:not(.notready) .pgrid,body.ingame:not(.notready) .envWrap{width:100%}
+body.ingame:not(.notready) .pgrid{max-width:min(1500px,96vw,calc(var(--cols,3) * 420px));margin-inline:auto;
+  gap:clamp(8px,1.3vh,13px);margin-block:clamp(9px,1.6vh,20px)}
+body.ingame:not(.notready).m-slot .pname{font-size:clamp(17px,2.5vh,30px);margin-top:7px}
+body.ingame:not(.notready) .pcard .slot{height:clamp(50px,13.6vh,164px)}
+body.ingame:not(.notready) .pcard .cell{font-size:clamp(30px,9.6vh,112px)}
+body.ingame:not(.notready) .pcard.nm .cell{font-size:clamp(14px,3vh,34px)}
+body.ingame:not(.notready) .pcard.hid,body.ingame:not(.notready) .pcard.blank{min-height:calc(clamp(50px,11.4vh,132px) + clamp(58px,9vh,120px))}
+body.ingame:not(.notready) .pcard.hid .cell{font-size:clamp(40px,12vh,132px)}
+body.ingame:not(.notready) .pcard.hid.nm .cell{font-size:clamp(16px,4vh,44px)}
+body.ingame:not(.notready) .pbody{min-height:clamp(58px,9vh,120px);padding:clamp(6px,1vh,12px) 10px;gap:clamp(3px,.55vh,6px)}
+body.ingame:not(.notready) .pbody .tier{font-size:clamp(8px,1.1vh,12px);padding:2px 9px}
+body.ingame:not(.notready) .pbody .nm{font-size:clamp(12px,1.75vh,21px)}
+body.ingame:not(.notready) .pbody.wimg .btxt{padding:6px 9px}
+body.ingame:not(.notready) .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
+body.ingame:not(.notready) .seal{width:clamp(84px,10.6vh,136px)}
+body.ingame:not(.notready) .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
 /* vòng quay ăn hết chiều cao còn thừa: màn 1080 thì to gấp rưỡi màn 720 */
-body.show .wheelBox{width:min(clamp(170px,calc(48vh - 105px),540px),100%);margin:4px auto 4px}
-body.show #wheelOut .pcard .slot{height:clamp(42px,7.6vh,88px)}
-body.show #wheelOut .pcard .cell{font-size:clamp(26px,5.6vh,64px)}
-body.show .treeBox{width:min(58vh,92%)}
-body.show .envWrap{margin:7px 0 5px}
-body.show .envGrid{--egap:clamp(4px,.8vh,8px);--eavail:calc(100vh - 305px)}
-body.show .envHint{font-size:clamp(11px,1.5vh,14px);margin-top:6px}
-@media (max-height:880px){body.show .pbody .sub{display:none}}
-@media (max-height:900px){body.show.m-slot .pmeta{display:none}}
+body.ingame:not(.notready) .wheelBox{width:min(clamp(170px,calc(48vh - 105px),620px),100%);margin:4px auto 4px}
+/* màn cao (1080 trở lên) thì vòng quay to thêm cho cân sân khấu */
+@media (min-height:900px){body.ingame:not(.notready) .wheelBox{width:min(clamp(200px,calc(53vh - 105px),640px),100%)}
+  body.ingame:not(.notready) .treeBox{width:min(74vh,92%)}}
+body.ingame:not(.notready) #wheelOut{max-width:min(440px,100%)}
+body.ingame:not(.notready) #wheelOut .pcard .slot{height:clamp(42px,7.6vh,88px)}
+body.ingame:not(.notready) #wheelOut .pcard .cell{font-size:clamp(26px,5.6vh,64px)}
+body.ingame:not(.notready) #wheelOut .pcard.big{height:clamp(84px,12vh,132px)}
+body.ingame:not(.notready) #wheelOut .pcard.big .pbody{padding:6px 11px;gap:2px}
+body.ingame:not(.notready) #wheelOut .pcard.big .nm{font-size:clamp(13px,2vh,20px);line-height:1.18}
+body.ingame:not(.notready) #wheelOut .pcard.big .sub{font-size:clamp(10px,1.3vh,12px)}
+body.ingame:not(.notready) .bingoBox{margin:8px auto 5px;width:min(clamp(150px,40vh,430px),100%)}
+body.ingame:not(.notready) .bingoRecent{margin-bottom:4px}
+body.ingame:not(.notready) .treeBox{width:min(72vh,92%)}
+body.ingame:not(.notready) .envWrap{margin:7px 0 5px}
+body.ingame:not(.notready) .envGrid{--egap:clamp(4px,.85vh,10px)}
+/* trò bao lì xì / hái lộc: thu gọn phần chữ trên sân khấu để lưới bao to hết mức */
+body.ingame.m-lixi .stageTop,body.ingame.m-hailoc .stageTop{display:none}
+body.ingame.m-lixi .pname,body.ingame.m-hailoc .pname{font-size:clamp(18px,2.6vh,30px);margin-top:0}
+body.ingame.m-lixi .pmeta,body.ingame.m-hailoc .pmeta{margin-top:5px}
+body.ingame.m-lixi .envHint,body.ingame.m-hailoc .treeHint{margin-top:5px}
+body.ingame:not(.notready) .envHint{font-size:clamp(11px,1.5vh,14px);margin-top:6px}
+@media (max-height:880px){body.ingame:not(.notready) .pbody .sub{display:none}}
+@media (max-height:900px){body.ingame:not(.notready).m-slot .pmeta{display:none}}
 
 /* ---------- MODAL CHUNG ---------- */
 .modal{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:16px;
@@ -771,7 +790,6 @@ body.nofx .sun,body.lowfx .sun{animation:none}
     <button class="tb" id="bSound" aria-pressed="false" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="sOn" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/><path id="sOff" d="m22 9-6 6m0-6 6 6"/></svg><span id="sTxt">Âm thanh</span></button>
     <button class="tb on" id="bVoice" aria-pressed="true" type="button" hidden title="Trợ lý đọc to số vừa gọi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span>Trợ lý đọc số</span></button>
     <button class="tb on" id="bFx" aria-pressed="true" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg><span>Hiệu ứng</span></button>
-    <button class="tb" id="bShow" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>Trình chiếu</span></button>
     <button class="tb" id="bFull" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/></svg><span>Toàn màn hình</span></button>
     <button class="tb" id="bExport" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h11l3 3v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Kết quả</span></button>
     <button class="tb" id="bReset" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"/><path d="M3.5 13a9 9 0 1 0 2.6-6.4L3 9"/></svg><span>Làm lại</span></button>
@@ -1441,7 +1459,7 @@ function fitImage(file, cb){
 }
 const imgTag = (p,cls) => p && p.img
   ? '<img class="'+cls+'" src="'+p.img+'" alt="">'
-  : '<div class="'+cls+' ph">福</div>';
+  : '<div class="'+cls+' ph">LỘC</div>';
 
 /* ===================== ÂM THANH ===================== */
 let ac = null;
@@ -2225,6 +2243,34 @@ function treeLayout(n){
    mỗi bao luôn giữ nguyên chữ của nó, không nhảy mỗi lần vẽ lại. */
 const FUW = ["Phúc","Lộc","Thọ","Tài","An","Khang","Hỷ","Xuân","Cát","Tường","Thịnh","Vượng"];
 const fuWord = i => FUW[((i * 7) + 3) % FUW.length];
+/* Đo chỗ trống thật của màn hình rồi cho lưới bao lì xì to hết mức mà vẫn đủ
+   chỗ cho dòng gợi ý và nút bên dưới — thay cho việc trừ ước lượng trong CSS. */
+function freeH(box){
+  const st = box.closest(".stage"); if(!st) return 0;
+  const cs = getComputedStyle(st);
+  /* sân khấu được phép cao tới đáy màn hình */
+  const maxH = innerHeight - (st.getBoundingClientRect().top + scrollY) - 14;
+  /* trừ mọi thứ trong sân khấu trừ chính nó -> phần chiều cao còn lại là của nó */
+  let used = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  const mb = getComputedStyle(box), hb = box.getBoundingClientRect().height
+    + parseFloat(mb.marginTop) + parseFloat(mb.marginBottom);
+  for(const ch of st.children){
+    if(ch.offsetParent === null) continue;
+    const m = getComputedStyle(ch);
+    let h = ch.getBoundingClientRect().height + parseFloat(m.marginTop) + parseFloat(m.marginBottom);
+    if(ch.contains(box)) h -= hb;
+    used += h;
+  }
+  return Math.round(maxH - used);
+}
+function fitEnv(){
+  const box = $("envGrid");
+  if(!box || !box.offsetParent || innerWidth <= 760) return;
+  const mb = getComputedStyle(box);
+  box.style.setProperty("--eavail",
+    Math.max(150, freeH(box) - parseFloat(mb.marginTop) - parseFloat(mb.marginBottom)) + "px");
+}
+addEventListener("resize", () => requestAnimationFrame(fitEnv));
 function renderEnv(g){
   ensureOrder(g);
   const tree = g === "hailoc", box = tree ? $("treeBox") : $("envGrid");
@@ -2245,17 +2291,18 @@ function renderEnv(g){
     const o = open[s], p = o ? prizeOfUid(o.u) : null;
     const st = tree ? 'style="left:'+lay[s][0].toFixed(2)+'%;top:'+lay[s][1].toFixed(2)+'%"' : "";
     const clickable = o ? false : (tk ? !!pend : true);
-    h += '<div class="env'+(o?" opened":(clickable?"":" off"))+'" data-s="'+s+'" '+st+'>'
+    h += '<div class="env'+(o?(" opened"+(p.img?" wimg":" noimg")):(clickable?"":" off"))+'" data-s="'+s+'" '+st+'>'
       + '<span class="fu">' + fuWord(s) + '</span>'
       + (o ? (p.img ? '<img class="evimg" src="'+p.img+'" alt="">' : '')
              + (o.t !== undefined && o.t !== null ? '<span class="tk">'+esc(o.t)+'</span>' : '')
-             + '<span class="got">'+esc(p.name.length>42?p.name.slice(0,41)+"…":p.name)+'</span>' : '')
+             + '<span class="got"><span>'+esc(p.name.length>42?p.name.slice(0,41)+"…":p.name)+'</span></span>' : '')
       + '</div>';
   }
   box.innerHTML = h;
   if(!tree){
     const cols = +getComputedStyle(box).getPropertyValue("--ecols") || 10;
     box.style.setProperty("--erows", Math.max(1, Math.ceil(n / cols)));
+    requestAnimationFrame(fitEnv);
   }
   const left = n - RES[g].opened.length;
   hint.innerHTML = !tk ? (left ? "Bấm vào một bao bất kỳ để mở ra phần quà." : "Đã mở hết bao.")
@@ -3057,7 +3104,6 @@ $("bReset").onclick = e => {
   $("wheelSvg").style.transition = "none"; wheelRot = 0; wheelList = null;
   b.classList.remove("armed"); t.textContent = "Làm lại"; render();
 };
-$("bShow").onclick = e => { document.body.classList.toggle("show"); e.currentTarget.classList.toggle("on"); };
 $("bFull").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }catch(e){} };
 function setSound(v){
   sound = v; PREF.snd.on = v; savePref();
@@ -3100,7 +3146,6 @@ addEventListener("keydown", e => {
     if((e.key==="ArrowDown"||e.key==="ArrowRight") && selRound < c.rounds){ e.preventDefault(); selRound++; render(); }
     if((e.key==="ArrowUp"||e.key==="ArrowLeft") && selRound > 1){ e.preventDefault(); selRound--; render(); }
   }
-  if(e.key==="Escape") document.body.classList.remove("show");
 });
 
 /* ===================== XUẤT KẾT QUẢ ===================== */
