@@ -27,10 +27,24 @@ sync_audio() {
     chmod -R a+rX "$WEBROOT/audio"
 }
 
+# Giu dich vu dong bo khop voi ma nguon: doi file thi cai lai va khoi dong lai.
+# Nho vay cac lan sua may chu sau nay tu len, khong phai SSH vao chay tay.
+sync_service() {
+    local src="$REPO_DIR/server/lucky_sync.py" dst=/usr/local/lib/lucky/lucky_sync.py
+    [ -f "$src" ] || return 0
+    [ -f /etc/systemd/system/lucky-sync.service ] || return 0   # chua cai dich vu thi bo qua
+    if ! cmp -s "$src" "$dst"; then
+        install -D -m 755 "$src" "$dst"
+        systemctl restart lucky-sync || true
+        echo "[$(date '+%F %T')] Da cap nhat dich vu dong bo va khoi dong lai."
+    fi
+}
+
 git fetch --quiet origin
 
 if [ "$(git rev-parse HEAD)" = "$(git rev-parse '@{u}')" ]; then
     sync_audio
+    sync_service
     echo "[$(date '+%F %T')] Khong co ban moi."
     exit 0
 fi
@@ -39,4 +53,5 @@ git pull --quiet --ff-only
 install -D -m 644 index.html "$WEBROOT/index.html"
 install -D -m 644 robots.txt "$WEBROOT/robots.txt"
 sync_audio
+sync_service
 echo "[$(date '+%F %T')] Da cap nhat -> $WEBROOT/index.html"

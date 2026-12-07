@@ -54,7 +54,10 @@ ReadWritePaths=$DATA
 WantedBy=multi-user.target
 UNITEOF
 systemctl daemon-reload
-systemctl enable --now lucky-sync
+systemctl enable lucky-sync
+# phải restart chứ không phải "enable --now": --now không khởi động lại dịch vụ
+# đang chạy, nên code mới chép vào mà tiến trình cũ vẫn chạy.
+systemctl restart lucky-sync
 sleep 1
 systemctl is-active --quiet lucky-sync || { echo "Dịch vụ không chạy được:"; journalctl -u lucky-sync -n 20 --no-pager; exit 1; }
 echo "    dịch vụ đang chạy"
