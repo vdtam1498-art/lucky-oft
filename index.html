@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 10:44 UTC -->
+<!-- build: 2026-12-07 13:02 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -451,13 +451,13 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 .treeBox .env::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:12px;
   background:linear-gradient(180deg,transparent,rgba(245,200,76,.8));translate:-50% 0}
 .treeBox .env .got{font-size:clamp(6px,.82vw,9px);line-height:1.15}
-.treeBox .env .fu{font-size:min(3cqw + 3px,11px)}
+.treeBox .env .fu{font-size:min(23cqw,13px)}
 .treeBox .env .tk{font-size:9px;padding:0 4px}
 .env{position:relative;aspect-ratio:3/4;border-radius:9px;cursor:pointer;display:grid;place-items:center;
   background:linear-gradient(170deg,#E0342C,#9A1310 60%,#73100D);border:2px solid var(--gold);
   box-shadow:0 7px 16px -7px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,243,184,.4);
   transition:transform .2s var(--ease),filter .2s var(--ease)}
-.env .fu{font-family:var(--serif);font-weight:700;color:var(--gold-hi);font-size:min(30cqw,26px);
+.env .fu{font-family:var(--serif);font-weight:700;color:var(--gold-hi);font-size:var(--efs,min(30cqw,26px));
   line-height:1.05;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.6);
   padding:0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .env{container-type:inline-size}
@@ -2263,12 +2263,36 @@ function freeH(box){
   }
   return Math.round(maxH - used);
 }
+/* đo bề ngang chữ thật bằng canvas để biết bao phải rộng bao nhiêu */
+let fuCtx = null;
+function wordW(words, fs, fam){
+  fuCtx = fuCtx || document.createElement("canvas").getContext("2d");
+  fuCtx.font = "700 " + fs + "px " + fam;
+  let w = 0;
+  for(const t of words) w = Math.max(w, fuCtx.measureText(t).width);
+  return w;
+}
 function fitEnv(){
   const box = $("envGrid");
   if(!box || !box.offsetParent || innerWidth <= 760) return;
   const mb = getComputedStyle(box);
-  box.style.setProperty("--eavail",
-    Math.max(150, freeH(box) - parseFloat(mb.marginTop) - parseFloat(mb.marginBottom)) + "px");
+  const avail = Math.max(150, freeH(box) - parseFloat(mb.marginTop) - parseFloat(mb.marginBottom));
+  box.style.setProperty("--eavail", avail + "px");
+  /* Chiều cao mỗi bao do số hàng quyết định; bề ngang thì phải đủ cho chữ dài
+     nhất (Khang, Tường, Vượng…) chứ không cứ theo tỉ lệ cố định, nếu không
+     chữ sẽ bị cắt bằng dấu ba chấm. */
+  const cs = getComputedStyle(box);
+  const cols = +cs.getPropertyValue("--ecols") || 10;
+  const rows = +cs.getPropertyValue("--erows") || 1;
+  const gap  = parseFloat(cs.columnGap) || 8;
+  const cellH = (avail - (rows - 1) * gap) / rows;
+  const fs = Math.max(9, Math.min(26, cellH * 0.34));
+  box.style.setProperty("--efs", fs.toFixed(1) + "px");
+  const need = wordW(FUW, fs, cs.fontFamily) + fs * 0.5 + 8;   /* + nét chữ nghiêng và đệm hai bên */
+  const room = (box.parentElement.clientWidth - (cols - 1) * gap) / cols;
+  const cellW = Math.min(room, Math.max(cellH / 1.06, need));
+  /* chặn trần tỉ lệ: ít bao mà màn cao thì bao sẽ thành thanh dọc rất hẹp */
+  box.style.setProperty("--ear", Math.min(1.55, cellH / Math.max(1, cellW)).toFixed(4));
 }
 addEventListener("resize", () => requestAnimationFrame(fitEnv));
 function renderEnv(g){
