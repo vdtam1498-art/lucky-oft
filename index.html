@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 04:25 UTC -->
+<!-- build: 2026-12-07 05:11 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -403,8 +403,8 @@ body.show .pcard.hid.nm .cell{font-size:clamp(16px,4vh,44px)}
 
 /* ---------- VÒNG QUAY MAY MẮN ---------- */
 .wheelBox{position:relative;width:min(clamp(200px,44vh,480px),100%);aspect-ratio:1;margin:16px auto 12px}
-.wheelBox svg{width:100%;height:100%;transform-origin:50% 50%}
-.wheelPin{position:absolute;left:50%;top:-14px;translate:-50% 0;width:52px;z-index:2;
+#wheelSvg{width:100%;height:100%;transform-origin:50% 50%}
+.wheelPin{position:absolute;left:50%;top:-13px;translate:-50% 0;width:clamp(38px,9%,56px);height:auto;z-index:3;
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
 .wheelHub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:26%;aspect-ratio:1;border-radius:50%;z-index:2;
   display:grid;place-items:center;font-family:var(--serif);font-weight:800;color:#4A0404;font-size:clamp(13px,1.8vw,20px);
@@ -553,9 +553,26 @@ body.nofx .seal::after,body.lowfx .seal::after{animation:none;opacity:0}
 .pimg.ph{display:grid;place-items:center;font-family:var(--serif);font-size:clamp(26px,3.4vw,44px);
   color:rgba(245,200,76,.45);background:linear-gradient(170deg,#5E0707,#300202)}
 .pcard.big .pbody{min-height:92px}
-.env .evimg{display:none;position:absolute;inset:3px 3px 38% 3px;object-fit:cover;border-radius:6px}
+/* Thẻ kết quả vòng quay: nằm ngang, ảnh bên phải — giống thẻ ở lồng quay số.
+   Phải chốt chiều cao thẻ: <img> là phần tử thay thế, để height:auto thì nó giữ
+   đúng chiều cao ảnh gốc và kéo thẻ cao vọt lên. */
+#wheelOut{max-width:min(540px,100%);margin-inline:auto}
+#wheelOut .pcard.big{flex-direction:row-reverse;align-items:stretch;text-align:left;
+  height:clamp(104px,10.5vw,142px)}
+#wheelOut .pcard.big .pimg{flex:0 0 44%;max-width:230px;width:auto;height:100%;
+  border-bottom:0;border-left:3px solid var(--gold);object-fit:cover}
+#wheelOut .pcard.big .pbody{flex:1 1 auto;min-height:0;height:100%;display:flex;flex-direction:column;
+  justify-content:center;align-items:flex-start;text-align:left;gap:3px;padding:8px 13px}
+body.show #wheelOut{max-width:min(440px,100%)}
+body.show #wheelOut .pcard.big{height:clamp(84px,12vh,132px)}
+body.show #wheelOut .pcard.big .pbody{padding:6px 11px;gap:2px}
+body.show #wheelOut .pcard.big .nm{font-size:clamp(13px,2vh,20px);line-height:1.18}
+body.show #wheelOut .pcard.big .sub{font-size:clamp(10px,1.3vh,12px)}
+.env .evimg{display:none;position:absolute;left:3px;top:3px;width:calc(100% - 6px);height:calc(62% - 3px);
+  object-fit:cover;border-radius:6px;z-index:1}
+.env.opened{overflow:hidden}
 .env.opened .evimg{display:block}
-.env.opened .got{position:absolute;left:2px;right:2px;bottom:2px;max-height:36%}
+.env.opened .got{position:absolute;left:2px;right:2px;bottom:2px;max-height:36%;z-index:2}
 .lixi .celeimg{display:block;max-height:30vh;max-width:min(360px,80vw);margin:10px auto 0;border-radius:12px;
   border:2px solid var(--gold);box-shadow:0 10px 26px -10px #000}
 .lixi .pzname{margin:11px auto 0;font-family:var(--serif);font-weight:700;line-height:1.25;
@@ -608,7 +625,7 @@ body.show .pbody.wimg .btxt{padding:6px 9px}
 body.show .pbody .sub{font-size:clamp(9px,1.1vh,11px)}
 body.show .seal{width:clamp(84px,10.6vh,136px)}
 body.show .undo{margin-top:8px;padding:6px 13px;font-size:11.5px}
-body.show .wheelBox{width:min(clamp(180px,38vh,430px),100%);margin:7px auto 5px}
+body.show .wheelBox{width:min(clamp(170px,33vh,420px),100%);margin:4px auto 4px}
 body.show #wheelOut .pcard .slot{height:clamp(42px,7.6vh,88px)}
 body.show #wheelOut .pcard .cell{font-size:clamp(26px,5.6vh,64px)}
 body.show .treeBox{width:min(58vh,92%)}
