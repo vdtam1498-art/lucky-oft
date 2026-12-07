@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 06:51 UTC -->
+<!-- build: 2026-12-07 08:06 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -444,6 +444,14 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
   color:#4A0404;font-size:10.5px;font-weight:800;border-radius:6px;padding:0 6px;display:none;white-space:nowrap;max-width:140%;overflow:hidden;text-overflow:ellipsis}
 .env.opened .tk{display:block}
 .envHint{margin-top:10px;font-size:13px;color:var(--gold-hi)}
+/* danh sách dự án trên máy chủ trong thẻ Đồng bộ */
+.syRows{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}
+.syRow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:7px 11px;border-radius:10px;
+  background:rgba(255,243,184,.05);border:1px solid rgba(245,200,76,.2)}
+.syRow b{color:var(--gold-hi);font-size:13px}
+.syRow code{font-size:11.5px;color:var(--mute);background:rgba(0,0,0,.3);border-radius:5px;padding:1px 6px}
+.syRow span{font-size:11px;color:var(--mute);margin-left:auto}
+.syRow button{padding:4px 11px;font-size:11.5px}
 
 /* ---------- QUAY SỐ NGẪU NHIÊN (BINGO) ---------- */
 .bingoBox{margin:16px auto 10px;width:min(clamp(170px,33vh,340px),100%);aspect-ratio:1}
@@ -1059,12 +1067,21 @@ body.nofx .sun,body.lowfx .sun{animation:none}
             <div class="fld" style="grid-column:1/-1"><label>Khoá đẩy (lấy từ lệnh cài đặt trên máy chủ)</label>
               <input id="syKey" type="password" autocomplete="off" placeholder="dán khoá đẩy vào đây"></div>
           </div>
+          <div class="fld" id="syLinkWrap" style="grid-column:1/-1;margin-top:8px" hidden>
+            <label>Link riêng của dự án này</label>
+            <div class="mrow" style="justify-content:flex-start;gap:8px;margin:0">
+              <input id="syLink" readonly style="flex:1 1 auto;min-width:0">
+              <button class="tb" id="syCopy" type="button">Chép link</button>
+            </div>
+          </div>
           <div class="mrow" id="syBtns" style="justify-content:flex-start;margin-top:10px" hidden>
             <button class="btn-gold" id="syPush" type="button" style="margin-top:0;padding:10px 22px;font-size:13px">ĐẨY CÀI ĐẶT LÊN MÁY CHỦ</button>
             <button class="tb" id="syPull" type="button">Lấy cài đặt từ máy chủ về</button>
           </div>
           <p class="sumline" id="syMsg" style="min-height:18px"></p>
-          <p class="msg">Máy anh setup xong thì bấm <b>ĐẨY CÀI ĐẶT LÊN MÁY CHỦ</b>. Từ đó máy nào mở trang cũng nhận đúng danh sách quà, cài đặt trò và nhạc — kể cả điện thoại khách. Nhạc đang để "Tải file lên máy này" sẽ được đưa lên máy chủ luôn trong lúc đẩy.</p>
+          <div id="syList"></div>
+          <p class="msg">Mỗi dự án có <b>link riêng</b> và được lưu riêng trên máy chủ. Setup xong thì bấm <b>ĐẨY CÀI ĐẶT LÊN MÁY CHỦ</b>, rồi gửi link cho ai cần — mở link đó là ra đúng dự án, đúng danh sách quà, cài đặt trò và nhạc. Nhạc đang để "Tải file lên máy này" sẽ được đưa lên máy chủ luôn trong lúc đẩy.</p>
+          <p class="msg">Đổi tên dự án thì link đổi theo, nhưng sau lần đẩy đầu tiên link được giữ cố định để không làm hỏng link đã gửi đi.</p>
           <p class="msg" style="margin-bottom:0">Kết quả đã quay <b>không</b> đồng bộ — mỗi máy giữ kết quả của riêng mình, để máy chiếu quay không bị máy khác làm loạn. Khoá đẩy chỉ lưu trong trình duyệt máy này, không gửi cho ai khác.</p>
         </div>
       </div>
@@ -1209,6 +1226,22 @@ const writeIdx = () => put(K_IDX, IDX);
 const saveCfg = () => put(P_PRE+IDX.cur+":c", CFG);
 const saveRes = () => put(P_PRE+IDX.cur+":r", RES);
 function projMeta(id){ return IDX.list.find(x => x.id === id); }
+/* Mỗi dự án có một "slug" làm đường dẫn riêng: lucky.oftbyohta.com/<slug>/<trò> */
+const slugify = t => (String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[đĐ]/g,"d").toLowerCase().replace(/[^a-z0-9]+/g,"-")
+  .replace(/^-+|-+$/g,"").slice(0,48)) || "du-an";
+function uniqSlug(base, exceptId){
+  let sl = base || "du-an", i = 2;
+  while(IDX.list.some(x => x.slug === sl && x.id !== exceptId)) sl = (base||"du-an").slice(0,44) + "-" + (i++);
+  return sl;
+}
+function ensureSlugs(){
+  let ch = false;
+  IDX.list.forEach(m => { if(!m.slug){ m.slug = uniqSlug(slugify(m.name), m.id); ch = true; } });
+  if(ch) writeIdx();
+}
+const curSlug = () => (projMeta(IDX.cur) || {}).slug || "";
+const projBySlug = sl => IDX.list.find(x => x.slug === sl);
 function projOpen(id){
   if(!projMeta(id)) return;
   IDX.cur = id; writeIdx();
@@ -1218,7 +1251,7 @@ function projOpen(id){
 }
 function projCreate(name, cfg, res){
   const id = newId();
-  IDX.list.push({id, name: name || "Dự án mới", at: Date.now()});
+  IDX.list.push({id, name: name || "Dự án mới", at: Date.now(), slug: uniqSlug(slugify(name || "Dự án mới"))});
   put(P_PRE+id+":c", fixCfg(cfg || defCfg()));
   put(P_PRE+id+":r", res || defRes());
   IDX.cur = id; writeIdx();
@@ -1235,13 +1268,21 @@ function projDelete(id){
   writeIdx(); projOpen(IDX.cur);
   return true;
 }
-function projRename(id, name){ const m = projMeta(id); if(m){ m.name = name || m.name; writeIdx(); } }
+function projRename(id, name){
+  const m = projMeta(id); if(!m) return;
+  m.name = name || m.name;
+  /* đổi tên thì đổi luôn đường dẫn, trừ khi dự án đã đẩy lên máy chủ — lúc đó
+     link đã chia cho người khác nên phải giữ nguyên */
+  if(!m.pinned) m.slug = uniqSlug(slugify(m.name), id);
+  writeIdx();
+}
 
 /* khởi tạo: chuyển dữ liệu bản cũ thành một dự án, nếu chưa có thì tạo dự án rỗng */
 (function boot(){
   IDX = get(K_IDX);
   if(IDX && Array.isArray(IDX.list) && IDX.list.length){
     if(!projMeta(IDX.cur)) IDX.cur = IDX.list[0].id;
+    ensureSlugs();
     CFG = fixCfg(get(P_PRE+IDX.cur+":c"));
     RES = fixRes(get(P_PRE+IDX.cur+":r"));
     return;
@@ -1250,6 +1291,7 @@ function projRename(id, name){ const m = projMeta(id); if(m){ m.name = name || m
   const oc = get("lucky-cfg-v2"), orr = get("lucky-res-v2");
   if(oc) projCreate(oc.title || "Dự án đã lưu trước đây", oc, orr);
   else projCreate("Dự án mới");
+  ensureSlugs();
 })();
 
 let GAME = localStorage.getItem(K_GAME); if(GID.indexOf(GAME) < 0) GAME = "slot";
@@ -1578,20 +1620,31 @@ function checkCfg(g){
 }
 
 /* ===================== ĐỊNH TUYẾN ===================== */
+/* Đường dẫn: /<slug-dự-án>/<slug-trò>. Thiếu phần nào cũng chạy:
+   /quay-so là trò của dự án đang mở, /ten-du-an là trang chủ của dự án đó. */
+let PROJSLUG = "";
 function readRoute(){
-  const path = location.pathname.replace(/\/+$/, "");
-  const parts = path.split("/");
-  const last = decodeURIComponent(parts[parts.length-1] || "");
-  if(BY_SLUG[last]){ BASE = parts.slice(0,-1).join(""), BASE = parts.slice(0,-1).join("/"); return BY_SLUG[last]; }
-  BASE = /\.html?$/i.test(last) ? parts.slice(0,-1).join("/") : path;
-  const h = (location.hash || "").replace(/^#\/?/, "");
-  if(BY_SLUG[h]) return BY_SLUG[h];
-  return "home";
+  BASE = "";
+  const seg = location.pathname.split("/").filter(x => x !== "")
+    .map(x => { try{ return decodeURIComponent(x); }catch(e){ return x; } });
+  if(seg.length && /\.html?$/i.test(seg[seg.length-1])) seg.pop();
+  let v = "home";
+  if(seg.length && BY_SLUG[seg[seg.length-1]]) v = BY_SLUG[seg.pop()];
+  PROJSLUG = seg.length ? seg[seg.length-1].toLowerCase() : "";
+  if(v === "home"){
+    const h = (location.hash || "").replace(/^#\/?/, "");
+    if(BY_SLUG[h]) v = BY_SLUG[h];
+  }
+  return v;
+}
+function projPath(v, slug){
+  const ps = (slug === undefined ? curSlug() : slug);
+  return "/" + (ps ? ps + "/" : "") + (v === "home" ? "" : SLUG[v]);
 }
 function setUrl(v){
-  const slug = v === "home" ? "" : SLUG[v];
-  try{ history.pushState({v}, "", (BASE || "") + "/" + slug); }
-  catch(e){ try{ location.hash = slug ? "#" + slug : ""; }catch(e2){} }
+  const url = projPath(v).replace(/\/$/, "") || "/";
+  try{ history.pushState({v}, "", url); }
+  catch(e){ try{ location.hash = v === "home" ? "" : "#" + SLUG[v]; }catch(e2){} }
 }
 function go(v, push){
   if(busy) return;
@@ -2404,7 +2457,7 @@ function readPrefs(){
   updMusBtn();
 }
 /* ===================== ĐỒNG BỘ VỚI MÁY CHỦ ===================== */
-let SRV = {on:false, used:0, media:{}, maxFile:0};
+let SRV = {on:false, used:0, media:{}, maxFile:0, projects:[]};
 const MUSW = ["main"].concat(GID);                 /* main + từng trò */
 const trackOf = w => w === "main" ? PREF.mus : PREF.gmus[w];
 
@@ -2414,8 +2467,8 @@ async function srvState(){
     if(!r.ok) throw 0;
     const j = await r.json();
     if(typeof j.hasKey !== "boolean") throw 0;
-    SRV = {on:true, used:j.used||0, media:j.media||{}, maxFile:j.maxFile||0};
-  }catch(e){ SRV = {on:false, used:0, media:{}, maxFile:0}; }
+    SRV = {on:true, used:j.used||0, media:j.media||{}, maxFile:j.maxFile||0, projects:j.projects||[]};
+  }catch(e){ SRV = {on:false, used:0, media:{}, maxFile:0, projects:[]}; }
   return SRV.on;
 }
 /* gửi file lên, có báo phần trăm vì file nhạc có thể rất nặng */
@@ -2455,6 +2508,7 @@ function syncPayload(){
 }
 async function srvPush(say){
   if(!PREF.sync.key.trim()) throw new Error("chưa dán khoá đẩy");
+  const meta = projMeta(IDX.cur) || {};
   for(const w of MUSW){
     const c = trackOf(w); if(!c || c.kind !== "file") continue;
     const blob = await idbGet(idbKey(w));
@@ -2473,16 +2527,33 @@ async function srvPush(say){
     }
   }
   say("Đang lưu cài đặt…");
-  const r = await fetch("/api/config", {method:"POST",
+  const r = await fetch("/api/config?p=" + encodeURIComponent(meta.slug || "du-an"), {method:"POST",
     headers:{"X-Lucky-Key": PREF.sync.key, "Content-Type":"application/json"},
     body: JSON.stringify(syncPayload())});
   if(!r.ok) throw new Error(errText(r.status, await r.text()));
   const j = await r.json();
-  PREF.sync.rev = j.rev || 0; savePref();
+  meta.rev = j.rev || 0; meta.pinned = true;    /* link đã chia ra ngoài, giữ nguyên slug */
+  writeIdx(); savePref();
   await srvState();
   return j.rev;
 }
-function applySrv(j){
+async function srvDelProj(slug){
+  if(!PREF.sync.key) return false;
+  try{
+    const r = await fetch("/api/config?p=" + encodeURIComponent(slug),
+      {method:"DELETE", headers:{"X-Lucky-Key": PREF.sync.key}});
+    return r.ok;
+  }catch(e){ return false; }
+}
+function applySrv(j, slug){
+  /* cài đặt của dự án nào thì vào đúng dự án đó; chưa có ở máy này thì tạo mới */
+  if(slug){
+    let m = projBySlug(slug);
+    if(!m){
+      const id = projCreate(j.projName || slug, j.cfg);
+      m = projMeta(id); m.slug = slug; m.pinned = true; writeIdx();
+    } else if(m.id !== IDX.cur) projOpen(m.id);
+  }
   if(j.cfg){
     const same = JSON.stringify((CFG||{}).prizes) === JSON.stringify(j.cfg.prizes);
     CFG = fixCfg(j.cfg); saveCfg();
@@ -2494,18 +2565,21 @@ function applySrv(j){
   if(q.mus) PREF.mus = Object.assign(PREF.mus, q.mus);
   if(q.dsp) PREF.dsp = Object.assign(PREF.dsp, q.dsp);
   if(q.gmus) GID.forEach(g => { if(q.gmus[g]) PREF.gmus[g] = Object.assign(PREF.gmus[g], q.gmus[g]); });
-  PREF.sync.rev = j.rev || 0; savePref();     /* adm và khoá đẩy giữ nguyên của máy này */
+  const mm = projMeta(IDX.cur); if(mm){ mm.rev = j.rev || 0; writeIdx(); }
+  savePref();                                  /* adm và khoá đẩy giữ nguyên của máy này */
   setSound(PREF.snd.on); setFx(PREF.dsp.fx); celeOn = PREF.dsp.cele;
   applyDisplay(); auCur = null; ypId = null;
 }
-async function srvPull(force){
+async function srvPull(force, slug){
+  const sl = slug === undefined ? curSlug() : slug;
   try{
-    const r = await fetch("/api/config", {cache:"no-store"});
+    const r = await fetch("/api/config" + (sl ? "?p=" + encodeURIComponent(sl) : ""), {cache:"no-store"});
     if(!r.ok) return false;
     const j = await r.json();
     if(j.empty) return false;
-    if(!force && (j.rev || 0) <= (PREF.sync.rev || 0)) return false;
-    applySrv(j); return true;
+    const m = sl ? projBySlug(sl) : projMeta(IDX.cur);
+    if(!force && m && (j.rev || 0) <= (m.rev || 0)) return false;
+    applySrv(j, sl); return true;
   }catch(e){ return false; }
 }
 
@@ -2541,9 +2615,50 @@ async function fillSync(){
   }
   const mb = n => (n/1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
   const nf = Object.keys(SRV.media).filter(k => !k.endsWith(".type")).length;
-  $("syState").textContent = "Máy chủ đã sẵn sàng · " + nf + " file nhạc · đã dùng " + mb(SRV.used)
-    + (PREF.sync.rev ? " · máy này đang khớp bản " + new Date(PREF.sync.rev).toLocaleString("vi-VN") : " · máy này chưa đồng bộ lần nào");
+  const m = projMeta(IDX.cur) || {};
+  $("syState").textContent = "Máy chủ đã sẵn sàng · " + (SRV.projects||[]).length + " dự án · "
+    + nf + " file nhạc · đã dùng " + mb(SRV.used)
+    + (m.rev ? " · dự án này khớp bản " + new Date(m.rev).toLocaleString("vi-VN") : " · dự án này chưa đẩy lên lần nào");
+  $("syLinkWrap").hidden = false;
+  $("syLink").value = location.origin + projPath("home").replace(/\/$/, "");
+  const ps = SRV.projects || [];
+  $("syList").innerHTML = !ps.length ? "" :
+    '<p class="sumline" style="margin-bottom:4px">Các dự án đang có trên máy chủ:</p>'
+    + '<div class="syRows">' + ps.map(x =>
+        '<div class="syRow"><b>' + esc(x.name) + '</b>'
+        + '<code>/' + esc(x.slug) + '</code>'
+        + '<span>' + new Date(x.rev).toLocaleString("vi-VN") + '</span>'
+        + '<button class="tb" data-open="' + esc(x.slug) + '" type="button">Mở</button>'
+        + '<button class="tb" data-del="' + esc(x.slug) + '" type="button">Xoá</button></div>').join("")
+    + '</div>';
 }
+$("syCopy").onclick = async () => {
+  try{ await navigator.clipboard.writeText($("syLink").value); syMsg("Đã chép link vào bộ nhớ tạm."); }
+  catch(e){ $("syLink").select(); syMsg("Trình duyệt không cho chép tự động — hãy nhấn Ctrl+C."); }
+};
+$("syList").onclick = async e => {
+  const b = e.target.closest("button"); if(!b || syBusy) return;
+  const op = b.getAttribute("data-open"), dl = b.getAttribute("data-del");
+  if(op){
+    syBusy = true; syMsg("Đang mở dự án…");
+    const ok = await srvPull(true, op);
+    syBusy = false;
+    if(!ok){ syMsg("Không lấy được dự án này."); return; }
+    setUrl(VIEW); $("sModal").removeAttribute("open");
+    fillPrefs(); fillGameMus(); fillGamePane(); drawPrizeRows(); render(); syncMusic(true);
+    alertBar("Đã mở dự án <b>" + esc((projMeta(IDX.cur)||{}).name||"") + "</b>.", 4000);
+    return;
+  }
+  if(dl){
+    if(b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Chắc chứ?";
+      setTimeout(() => { if(b.isConnected){ b.dataset.armed = ""; b.textContent = "Xoá"; } }, 4000); return; }
+    syBusy = true;
+    const ok = await srvDelProj(dl);
+    syBusy = false;
+    syMsg(ok ? "Đã xoá dự án khỏi máy chủ (bản trên máy này vẫn còn)." : "Không xoá được — kiểm tra lại khoá đẩy.");
+    await fillSync();
+  }
+};
 let syBusy = false;
 $("syPush").onclick = async () => {
   if(syBusy) return;
@@ -2644,7 +2759,10 @@ function saveSet(){
 $("bSet").onclick = () => { if(admLocked()) askPw(); else openSet("proj"); };
 $("sCancel").onclick = () => $("sModal").removeAttribute("open");
 $("sSave").onclick = saveSet;
-$("pSel").onchange = e => { if(busy){ e.target.value = IDX.cur; return; } projOpen(e.target.value); render(); };
+$("pSel").onchange = e => { if(busy){ e.target.value = IDX.cur; return; }
+  projOpen(e.target.value); setUrl(VIEW); render(); syncMusic(true);
+  srvPull(false).then(got => { if(got){ render(); syncMusic(true); } });
+};
 $("pNew").onclick = () => {
   const nm = ($("fProj").value.trim() && IDX.list.length === 0) ? $("fProj").value.trim() : "Dự án " + (IDX.list.length + 1);
   projCreate(nm); openSet(); render();
@@ -2998,14 +3116,28 @@ updMusBtn();
 measureAbove(); setTimeout(measureAbove, 400);
 setTimeout(probeFps, 2500);
 /* máy chủ có bản cài đặt mới hơn thì nhận về ngay, để máy nào vào cũng giống nhau */
-srvPull(false).then(got => {
-  if(!got) return;
-  if(VIEW !== "home" && CFG.g[GAME] && CFG.g[GAME].rounds){
+(async function bootProject(){
+  /* Link có tên dự án: mở đúng dự án đó. Máy này chưa có thì kéo từ máy chủ về. */
+  const want = PROJSLUG;
+  if(want && want !== curSlug()){
+    const m = projBySlug(want);
+    if(m){ projOpen(m.id); render(); }
+    else {
+      const got = await srvPull(false, want);
+      if(!got){
+        alertBar("Không tìm thấy dự án <b>" + esc(want) + "</b> trên máy chủ — đang mở dự án "
+          + esc((projMeta(IDX.cur)||{}).name || "") + ".", 6000);
+        setUrl(VIEW);
+      }
+    }
+  }
+  const got = await srvPull(false);
+  if(got && VIEW !== "home" && CFG.g[GAME] && CFG.g[GAME].rounds){
     selRound = 1;
     for(let i=1;i<=CFG.g[GAME].rounds;i++) if(!(RES[GAME].rounds||{})[i]){ selRound = i; break; }
   }
   render(); syncMusic(true); updMusBtn();
-});
+})();
 </script>
 </body>
 </html>

@@ -11,19 +11,52 @@ Chỉ dùng thư viện chuẩn của Python 3. Nghe ở 127.0.0.1, nginx đẩy
   GET    /api/state           -> dung lượng đã dùng, có khoá hay chưa
 """
 import os, re, json, time, hmac, hashlib, tempfile, mimetypes
+from urllib.parse import urlparse, parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DATA = os.environ.get("LUCKY_DATA", "/var/lib/lucky")
 MEDIA = os.path.join(DATA, "media")
 CFG = os.path.join(DATA, "config.json")
+PROJ = os.path.join(DATA, "projects")
 KEYF = os.path.join(DATA, "pushkey")
 PORT = int(os.environ.get("LUCKY_PORT", "8099"))
 MAX_FILE = int(os.environ.get("LUCKY_MAX_FILE", str(400 * 1024 * 1024)))
 MAX_TOTAL = int(os.environ.get("LUCKY_MAX_TOTAL", str(3 * 1024 * 1024 * 1024)))
 MAX_CFG = 4 * 1024 * 1024
 KEY_RE = re.compile(r"^bgm(-[a-z0-9]{1,16})?$")
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,47}$")
 
 os.makedirs(MEDIA, exist_ok=True)
+os.makedirs(PROJ, exist_ok=True)
+
+
+def cfg_path(qs):
+    """Đường dẫn file cài đặt: không có ?p= thì dùng file chung (bản cũ)."""
+    slug = (parse_qs(qs).get("p") or [""])[0].strip().lower()
+    if not slug:
+        return CFG, ""
+    if not SLUG_RE.match(slug):
+        return None, slug
+    return os.path.join(PROJ, slug + ".json"), slug
+
+
+def list_projects():
+    out = []
+    try:
+        for e in os.scandir(PROJ):
+            if not e.is_file() or not e.name.endswith(".json"):
+                continue
+            try:
+                with open(e.path, encoding="utf-8") as f:
+                    j = json.load(f)
+            except Exception:
+                continue
+            out.append({"slug": e.name[:-5], "name": j.get("projName") or e.name[:-5],
+                        "rev": j.get("rev", 0)})
+    except OSError:
+        pass
+    out.sort(key=lambda x: -x["rev"])
+    return out
 
 
 def push_key():
@@ -112,12 +145,17 @@ class H(BaseHTTPRequestHandler):
     # ---------- GET ----------
     def do_GET(self, head=False):
         p = self.path.split("?")[0]
+        if p == "/api/projects":
+            return self.send_json(200, {"projects": list_projects()})
         if p == "/api/config":
+            fp, slug = cfg_path(urlparse(self.path).query)
+            if fp is None:
+                return self.send_json(400, {"error": "ten du an khong hop le"})
             try:
-                with open(CFG, "rb") as f:
+                with open(fp, "rb") as f:
                     b = f.read()
             except OSError:
-                return self.send_json(200, {"rev": 0, "empty": True})
+                return self.send_json(200, {"rev": 0, "empty": True, "slug": slug})
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(b)))
@@ -132,7 +170,8 @@ class H(BaseHTTPRequestHandler):
                 if e.is_file():
                     files[e.name] = e.stat().st_size
             return self.send_json(200, {"hasKey": bool(push_key()), "used": used_bytes(),
-                                        "maxFile": MAX_FILE, "maxTotal": MAX_TOTAL, "media": files})
+                                        "maxFile": MAX_FILE, "maxTotal": MAX_TOTAL, "media": files,
+                                        "projects": list_projects()})
         if p.startswith("/api/media/"):
             key = self.key_from_path(p, "/api/media/")
             if not key:
@@ -208,10 +247,13 @@ class H(BaseHTTPRequestHandler):
                 raise ValueError
         except Exception:
             return self.send_json(400, {"error": "khong phai JSON hop le"})
+        fp, slug = cfg_path(urlparse(self.path).query)
+        if fp is None:
+            return self.send_json(400, {"error": "ten du an khong hop le"})
         obj["rev"] = int(time.time() * 1000)
         body = json.dumps(obj, ensure_ascii=False).encode()
-        atomic_write(CFG, lambda f: f.write(body))
-        return self.send_json(200, {"ok": True, "rev": obj["rev"]})
+        atomic_write(fp, lambda f: f.write(body))
+        return self.send_json(200, {"ok": True, "rev": obj["rev"], "slug": slug})
 
     def do_PUT(self):
         p = self.path.split("?")[0]
@@ -251,6 +293,17 @@ class H(BaseHTTPRequestHandler):
 
     def do_DELETE(self):
         p = self.path.split("?")[0]
+        if p == "/api/config":
+            if not self.authed():
+                return self.reject(401, {"error": "khoa day khong dung"})
+            fp, slug = cfg_path(urlparse(self.path).query)
+            if fp is None or not slug:
+                return self.reject(400, {"error": "phai neu ro du an can xoa"})
+            try:
+                os.unlink(fp)
+            except OSError:
+                pass
+            return self.send_json(200, {"ok": True, "slug": slug})
         if not p.startswith("/api/media/"):
             return self.send_json(404, {"error": "khong co duong dan nay"})
         if not self.authed():

@@ -113,3 +113,28 @@ Trả nginx về như cũ, dữ liệu trong `/var/lib/lucky` vẫn còn.
 - Ghi dữ liệu thì **bắt buộc có khoá đẩy**. Ai có khoá là sửa được cài đặt trang — giữ kín.
 - **Kết quả đã quay không đồng bộ.** Mỗi máy giữ kết quả riêng, để máy chiếu quay không bị máy khác làm loạn.
 - Nhận cài đặt mới xong, nếu danh sách quà thay đổi thì kết quả cũ trên máy đó bị xoá — vì kết quả cũ không còn khớp với quà mới.
+
+---
+
+## Mỗi dự án một link
+
+Mỗi dự án có đường dẫn riêng, dạng:
+
+```
+lucky.oftbyohta.com/<tên-dự-án>              → trang chủ của dự án
+lucky.oftbyohta.com/<tên-dự-án>/quay-so      → một trò trong dự án đó
+```
+
+Tên dự án được chuyển thành slug không dấu, ví dụ *Gala Dinner 2026 - Online*
+→ `/gala-dinner-2026-online`.
+
+Mở link trên máy bất kỳ sẽ tự kéo dự án đó từ máy chủ về và mở đúng trò.
+Link cũ không kèm tên dự án (`/quay-so`) vẫn chạy, hiểu là dự án đang mở.
+
+Đổi tên dự án thì link đổi theo. **Sau lần đẩy lên máy chủ đầu tiên, link được
+giữ cố định** dù có đổi tên, để không làm hỏng link đã gửi cho người khác.
+
+Trong **Quản trị → Đồng bộ** có ô link kèm nút chép, và danh sách các dự án đang
+nằm trên máy chủ với nút Mở / Xoá cho từng dự án.
+
+Trên máy chủ, mỗi dự án là một file ở `/var/lib/lucky/projects/<slug>.json`.
