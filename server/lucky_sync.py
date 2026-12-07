@@ -251,6 +251,7 @@ class H(BaseHTTPRequestHandler):
         if fp is None:
             return self.send_json(400, {"error": "ten du an khong hop le"})
         obj["rev"] = int(time.time() * 1000)
+        obj["slug"] = slug          # để máy khách đối chiếu, tránh nhận nhầm dự án
         body = json.dumps(obj, ensure_ascii=False).encode()
         atomic_write(fp, lambda f: f.write(body))
         return self.send_json(200, {"ok": True, "rev": obj["rev"], "slug": slug})

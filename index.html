@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 08:06 UTC -->
+<!-- build: 2026-12-07 08:25 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -2461,6 +2461,16 @@ let SRV = {on:false, used:0, media:{}, maxFile:0, projects:[]};
 const MUSW = ["main"].concat(GID);                 /* main + từng trò */
 const trackOf = w => w === "main" ? PREF.mus : PREF.gmus[w];
 
+/* Máy chủ bản cũ không hiểu tham số dự án: nó trả CÙNG một cài đặt cho mọi link,
+   kể cả tên dự án không tồn tại. Nếu cứ nhận về thì các dự án sẽ đè lên nhau và
+   bị đổi tên lung tung. Nên phải hỏi khả năng của máy chủ trước. */
+let SRV2 = null;
+async function srvCaps(){
+  if(SRV2 !== null) return SRV2;
+  try{ const r = await fetch("/api/projects", {cache:"no-store"}); SRV2 = r.ok; }
+  catch(e){ SRV2 = false; }
+  return SRV2;
+}
 async function srvState(){
   try{
     const r = await fetch("/api/state", {cache:"no-store"});
@@ -2508,6 +2518,7 @@ function syncPayload(){
 }
 async function srvPush(say){
   if(!PREF.sync.key.trim()) throw new Error("chưa dán khoá đẩy");
+  if(!(await srvCaps())) throw new Error("máy chủ chưa cập nhật. Chạy trên VPS: cd /opt/lucky-oft && git pull && bash deploy/install-sync.sh");
   const meta = projMeta(IDX.cur) || {};
   for(const w of MUSW){
     const c = trackOf(w); if(!c || c.kind !== "file") continue;
@@ -2572,11 +2583,13 @@ function applySrv(j, slug){
 }
 async function srvPull(force, slug){
   const sl = slug === undefined ? curSlug() : slug;
+  if(sl && !(await srvCaps())) return false;      /* máy chủ cũ -> không đụng vào dự án nào */
   try{
     const r = await fetch("/api/config" + (sl ? "?p=" + encodeURIComponent(sl) : ""), {cache:"no-store"});
     if(!r.ok) return false;
     const j = await r.json();
     if(j.empty) return false;
+    if(sl && j.slug !== sl) return false;         /* không đúng dự án mình hỏi -> bỏ qua */
     const m = sl ? projBySlug(sl) : projMeta(IDX.cur);
     if(!force && m && (j.rev || 0) <= (m.rev || 0)) return false;
     applySrv(j, sl); return true;
@@ -2611,6 +2624,12 @@ async function fillSync(){
   $("syBox").hidden = !on; $("syBtns").hidden = !on;
   if(!on){
     $("syState").innerHTML = "Máy chủ chưa bật tính năng đồng bộ. Cần chạy một lần trên VPS: <b>bash /opt/lucky-oft/deploy/install-sync.sh</b> rồi mở lại trang này.";
+    return;
+  }
+  if(!(await srvCaps())){
+    $("syBox").hidden = true; $("syBtns").hidden = true; $("syLinkWrap").hidden = true; $("syList").innerHTML = "";
+    $("syState").innerHTML = "Máy chủ đang chạy bản cũ, chưa tách được từng dự án nên tạm khoá đồng bộ để các dự án không đè lên nhau."
+      + "<br>Chạy trên VPS: <b>cd /opt/lucky-oft &amp;&amp; git pull &amp;&amp; bash deploy/install-sync.sh</b> rồi tải lại trang.";
     return;
   }
   const mb = n => (n/1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
