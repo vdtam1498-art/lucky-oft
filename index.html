@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-05 08:46 UTC -->
+<!-- build: 2026-12-07 04:25 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -453,7 +453,7 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 .bingoRecent b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;border-radius:8px;padding:3px 11px;
   background:rgba(255,243,184,.1);border:1px solid rgba(245,200,76,.35);color:var(--gold-hi)}
 .bingoRecent b.new{background:linear-gradient(170deg,var(--gold-hi),var(--gold));color:#4A0404;border-color:#fff}
-body.show .bingoBox{margin:10px auto 6px;width:min(clamp(160px,36vh,380px),100%)}
+body.show .bingoBox{margin:8px auto 5px;width:min(clamp(150px,31vh,340px),100%)}
 body.show .bingoRecent{margin-bottom:4px}
 
 /* ---------- ẤN TRIỆN ---------- */
@@ -587,7 +587,7 @@ body.show .cauDoi,body.show .menuWrap{display:none}
 body.show .hero{padding:8px 16px 0}
 body.show .title{font-size:clamp(20px,2.9vh,34px)}
 body.show .layout{grid-template-columns:1fr;padding:10px 14px;max-width:none}
-body.show .stage{min-height:calc(100vh - 128px);display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:10px 14px 12px}
+body.show .stage{min-height:calc(100vh - var(--above,128px) - 22px);display:flex;flex-direction:column;justify-content:safe center;align-items:center;padding:10px 14px 12px}
 body.show .pname,body.show .hint{max-width:min(24ch,92vw)}
 /* các khung nội dung là flex item của .stage (align-items:center) nên bị co về vừa nội dung;
    phải cho giãn hết bề ngang, nếu không lưới thẻ quà sẽ hẹp và chữ số tràn ra ngoài */
@@ -774,7 +774,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
     </div>
 
     <div id="vBingo" hidden>
-      <div class="bingoBox"><div class="slot" id="bingoSlot"><div class="strip"><div class="cell" style="height:100%">?</div></div></div></div>
+      <div class="bingoBox"><div class="slot" id="bingoSlot"><div class="strip"><div class="cell">?</div></div></div></div>
       <div class="bingoRecent" id="bingoRecent"></div>
     </div>
 
@@ -1536,7 +1536,7 @@ function prizeCardHTML(p){
   return '<div class="pcard big '+TK[p.tier]+'">' + medalHTML(p) + imgTag(p,"pimg") + bodyHTML(p, false) + '</div>';
 }
 const blankCard = nameMode => '<div class="pcard blank'+(nameMode?" nm":"")+'"><div class="slot blank"><div class="strip">'
-  + '<div class="cell" style="height:100%">?</div></div></div><div class="pbody"><div class="nm">Chưa quay</div></div></div>';
+  + '<div class="cell">?</div></div></div><div class="pbody"><div class="nm">Chưa quay</div></div></div>';
 
 /* ===================== KIỂM TRA CẤU HÌNH ===================== */
 function checkCfg(g){
@@ -1619,6 +1619,7 @@ $("bReady").onclick = () => { readyG.add(VIEW); $("ready").hidden = true; syncMu
 function render(){
   document.body.classList.toggle("v-home", VIEW === "home");
   document.body.classList.toggle("ingame", VIEW !== "home");
+  requestAnimationFrame(measureAbove);
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
@@ -2270,7 +2271,7 @@ $("gSel").onchange = e => {
 };
 $("gOpen").onclick = () => { $("sModal").removeAttribute("open"); go(admG); };
 $("gmKind").addEventListener("change", e => {
-  $("gmFileWrap").hidden = e.target.value !== "file"; $("gmUrlWrap").hidden = e.target.value !== "url"; });
+  $("gmFileWrap").hidden = !coFile(e.target.value); $("gmUrlWrap").hidden = e.target.value !== "url"; });
 $("gmPick").onclick = () => $("gmFile").click();
 $("gmFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if(!f) return;
@@ -2287,7 +2288,8 @@ $("gmClear").onclick = async () => {
   if(auCur === admG){ musicPause(); auCur = null; }
   PREF.gmus[admG].fileName = ""; PREF.gmus[admG].kind = "none"; savePref();
   $("gmKind").value = "none"; $("gmFileWrap").hidden = true;
-  $("sumGMus").textContent = "Đã xoá nhạc riêng của trò này.";
+  const xoaSrv = await srvDel(idbKey(admG));
+  $("sumGMus").textContent = "Đã xoá nhạc riêng của trò này" + (xoaSrv ? ", kể cả bản trên máy chủ." : ".");
 };
 
 function fillGameMus(){
@@ -2296,7 +2298,7 @@ function fillGameMus(){
   $("gmH").textContent = "Nhạc riêng cho trò: " + gm.n;
   $("gmKind").value = c.kind; $("gmUrl").value = c.url || ""; $("gmVol").value = c.vol;
   $("gmVolL").textContent = c.vol + "%";
-  $("gmFileWrap").hidden = c.kind !== "file"; $("gmUrlWrap").hidden = c.kind !== "url";
+  $("gmFileWrap").hidden = !coFile(c.kind); $("gmUrlWrap").hidden = c.kind !== "url";
   $("sumGMus").textContent = c.kind === "file" ? (c.fileName ? "Đang dùng: " + c.fileName : "Chưa chọn file nhạc nào.")
     : c.kind === "url" ? (c.url ? (ytId(c.url) ? "Đang dùng YouTube: " + ytId(c.url) : "Đang dùng link file nhạc ở trên.") : "Chưa nhập đường dẫn.")
     : "Trò này dùng chung nhạc nền của trang.";
@@ -2319,7 +2321,7 @@ function fillPrefs(){
   $("aWin").value = a.win ? "1" : "0"; $("aWinVol").value = a.winVol; $("aWinVolL").textContent = a.winVol + "%";
   $("mKind").value = m.kind; $("mUrl").value = m.url; $("mVol").value = m.vol; $("mVolL").textContent = m.vol + "%";
   $("mAuto").value = m.auto ? "1" : "0"; $("mDuck").value = m.duck ? "1" : "0";
-  $("mFileWrap").hidden = m.kind !== "file"; $("mUrlWrap").hidden = m.kind !== "url";
+  $("mFileWrap").hidden = !coFile(m.kind); $("mUrlWrap").hidden = m.kind !== "url";
   $("sumMus").textContent = m.kind === "file" ? (m.fileName ? "Đang dùng: " + m.fileName : "Chưa chọn file nhạc nào.")
     : m.kind === "url" ? (m.url ? (ytId(m.url) ? "Đang dùng YouTube: " + ytId(m.url) : "Đang dùng link file nhạc ở trên.") : "Chưa nhập đường dẫn.") : "Nhạc nền đang tắt.";
   const k = PREF.adm;
@@ -2400,6 +2402,15 @@ function errText(code, body){
   if(code === 507) return "máy chủ hết dung lượng";
   return m || ("máy chủ báo lỗi " + code);
 }
+/* nguồn "file" và "srv" đều có file nhạc thật -> phải cho thấy nút Chọn file và Xoá nhạc */
+const coFile = k => k === "file" || k === "srv";
+async function srvDel(key){
+  if(!PREF.sync.key) return false;
+  try{
+    const r = await fetch("/api/media/" + key, {method:"DELETE", headers:{"X-Lucky-Key": PREF.sync.key}});
+    return r.ok;
+  }catch(e){ return false; }
+}
 function syncPayload(){
   const gm = {}; GID.forEach(g => gm[g] = PREF.gmus[g]);
   return {v:1, cfg:CFG, projName:(projMeta(IDX.cur)||{}).name || "",
@@ -2415,6 +2426,14 @@ async function srvPush(say){
     say("Đang tải " + nm + " lên máy chủ… 0%");
     await srvPut(idbKey(w), blob, pct => say("Đang tải " + nm + " lên máy chủ… " + pct + "%"));
     c.kind = "srv";                      /* từ nay mọi máy lấy từ máy chủ */
+  }
+  await srvState();
+  for(const w of MUSW){
+    const c = trackOf(w); if(!c) continue;
+    if((c.kind === "none" || c.kind === "url") && SRV.media && SRV.media[idbKey(w)]){
+      say("Đang dọn nhạc cũ trên máy chủ…");
+      await srvDel(idbKey(w));          /* trò này không dùng file nữa -> bỏ file khỏi máy chủ */
+    }
   }
   say("Đang lưu cài đặt…");
   const r = await fetch("/api/config", {method:"POST",
@@ -2622,7 +2641,7 @@ $("sModal").onclick = e => { if(e.target.id === "sModal") $("sModal").removeAttr
   }
 }));
 $("mKind").addEventListener("change", e => {
-  $("mFileWrap").hidden = e.target.value !== "file";
+  $("mFileWrap").hidden = !coFile(e.target.value);
   $("mUrlWrap").hidden = e.target.value !== "url";
 });
 $("aTest").onclick = () => { const keep = sound; sound = true;
@@ -2648,7 +2667,8 @@ $("mClear").onclick = async () => {
   await idbDel("bgm"); musicPause(); auCur = null;
   PREF.mus.fileName = ""; PREF.mus.kind = "none"; savePref();
   $("mKind").value = "none"; $("mFileWrap").hidden = true;
-  $("sumMus").textContent = "Đã xoá nhạc nền khỏi trình duyệt.";
+  const xoaSrv = await srvDel("bgm");
+  $("sumMus").textContent = "Đã xoá nhạc nền khỏi trình duyệt" + (xoaSrv ? " và khỏi máy chủ." : ".");
 };
 $("bVoice").onclick = () => { voiceOn = !voiceOn; localStorage.setItem("lucky_voice", voiceOn ? "1" : "0");
   if(!voiceOn) stopVoice(); syncVoiceBtn();
@@ -2764,6 +2784,15 @@ function setSound(v){
   $("sTxt").textContent = v ? "Âm thanh: bật" : "Âm thanh: tắt";
 }
 $("bSound").onclick = () => { setSound(!sound); if(sound) tone(880,.16,"triangle",.1); };
+/* Thanh đầu trang xuống 2 hàng khi màn hẹp, nên chiều cao của nó không cố định.
+   Đo thật rồi báo cho CSS, nếu không sân khấu trình chiếu sẽ cao quá và tràn màn hình. */
+function measureAbove(){
+  const tb = document.querySelector(".topbar"), he = document.querySelector(".hero");
+  let h = tb ? tb.getBoundingClientRect().height : 0;
+  if(he && he.offsetParent !== null) h += he.getBoundingClientRect().height;
+  document.documentElement.style.setProperty("--above", Math.round(h) + "px");
+}
+addEventListener("resize", measureAbove);
 function setFx(v){
   fxOn = v; PREF.dsp.fx = v; savePref();
   document.body.classList.toggle("nofx", !v);
@@ -2929,6 +2958,7 @@ if(CFG.g[GAME] && CFG.g[GAME].rounds){
 render();
 if(PREF.mus.auto) syncMusic();
 updMusBtn();
+measureAbove(); setTimeout(measureAbove, 400);
 setTimeout(probeFps, 2500);
 /* máy chủ có bản cài đặt mới hơn thì nhận về ngay, để máy nào vào cũng giống nhau */
 srvPull(false).then(got => {
