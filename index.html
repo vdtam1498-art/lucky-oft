@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 06:27 UTC -->
+<!-- build: 2026-12-07 06:51 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -2012,7 +2012,11 @@ function drawWheel(){
   const sl = wheelSlices.find(s => s.u === uid) || wheelSlices.find(s => s.pi === pi) || wheelSlices[0]
     || {mid:0, a0:-90, a1:270, pi};
   const dur = reduce ? 0 : spd(4200);
-  const target = 360*7 + (-90 - sl.mid);
+  /* Góc quay phải CỘNG DỒN từ vị trí đang đứng. Tính tuyệt đối thì lượt thứ hai
+     trở đi chỉ lệch vài độ so với lượt trước, nhìn như không quay. */
+  const want = -90 - sl.mid;
+  let target = wheelRot + 360*7;
+  target += ((want - target) % 360 + 360) % 360;   /* quay đủ 7 vòng rồi dừng đúng nan */
   wheelRot = target;
   const sv = $("wheelSvg");
   if(dur){ sv.style.transition = "transform " + dur + "ms cubic-bezier(.12,.62,.08,1)";
