@@ -7,13 +7,24 @@ WEBROOT="${WEBROOT:-/var/www/lucky}"
 
 cd "$REPO_DIR"
 
-# Dong bo thu muc giong doc rieng (audio/<so>.mp3) vao webroot
+# Dong bo thu muc giong doc rieng (audio/<so>.mp3) vao webroot.
+# Soi guong dung nghia: file nao xoa tren GitHub thi cung mat khoi webroot.
+# (Truoc day dung "cp -ru" nen chi them, khong bao gio xoa -> xoa tren GitHub ma
+#  trang that van con phat file cu.)
 sync_audio() {
-    if [ -d "$REPO_DIR/audio" ]; then
-        mkdir -p "$WEBROOT/audio"
-        cp -ru "$REPO_DIR/audio/." "$WEBROOT/audio/"
-        chmod -R a+rX "$WEBROOT/audio"
+    case "$WEBROOT" in /|""|/var|/var/www) echo "WEBROOT khong hop le: $WEBROOT"; return 1 ;; esac
+    if [ ! -d "$REPO_DIR/audio" ]; then
+        rm -rf "${WEBROOT:?}/audio"
+        return 0
     fi
+    mkdir -p "$WEBROOT/audio"
+    if command -v rsync >/dev/null 2>&1; then
+        rsync -a --delete "$REPO_DIR/audio/" "$WEBROOT/audio/"
+    else
+        find "${WEBROOT:?}/audio" -mindepth 1 -delete
+        cp -r "$REPO_DIR/audio/." "$WEBROOT/audio/"
+    fi
+    chmod -R a+rX "$WEBROOT/audio"
 }
 
 git fetch --quiet origin
