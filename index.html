@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 09:15 UTC -->
+<!-- build: 2026-12-07 09:46 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -435,20 +435,33 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 
 /* ---------- BAO LÌ XÌ / HÁI LỘC ---------- */
 .envWrap{margin:14px 0 12px}
-.envGrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(86px,1fr))}
+/* Lưới bao lì xì cố định 10 cột, không có thanh cuộn: bề ngang lưới bị chặn lại
+   sao cho 10 cột x số hàng vẫn nằm gọn trong khoảng chiều cao cho phép. */
+.envGrid{--ecols:10;--erows:1;--egap:9px;--eavail:calc(100vh - 300px);--ear:1.12;
+  display:grid;gap:var(--egap);grid-template-columns:repeat(var(--ecols),1fr);
+  width:min(100%, calc((var(--eavail) - (var(--erows) - 1) * var(--egap)) * var(--ecols) / (var(--erows) * var(--ear))
+            + (var(--ecols) - 1) * var(--egap)));
+  margin-inline:auto}
+.envGrid .env{aspect-ratio:1 / var(--ear)}
+/* điện thoại: 100 bao không thể vừa một màn, cho lưới rộng hết bề ngang và cuộn trang như thường */
+@media (max-width:760px){.envGrid{--ecols:5;--egap:7px;width:100%}}
+@media (max-width:420px){.envGrid{--ecols:4}}
 .treeBox{position:relative;width:min(800px,100%);margin:0 auto;aspect-ratio:1/.86}
 .treeBox>svg.tree{position:absolute;inset:0;width:100%;height:100%}
 .treeBox .env{position:absolute;width:clamp(32px,5.5%,50px);translate:-50% -50%}
 .treeBox .env::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:12px;
   background:linear-gradient(180deg,transparent,rgba(245,200,76,.8));translate:-50% 0}
 .treeBox .env .got{font-size:clamp(6px,.82vw,9px);line-height:1.15}
+.treeBox .env .fu{font-size:min(3cqw + 3px,11px)}
 .treeBox .env .tk{font-size:9px;padding:0 4px}
 .env{position:relative;aspect-ratio:3/4;border-radius:9px;cursor:pointer;display:grid;place-items:center;
   background:linear-gradient(170deg,#E0342C,#9A1310 60%,#73100D);border:2px solid var(--gold);
   box-shadow:0 7px 16px -7px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,243,184,.4);
   transition:transform .2s var(--ease),filter .2s var(--ease)}
-.env .fu{font-family:var(--serif);font-weight:800;color:var(--gold-hi);font-size:clamp(15px,2.2vw,24px);
-  text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.env .fu{font-family:var(--serif);font-weight:700;color:var(--gold-hi);font-size:min(2.6cqw + 4px,19px);
+  line-height:1;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.6);
+  padding:0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.env{container-type:inline-size}
 .env::after{content:"";position:absolute;left:8%;right:8%;top:26%;height:2px;background:rgba(245,200,76,.55)}
 .env:hover:not(.opened):not(.off){transform:translateY(-4px) scale(1.05);filter:brightness(1.12)}
 .env.off{cursor:not-allowed;filter:grayscale(.3) brightness(.7)}
@@ -657,8 +670,8 @@ body.show .wheelBox{width:min(clamp(170px,calc(48vh - 105px),540px),100%);margin
 body.show #wheelOut .pcard .slot{height:clamp(42px,7.6vh,88px)}
 body.show #wheelOut .pcard .cell{font-size:clamp(26px,5.6vh,64px)}
 body.show .treeBox{width:min(58vh,92%)}
-body.show .envWrap{margin:7px 0 5px;max-height:44vh;overflow:auto}
-body.show .envGrid{grid-template-columns:repeat(auto-fill,minmax(clamp(46px,6.6vh,78px),1fr));gap:clamp(5px,.9vh,9px)}
+body.show .envWrap{margin:7px 0 5px}
+body.show .envGrid{--egap:clamp(4px,.8vh,8px);--eavail:calc(100vh - 305px)}
 body.show .envHint{font-size:clamp(11px,1.5vh,14px);margin-top:6px}
 @media (max-height:880px){body.show .pbody .sub{display:none}}
 @media (max-height:900px){body.show.m-slot .pmeta{display:none}}
@@ -2208,6 +2221,10 @@ function treeLayout(n){
   out.forEach(q => { q[0] = Math.max(6, Math.min(94, q[0])); q[1] = Math.max(6, Math.min(78, q[1])); });
   return out;
 }
+/* Chữ trên bao lì xì — tiếng Việt thay cho chữ Hán. Lấy theo vị trí bao nên
+   mỗi bao luôn giữ nguyên chữ của nó, không nhảy mỗi lần vẽ lại. */
+const FUW = ["Phúc","Lộc","Thọ","Tài","An","Khang","Hỷ","Xuân","Cát","Tường","Thịnh","Vượng"];
+const fuWord = i => FUW[((i * 7) + 3) % FUW.length];
 function renderEnv(g){
   ensureOrder(g);
   const tree = g === "hailoc", box = tree ? $("treeBox") : $("envGrid");
@@ -2229,13 +2246,17 @@ function renderEnv(g){
     const st = tree ? 'style="left:'+lay[s][0].toFixed(2)+'%;top:'+lay[s][1].toFixed(2)+'%"' : "";
     const clickable = o ? false : (tk ? !!pend : true);
     h += '<div class="env'+(o?" opened":(clickable?"":" off"))+'" data-s="'+s+'" '+st+'>'
-      + '<span class="fu">福</span>'
+      + '<span class="fu">' + fuWord(s) + '</span>'
       + (o ? (p.img ? '<img class="evimg" src="'+p.img+'" alt="">' : '')
              + (o.t !== undefined && o.t !== null ? '<span class="tk">'+esc(o.t)+'</span>' : '')
              + '<span class="got">'+esc(p.name.length>42?p.name.slice(0,41)+"…":p.name)+'</span>' : '')
       + '</div>';
   }
   box.innerHTML = h;
+  if(!tree){
+    const cols = +getComputedStyle(box).getPropertyValue("--ecols") || 10;
+    box.style.setProperty("--erows", Math.max(1, Math.ceil(n / cols)));
+  }
   const left = n - RES[g].opened.length;
   hint.innerHTML = !tk ? (left ? "Bấm vào một bao bất kỳ để mở ra phần quà." : "Đã mở hết bao.")
     : pend ? "Bấm vào một bao lì xì bất kỳ để mở."
