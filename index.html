@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 13:06 UTC -->
+<!-- build: 2026-12-07 14:39 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -251,7 +251,7 @@ body:not(.v-root) #vRoot{display:none}
   border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(245,200,76,.8)}
 .pjcard b{display:block;font-family:var(--serif);font-size:clamp(16px,1.9vw,21px);color:var(--gold-hi);line-height:1.25}
 .pjcard i{display:block;margin-top:5px;font-style:normal;font-size:12px;color:var(--mute)}
-.pjcard .tag{display:inline-block;margin-top:9px;font-size:10.5px;letter-spacing:.06em;
+.pjcard .tag{display:none;margin-top:9px;font-size:10.5px;letter-spacing:.06em;
   padding:2px 9px;border-radius:999px;background:rgba(245,200,76,.16);color:var(--gold-hi)}
 .rootNew{display:block;margin:20px auto 0;padding:9px 20px}
 .stats{display:none}   /* không đếm số còn lại / suất đã phát trên thanh đầu trang */
@@ -488,6 +488,12 @@ body.nofx .lamp,body.lowfx .lamp{animation:none;opacity:.85}
 .bingoBox{margin:16px auto 10px;width:min(clamp(170px,33vh,340px),100%);aspect-ratio:1}
 .bingoBox .slot{width:100%;height:100%;border-radius:20px}
 .bingoBox .cell{font-size:clamp(84px,20vh,200px)}
+/* đang đọc số: che con số lại, chỉ thấy ánh quay mờ phía sau */
+.bingoBox .slot.veil .cell{filter:blur(26px);opacity:.55}
+.bingoBox .slot.veil::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;color:var(--gold-hi);font-size:clamp(70px,16vh,170px);
+  text-shadow:0 0 26px rgba(245,200,76,.55);animation:veilPulse 1s ease-in-out infinite;z-index:3}
+@keyframes veilPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 .bingoRecent{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0 0 6px;min-height:30px}
 .bingoRecent b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;border-radius:8px;padding:3px 11px;
   background:rgba(255,243,184,.1);border:1px solid rgba(245,200,76,.35);color:var(--gold-hi)}
@@ -1985,8 +1991,9 @@ function tryAudio(names, i, done){
   const key = names[i];
   if(AUD_FOUND[key] === false) return tryAudio(names, i+1, done);
   const a = new Audio(AUD_FOUND[key] || key);
+  let started = false;
   a.onerror = () => { if(curAud !== a) return; AUD_FOUND[key] = false; tryAudio(names, i+1, done); };
-  a.onplaying = () => { AUD_FOUND[key] = key; };
+  a.onplaying = () => { AUD_FOUND[key] = key; if(!started){ started = true; done(true, a); } };
   curAud = a;
   const pr = a.play();
   if(pr && pr.catch) pr.catch(() => { if(a.error) return; });
@@ -2000,8 +2007,8 @@ function audioNames(str){
   k.forEach(x => AUD_EXT.forEach(e => out.push("/audio/" + encodeURIComponent(x) + "." + e)));
   return out;
 }
-function speakTTS(str){
-  if(!VOICE_OK) return;
+function speakTTS(str, onEnd){
+  if(!VOICE_OK){ if(onEnd) onEnd(); return; }
   let say;
   if(/^\d{1,5}$/.test(str)){
     say = "Số " + viNumber(parseInt(str, 10)) + ".";
@@ -2011,14 +2018,23 @@ function speakTTS(str){
     const u = new SpeechSynthesisUtterance(say);
     u.lang = "vi-VN"; if(viVoice) u.voice = viVoice;
     u.rate = .88; u.pitch = 1.05; u.volume = 1;
+    if(onEnd){ u.onend = onEnd; u.onerror = onEnd; }
     speechSynthesis.speak(u);
-  }catch(e){}
+  }catch(e){ if(onEnd) onEnd(); }
 }
-function speakNumber(t){
-  if(!voiceOn) return;
+/* Đọc số. done() chạy khi đọc xong (hoặc khi không đọc được / quá lâu) để
+   nơi gọi biết lúc nào được phép hiện con số ra. */
+function speakNumber(t, done){
+  let called = false;
+  const fin = () => { if(called) return; called = true; if(done) done(); };
+  if(!voiceOn){ fin(); return; }
   const str = String(t).trim();
   stopVoice();
-  tryAudio(audioNames(str), 0, ok => { if(!ok) speakTTS(str); });
+  tryAudio(audioNames(str), 0, (ok, a) => {
+    if(ok && a){ a.onended = fin; a.onpause = fin; }
+    else speakTTS(str, fin);
+  });
+  if(done) setTimeout(fin, 7000);   /* phòng khi trình duyệt không báo kết thúc */
 }
 function syncVoiceBtn(){
   const b = $("bVoice"); if(!b) return;
@@ -2064,11 +2080,19 @@ function drawBingo(){
   RES[g].calls.push(n); saveRes();
   live = {g, ht:new Set([n]), hu:new Set()};
   setBusy(true); render();
-  spin($("bingoSlot"), n, all, reduce ? 0 : spd(2600), () => {
-    $("bingoSlot").classList.add("land"); fanfare(); burst($("bingoSlot"), 150);
-    setTimeout(() => speakNumber(n), 450);
+  const slot = $("bingoSlot"), doc = voiceOn;
+  /* Đọc số trước rồi mới hiện con số: trong lúc đọc thì ô số quay mờ sau tấm
+     che, đọc xong mới gỡ che ra. Tắt trợ lý đọc số thì vẫn như cũ. */
+  if(doc) slot.classList.add("veil");
+  const reveal = () => {
+    slot.classList.remove("veil");
+    slot.classList.add("land"); fanfare(); burst(slot, 150);
     setTimeout(() => { live = null; setBusy(false); render();
-      $("bingoSlot").classList.remove("land"); }, 620);
+      slot.classList.remove("land"); }, 620);
+  };
+  spin(slot, n, all, reduce ? 0 : spd(doc ? 1500 : 2600), () => {
+    if(!doc){ reveal(); setTimeout(() => speakNumber(n), 450); return; }
+    speakNumber(n, reveal);
   });
 }
 
@@ -2274,7 +2298,15 @@ function wordW(words, fs, fam){
 }
 function fitEnv(){
   const box = $("envGrid");
-  if(!box || !box.offsetParent || innerWidth <= 760) return;
+  if(!box || !box.offsetParent) return;
+  if(innerWidth <= 760){
+    /* điện thoại: lưới rộng hết bề ngang, bao do CSS quyết định —
+       chỉ cần canh cỡ chữ cho vừa bao */
+    box.style.removeProperty("--eavail"); box.style.removeProperty("--ear");
+    box.style.removeProperty("--efs");
+    requestAnimationFrame(fitEnvText);
+    return;
+  }
   const mb = getComputedStyle(box);
   const avail = Math.max(150, freeH(box) - parseFloat(mb.marginTop) - parseFloat(mb.marginBottom));
   box.style.setProperty("--eavail", avail + "px");
@@ -2314,10 +2346,22 @@ function fitEnvText(){
   const cellW = one.getBoundingClientRect().width;
   const room = (box.parentElement.clientWidth - (cols - 1) * gap) / cols;
   const want = cellW * over + 2;
-  if(want <= room){ box.style.setProperty("--ear", (ear * cellW / want).toFixed(4)); return; }
-  if(room > cellW + 0.5) box.style.setProperty("--ear", (ear * cellW / room).toFixed(4));
-  const fs = parseFloat(cs.getPropertyValue("--efs")) || 14;
-  box.style.setProperty("--efs", Math.max(8, fs * (room / want) * 0.98).toFixed(1) + "px");
+  const fu = box.querySelector(".fu");
+  const fs = fu ? parseFloat(getComputedStyle(fu).fontSize) : 14;
+  if(innerWidth > 760){
+    if(want <= room){ box.style.setProperty("--ear", (ear * cellW / want).toFixed(4)); return; }
+    if(room > cellW + 0.5) box.style.setProperty("--ear", (ear * cellW / room).toFixed(4));
+  }
+  /* hết chỗ nới ngang thì thu nhỏ chữ cho vừa */
+  box.style.setProperty("--efs", Math.max(7, fs / over * 0.97).toFixed(1) + "px");
+  requestAnimationFrame(() => {
+    let o = 1;
+    box.querySelectorAll(".fu").forEach(f => { if(f.clientWidth > 0) o = Math.max(o, f.scrollWidth / f.clientWidth); });
+    if(o > 1.002){
+      const f2 = parseFloat(getComputedStyle(box.querySelector(".fu")).fontSize);
+      box.style.setProperty("--efs", Math.max(7, f2 / o * 0.97).toFixed(1) + "px");
+    }
+  });
 }
 addEventListener("resize", () => requestAnimationFrame(fitEnv));
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitEnv());
