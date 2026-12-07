@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 08:25 UTC -->
+<!-- build: 2026-12-07 09:15 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -233,6 +233,25 @@ canvas#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
 .hcard i{font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.4}
 .hcard .tag{position:absolute;top:10px;right:11px;font-size:10.5px;font-weight:800;color:#8FD6A8}
 body.v-home .menuWrap,body.v-home .layout{display:none}
+/* trang gốc lucky.oftbyohta.com/ — chưa mở dự án nào, mọi thứ để trống */
+body.v-root .menuWrap,body.v-root .layout,body.v-root .stats,body.v-root .projwrap,
+body.v-root #bShow,body.v-root #bFull,body.v-root #bExport,body.v-root #bReset,
+body.v-root #bFx,body.v-root #bVoice,body.v-root #bSound{display:none}
+body:not(.v-root) #vRoot{display:none}
+.rootH{margin:6px 0 16px;font-family:var(--serif);font-weight:700;color:var(--gold-hi);
+  font-size:clamp(20px,2.6vw,30px);text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.projGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px;
+  width:min(900px,100%);margin:0 auto}
+.pjcard{position:relative;text-align:left;padding:17px 19px;border-radius:16px;
+  background:linear-gradient(170deg,rgba(255,243,184,.09),rgba(255,243,184,.03));
+  border:1px solid rgba(245,200,76,.3);transition:all .2s var(--ease)}
+.pjcard:hover{background:linear-gradient(170deg,rgba(255,243,184,.18),rgba(255,243,184,.07));
+  border-color:var(--gold);transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(245,200,76,.8)}
+.pjcard b{display:block;font-family:var(--serif);font-size:clamp(16px,1.9vw,21px);color:var(--gold-hi);line-height:1.25}
+.pjcard i{display:block;margin-top:5px;font-style:normal;font-size:12px;color:var(--mute)}
+.pjcard .tag{display:inline-block;margin-top:9px;font-size:10.5px;letter-spacing:.06em;
+  padding:2px 9px;border-radius:999px;background:rgba(245,200,76,.16);color:var(--gold-hi)}
+.rootNew{display:block;margin:20px auto 0;padding:9px 20px}
 .stats{display:none}   /* không đếm số còn lại / suất đã phát trên thanh đầu trang */
 body:not(.v-home) #vHome{display:none}
 .brand{border:0;background:none;padding:0;cursor:pointer}
@@ -727,7 +746,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
 </style>
 
 <header class="topbar">
-  <button class="brand" id="bHome" type="button" title="Về trang chủ — chọn trò khác"><svg class="oftlogo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="oftG" x1="6%" y1="0%" x2="94%" y2="100%"><stop offset="0" stop-color="#8C6716"/><stop offset=".18" stop-color="#E0BC5E"/><stop offset=".34" stop-color="#FFFBE8"/><stop offset=".5" stop-color="#F0CE70"/><stop offset=".66" stop-color="#B98F26"/><stop offset=".82" stop-color="#FBE9A6"/><stop offset="1" stop-color="#9C7418"/></linearGradient></defs><path fill="url(#oftG)" d="M48.23 96.86C46.68 96.79 45.66 96.7 44.08 96.49C41.47 96.15 40.43 95.94 40.32 95.74C40.25 95.61 40.26 41.58 40.33 41.45C40.38 41.35 40.71 41.34 46.84 41.34L53.31 41.34L53.41 41.1C53.47 40.96 53.76 40.2 54.06 39.4C54.36 38.61 54.89 37.2 55.24 36.28C55.59 35.35 56.4 33.21 57.03 31.52C57.67 29.83 58.36 28 58.57 27.46C58.77 26.92 58.94 26.45 58.94 26.42C58.94 26.39 55.16 26.36 49.63 26.35C44.52 26.35 40.32 26.33 40.3 26.31C40.24 26.25 40.23 11.62 40.29 11.56C40.34 11.52 43.7 11.51 51.37 11.52L62.38 11.53L62.37 45.67C62.36 64.45 62.37 79.91 62.39 80.03C62.44 80.31 62.47 80.31 63.5 79.9C67.43 78.33 71.27 75.95 74.34 73.18C75.31 72.31 76.71 70.81 77.1 70.22L77.31 69.91L77.33 40.72L77.36 11.53L81.64 11.52L85.91 11.5L86.85 12.51C87.96 13.69 88 13.74 89.08 15.08C92.45 19.25 94.99 23.61 97.01 28.73C98.17 31.68 99.05 34.87 99.78 38.81C99.84 39.15 99.93 39.63 99.97 39.86C100.14 40.78 100.02 43 99.77 43.34C99.68 43.48 99.67 43.72 99.64 46.93C99.63 48.82 99.58 50.73 99.55 51.17C99.29 54.39 98.6 57.99 97.55 61.53C97.2 62.72 96.99 63.52 96.73 64.75C96.4 66.31 95.9 67.63 94.97 69.49C92.3 74.77 88.68 79.56 84.36 83.54C74.41 92.7 61.46 97.48 48.23 96.86ZM24.91 90.1C24.76 90.02 24.37 89.78 24.06 89.57C23.75 89.37 23.2 89.01 22.84 88.79C21.24 87.79 18.71 85.88 16.92 84.32C15.91 83.44 13.38 80.89 12.42 79.8C5.16 71.47 1.09 61.82 0.13 50.63C-0.01 48.97 -0.01 44.66 0.13 43C1.09 31.86 5.33 21.89 12.68 13.46C13.14 12.93 14.2 11.82 15.03 10.99C17.06 8.96 18.18 7.98 20.37 6.34C21.9 5.19 25.01 3.13 25.22 3.13C25.3 3.13 25.29 -2.55 25.29 46.81C25.28 70.63 25.28 90.15 25.28 90.19C25.29 90.29 25.24 90.28 24.91 90.1Z"/></svg><b>OFT by オオタ</b></button>
+  <button class="brand" id="bHome" type="button" title="Về trang chủ — bấm tiếp để chọn dự án khác"><svg class="oftlogo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="oftG" x1="6%" y1="0%" x2="94%" y2="100%"><stop offset="0" stop-color="#8C6716"/><stop offset=".18" stop-color="#E0BC5E"/><stop offset=".34" stop-color="#FFFBE8"/><stop offset=".5" stop-color="#F0CE70"/><stop offset=".66" stop-color="#B98F26"/><stop offset=".82" stop-color="#FBE9A6"/><stop offset="1" stop-color="#9C7418"/></linearGradient></defs><path fill="url(#oftG)" d="M48.23 96.86C46.68 96.79 45.66 96.7 44.08 96.49C41.47 96.15 40.43 95.94 40.32 95.74C40.25 95.61 40.26 41.58 40.33 41.45C40.38 41.35 40.71 41.34 46.84 41.34L53.31 41.34L53.41 41.1C53.47 40.96 53.76 40.2 54.06 39.4C54.36 38.61 54.89 37.2 55.24 36.28C55.59 35.35 56.4 33.21 57.03 31.52C57.67 29.83 58.36 28 58.57 27.46C58.77 26.92 58.94 26.45 58.94 26.42C58.94 26.39 55.16 26.36 49.63 26.35C44.52 26.35 40.32 26.33 40.3 26.31C40.24 26.25 40.23 11.62 40.29 11.56C40.34 11.52 43.7 11.51 51.37 11.52L62.38 11.53L62.37 45.67C62.36 64.45 62.37 79.91 62.39 80.03C62.44 80.31 62.47 80.31 63.5 79.9C67.43 78.33 71.27 75.95 74.34 73.18C75.31 72.31 76.71 70.81 77.1 70.22L77.31 69.91L77.33 40.72L77.36 11.53L81.64 11.52L85.91 11.5L86.85 12.51C87.96 13.69 88 13.74 89.08 15.08C92.45 19.25 94.99 23.61 97.01 28.73C98.17 31.68 99.05 34.87 99.78 38.81C99.84 39.15 99.93 39.63 99.97 39.86C100.14 40.78 100.02 43 99.77 43.34C99.68 43.48 99.67 43.72 99.64 46.93C99.63 48.82 99.58 50.73 99.55 51.17C99.29 54.39 98.6 57.99 97.55 61.53C97.2 62.72 96.99 63.52 96.73 64.75C96.4 66.31 95.9 67.63 94.97 69.49C92.3 74.77 88.68 79.56 84.36 83.54C74.41 92.7 61.46 97.48 48.23 96.86ZM24.91 90.1C24.76 90.02 24.37 89.78 24.06 89.57C23.75 89.37 23.2 89.01 22.84 88.79C21.24 87.79 18.71 85.88 16.92 84.32C15.91 83.44 13.38 80.89 12.42 79.8C5.16 71.47 1.09 61.82 0.13 50.63C-0.01 48.97 -0.01 44.66 0.13 43C1.09 31.86 5.33 21.89 12.68 13.46C13.14 12.93 14.2 11.82 15.03 10.99C17.06 8.96 18.18 7.98 20.37 6.34C21.9 5.19 25.01 3.13 25.22 3.13C25.3 3.13 25.29 -2.55 25.29 46.81C25.28 70.63 25.28 90.15 25.28 90.19C25.29 90.29 25.24 90.28 24.91 90.1Z"/></svg><b>OFT by オオタ</b></button>
   <div class="projwrap"><select id="pSel" title="Chọn dự án"></select></div>
   <div class="stats">
     <div class="stat"><b id="left">0</b><span id="leftL">SỐ CÒN LẠI</span></div>
@@ -765,6 +784,15 @@ body.nofx .sun,body.lowfx .sun{animation:none}
     <em style="font-style:normal;font-size:11.5px;color:var(--mute)">mỗi trò có cài đặt và kết quả riêng</em></div>
   <div class="menu" id="menu"></div>
 </div>
+
+<section id="vRoot" hidden>
+  <div class="homeWrap">
+    <p class="greet" id="rGreet"></p>
+    <h2 class="rootH">Chọn dự án để bắt đầu</h2>
+    <div class="projGrid" id="projGrid"></div>
+    <button class="tb rootNew" id="rNew" type="button">+ Tạo dự án mới</button>
+  </div>
+</section>
 
 <section id="vHome" hidden>
   <div class="homeWrap">
@@ -1622,7 +1650,7 @@ function checkCfg(g){
 /* ===================== ĐỊNH TUYẾN ===================== */
 /* Đường dẫn: /<slug-dự-án>/<slug-trò>. Thiếu phần nào cũng chạy:
    /quay-so là trò của dự án đang mở, /ten-du-an là trang chủ của dự án đó. */
-let PROJSLUG = "";
+let PROJSLUG = "", ATROOT = false;
 function readRoute(){
   BASE = "";
   const seg = location.pathname.split("/").filter(x => x !== "")
@@ -1635,6 +1663,7 @@ function readRoute(){
     const h = (location.hash || "").replace(/^#\/?/, "");
     if(BY_SLUG[h]) v = BY_SLUG[h];
   }
+  ATROOT = (v === "home" && !PROJSLUG && !location.hash);   /* lucky.oftbyohta.com/ */
   return v;
 }
 function projPath(v, slug){
@@ -1642,7 +1671,7 @@ function projPath(v, slug){
   return "/" + (ps ? ps + "/" : "") + (v === "home" ? "" : SLUG[v]);
 }
 function setUrl(v){
-  const url = projPath(v).replace(/\/$/, "") || "/";
+  const url = (ATROOT && v === "home") ? "/" : (projPath(v).replace(/\/$/, "") || "/");
   try{ history.pushState({v}, "", url); }
   catch(e){ try{ location.hash = v === "home" ? "" : "#" + SLUG[v]; }catch(e2){} }
 }
@@ -1657,9 +1686,28 @@ function go(v, push){
   if(push !== false) setUrl(v);
   render(); syncMusic();
 }
-addEventListener("popstate", () => { VIEW = readRoute(); if(VIEW !== "home") GAME = VIEW; render(); syncMusic(); });
+addEventListener("popstate", () => {
+  VIEW = readRoute(); if(VIEW !== "home") GAME = VIEW;
+  if(!ATROOT && PROJSLUG && PROJSLUG !== curSlug()){ const m = projBySlug(PROJSLUG); if(m) projOpen(m.id); }
+  render(); syncMusic();
+});
 
 /* ===================== TRANG CHỦ ===================== */
+function renderRoot(){
+  const serv = (SRV.projects || []).filter(x => !projBySlug(x.slug));
+  const mine = IDX.list.map(m => {
+    const c = get(P_PRE + m.id + ":c") || {};
+    const nq = (c.prizes || []).length, ns = (c.prizes || []).reduce((a,p) => a + (+p.qty||0), 0);
+    return '<button type="button" class="pjcard" data-slug="'+esc(m.slug)+'"><b>'+esc(m.name)+'</b>'
+      + '<i>' + (nq ? nq + ' giải · ' + ns + ' suất quà' : 'chưa có phần quà nào') + '</i>'
+      + '<span class="tag">/'+esc(m.slug)+'</span></button>';
+  }).join("");
+  const other = serv.map(x =>
+    '<button type="button" class="pjcard" data-pull="'+esc(x.slug)+'"><b>'+esc(x.name)+'</b>'
+    + '<i>trên máy chủ — bấm để tải về máy này</i><span class="tag">/'+esc(x.slug)+'</span></button>').join("");
+  $("projGrid").innerHTML = (mine + other) || '<p class="sumline" style="text-align:center">Chưa có dự án nào.</p>';
+  startGreet();
+}
 function renderHome(){
   $("vHome").hidden = false;
   $("homeGrid").innerHTML = GAMES.map(x => {
@@ -1683,17 +1731,28 @@ function startGreet(){
   }, 3800);
 }
 $("homeGrid").onclick = e => { const b = e.target.closest(".hcard"); if(b) go(b.dataset.g); };
-$("bHome").onclick = () => go("home");
+$("bHome").onclick = () => {
+  if(VIEW === "home" && !ATROOT){            /* đang ở trang chủ dự án -> ra trang chọn dự án */
+    ATROOT = true; history.pushState({v:"home"}, "", "/"); render(); syncMusic(true);
+    srvState().then(() => { if(ATROOT) renderRoot(); });
+    return;
+  }
+  go("home");
+};
 $("bReady").onclick = () => { readyG.add(VIEW); $("ready").hidden = true; syncMusic(true); render(); };
 
 /* ===================== RENDER CHUNG ===================== */
 function render(){
-  document.body.classList.toggle("v-home", VIEW === "home");
+  document.body.classList.toggle("v-root", ATROOT);
+  document.body.classList.toggle("v-home", VIEW === "home" && !ATROOT);
   document.body.classList.toggle("ingame", VIEW !== "home");
   requestAnimationFrame(measureAbove);
   $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
+  if(ATROOT){ document.body.classList.remove("notready"); $("vRoot").hidden = false; $("vHome").hidden = true;
+    renderRoot(); updMusBtn(); syncVoiceBtn(); return; }
+  $("vRoot").hidden = true;
   if(VIEW === "home"){ document.body.classList.remove("notready"); renderHome(); updMusBtn(); syncVoiceBtn(); return; }
   $("vHome").hidden = true;
   GAME = VIEW;
@@ -1905,7 +1964,9 @@ function audioNames(str){
   const k = [str]; const n = String(parseInt(str, 10));
   if(/^\d+$/.test(str) && n !== str) k.push(n);
   const out = [];
-  k.forEach(x => AUD_EXT.forEach(e => out.push("audio/" + encodeURIComponent(x) + "." + e)));
+  /* phải là đường dẫn tuyệt đối: ở /ten-du-an/bingo thì "audio/7.mp3" sẽ bị
+     hiểu thành /ten-du-an/audio/7.mp3 và không tìm thấy file */
+  k.forEach(x => AUD_EXT.forEach(e => out.push("/audio/" + encodeURIComponent(x) + "." + e)));
   return out;
 }
 function speakTTS(str){
@@ -2778,6 +2839,32 @@ function saveSet(){
 $("bSet").onclick = () => { if(admLocked()) askPw(); else openSet("proj"); };
 $("sCancel").onclick = () => $("sModal").removeAttribute("open");
 $("sSave").onclick = saveSet;
+function openProj(sl){
+  ATROOT = false; VIEW = "home";
+  history.pushState({v:"home"}, "", "/" + sl);
+  render(); syncMusic(true);
+}
+$("projGrid").onclick = async e => {
+  const b = e.target.closest(".pjcard"); if(!b) return;
+  const sl = b.getAttribute("data-slug"), pl = b.getAttribute("data-pull");
+  if(sl){
+    const m = projBySlug(sl); if(!m) return;
+    projOpen(m.id); openProj(sl);
+    srvPull(false).then(got => { if(got){ render(); syncMusic(true); } });
+    return;
+  }
+  if(pl){
+    b.disabled = true; b.querySelector("i").textContent = "đang tải về…";
+    const ok = await srvPull(true, pl);
+    if(!ok){ b.disabled = false; b.querySelector("i").textContent = "không tải được — thử lại"; return; }
+    openProj(pl);
+  }
+};
+$("rNew").onclick = () => {
+  projCreate("Dự án " + (IDX.list.length + 1));
+  openProj(curSlug());
+  alertBar("Đã tạo dự án mới. Vào <b>Quản trị → Giải thưởng</b> để nhập quà.", 5000);
+};
 $("pSel").onchange = e => { if(busy){ e.target.value = IDX.cur; return; }
   projOpen(e.target.value); setUrl(VIEW); render(); syncMusic(true);
   srvPull(false).then(got => { if(got){ render(); syncMusic(true); } });
@@ -3136,6 +3223,11 @@ measureAbove(); setTimeout(measureAbove, 400);
 setTimeout(probeFps, 2500);
 /* máy chủ có bản cài đặt mới hơn thì nhận về ngay, để máy nào vào cũng giống nhau */
 (async function bootProject(){
+  if(ATROOT){                       /* trang gốc: chưa mở dự án nào, chỉ liệt kê */
+    await srvState();
+    render(); updMusBtn();
+    return;
+  }
   /* Link có tên dự án: mở đúng dự án đó. Máy này chưa có thì kéo từ máy chủ về. */
   const want = PROJSLUG;
   if(want && want !== curSlug()){
