@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 05:11 UTC -->
+<!-- build: 2026-12-07 06:07 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -1598,7 +1598,7 @@ function go(v, push){
   if(v !== "home"){ GAME = v; localStorage.setItem(K_GAME, v); selRound = 1;
     const c = CFG.g[v];
     if(c && c.rounds){ for(let i=1;i<=c.rounds;i++) if(!(RES[v].rounds||{})[i]){ selRound = i; break; } }
-    $("wheelSvg").style.transition = "none"; wheelRot = 0;
+    $("wheelSvg").style.transition = "none"; wheelRot = 0; wheelList = null;
   }
   if(push !== false) setUrl(v);
   render(); syncMusic();
@@ -1928,6 +1928,12 @@ function drawBingo(){
 
 /* ===================== TRÒ 2: VÒNG QUAY MAY MẮN ===================== */
 let wheelSlices = [], wheelRot = 0;
+/* Danh sách suất quà đã dùng để chia nan cho vòng quay đang đứng yên.
+   Sau khi quay xong, suất vừa trúng bị gỡ khỏi danh sách còn lại; nếu vẽ lại
+   vòng quay theo danh sách mới thì các nan xê dịch trong khi góc xoay giữ nguyên,
+   thành ra kim chỉ sang phần quà khác với kết quả. Giữ nguyên danh sách cũ cho
+   tới lượt quay kế tiếp. */
+let wheelList = null;
 const pol = (cx,cy,r,deg) => { const a = deg*Math.PI/180; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; };
 function buildWheel(list){
   const rem = (list || freeU("wheel")).map(u => units()[u]);
@@ -1972,7 +1978,7 @@ function renderWheel(){
     + '<span class="pill">Còn <b>'+freeU(g).length+'</b> suất quà</span>'
     + (tk ? '<span class="pill">Còn <b>'+freeT(g).length+'</b> vé</span>' : '');
   if(!busy){
-    buildWheel();
+    buildWheel(wheelList);
     $("wheelOut").innerHTML = last ? (tk ? cardHTML(last.t, prizeOfUid(last.u), false) : prizeCardHTML(prizeOfUid(last.u))) : "";
   }
   const can = freeU(g).length > 0 && (!tk || freeT(g).length > 0);
@@ -1991,6 +1997,7 @@ function drawWheel(){
   const uid = us[rnd(us.length)], tk = withTk ? ts[rnd(ts.length)] : null;
   RES[g].picks.push(withTk ? {t:tk, u:uid} : {u:uid}); saveRes();
   live = {g, ht:new Set(withTk ? [tk] : []), hu:new Set([uid])};
+  wheelList = before;
   setBusy(true); render(); buildWheel(before);
   const pi = units()[uid];
   const sl = wheelSlices.find(s => s.pi === pi) || wheelSlices[0]
@@ -2777,7 +2784,7 @@ $("bUndo").onclick = e => {
   if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent = "Bấm lần nữa để xác nhận hủy"; return; }
   if(g==="slot"||g==="name") delete RES[g].rounds[selRound];
   else if(g==="bingo") RES[g].calls.pop();
-  else if(g==="wheel") RES[g].picks.pop();
+  else if(g==="wheel"){ RES[g].picks.pop(); wheelList = null; }   /* trả nan quạt về đúng số suất còn lại */
   else { RES[g].opened.pop(); RES[g].pending = null; }
   saveRes(); render();
 };
@@ -2789,7 +2796,7 @@ $("bReset").onclick = e => {
     setTimeout(() => { b.classList.remove("armed"); t.textContent = "Làm lại"; }, 4000); return;
   }
   RES[GAME] = defRes()[GAME]; saveRes(); selRound = 1;
-  $("wheelSvg").style.transition = "none"; wheelRot = 0;
+  $("wheelSvg").style.transition = "none"; wheelRot = 0; wheelList = null;
   b.classList.remove("armed"); t.textContent = "Làm lại"; render();
 };
 $("bShow").onclick = e => { document.body.classList.toggle("show"); e.currentTarget.classList.toggle("on"); };
