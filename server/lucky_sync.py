@@ -51,12 +51,40 @@ def list_projects():
                     j = json.load(f)
             except Exception:
                 continue
+            pz = ((j.get("cfg") or {}).get("prizes") or [])
+            ns = 0
+            for q in pz:
+                try:
+                    ns += int(q.get("qty") or 0)
+                except Exception:
+                    pass
             out.append({"slug": e.name[:-5], "name": j.get("projName") or e.name[:-5],
-                        "rev": j.get("rev", 0)})
+                        "rev": j.get("rev", 0), "nq": len(pz), "ns": ns})
     except OSError:
         pass
     out.sort(key=lambda x: -x["rev"])
     return out
+
+
+def admin_lock():
+    """Khoa quan tri lay tu du an moi nhat, de may nao mo app cung bi khoa nhu nhau."""
+    best, rev = None, -1
+    try:
+        for e in os.scandir(PROJ):
+            if not e.is_file() or not e.name.endswith(".json"):
+                continue
+            try:
+                with open(e.path, encoding="utf-8") as f:
+                    j = json.load(f)
+            except Exception:
+                continue
+            r = j.get("rev", 0)
+            a = ((j.get("pref") or {}).get("adm") or None)
+            if a is not None and r > rev:
+                best, rev = {"on": bool(a.get("on")), "h": a.get("h") or ""}, r
+    except OSError:
+        pass
+    return best
 
 
 def push_key():
@@ -171,7 +199,7 @@ class H(BaseHTTPRequestHandler):
                     files[e.name] = e.stat().st_size
             return self.send_json(200, {"hasKey": bool(push_key()), "used": used_bytes(),
                                         "maxFile": MAX_FILE, "maxTotal": MAX_TOTAL, "media": files,
-                                        "projects": list_projects()})
+                                        "projects": list_projects(), "adm": admin_lock()})
         if p.startswith("/api/media/"):
             key = self.key_from_path(p, "/api/media/")
             if not key:

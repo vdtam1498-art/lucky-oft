@@ -138,3 +138,32 @@ Trong **Quản trị → Đồng bộ** có ô link kèm nút chép, và danh s�
 nằm trên máy chủ với nút Mở / Xoá cho từng dự án.
 
 Trên máy chủ, mỗi dự án là một file ở `/var/lib/lucky/projects/<slug>.json`.
+
+## Máy chủ là nguồn duy nhất
+
+App dùng nội bộ công ty nên mọi máy mở app đều phải thấy **cùng một nội dung**,
+lấy từ máy chủ chứ không phải từ bản lưu trong trình duyệt:
+
+- Trang gốc `/` liệt kê **các dự án trên máy chủ**. Dự án chỉ có trên một máy
+  (chưa đẩy lên) là bản nháp, chỉ hiện khi đã mở khoá quản trị.
+- Mở một dự án — bằng thẻ ở trang gốc hay bằng link — luôn kéo bản mới nhất
+  trên máy chủ về, kể cả khi máy đó đã có bản cũ.
+- Trang tự hỏi lại máy chủ khi quay lại tab và mỗi 60 giây, chỉ nhận khi máy
+  chủ có bản mới hơn và không đụng vào lúc đang quay.
+- Trong Quản trị, bấm **LƯU CÀI ĐẶT** là tự đẩy lên máy chủ luôn (nếu đã dán
+  khoá đẩy). Chưa có khoá thì chỉ lưu ở máy đó và trang báo rõ.
+- **Mất mạng** thì trang gốc quay về bản đã lưu ở máy và nói rõ, để buổi tiệc
+  vẫn chạy được.
+
+Khoá quản trị (`pref.adm`) được đẩy lên máy chủ cùng cài đặt và trả về trong
+`GET /api/state`, nên máy nào mở app cũng bị hỏi mật khẩu như nhau. Đổi mật
+khẩu thì các máy khác bị khoá lại ngay lần đồng bộ sau.
+
+**Mức bảo vệ thật sự nằm ở khoá đẩy, không phải mật khẩu quản trị.** Mật khẩu
+chỉ che giao diện: chuỗi băm của nó nằm trong `/api/state` mà ai cũng đọc
+được, nên đừng dùng lại mật khẩu của hệ thống khác và đừng đặt mật khẩu quá
+đơn giản. Không có khoá đẩy thì không ai sửa được nội dung trên máy chủ, và
+mọi sửa đổi cục bộ sẽ bị ghi đè ở lần tải trang kế tiếp.
+
+Kết quả đã quay vẫn **không** đồng bộ — mỗi máy giữ kết quả của riêng mình để
+máy chiếu không bị máy khác làm loạn.

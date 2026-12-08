@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-08 03:19 UTC -->
+<!-- build: 2026-12-08 05:04 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -242,8 +242,9 @@ body.v-root #bFx,body.v-root #bVoice,body.v-root #bSound{display:none}
 body:not(.v-root) #vRoot{display:none}
 .rootH{margin:6px 0 16px;font-family:var(--serif);font-weight:700;color:var(--gold-hi);
   font-size:clamp(20px,2.6vw,30px);text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.projGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px;
-  width:min(900px,100%);margin:0 auto}
+.projGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,320px));gap:13px;
+  width:min(900px,100%);margin:0 auto;justify-content:center}
+.projGrid>p{grid-column:1/-1}
 .pjcard{position:relative;text-align:left;padding:17px 19px;border-radius:16px;
   background:linear-gradient(170deg,rgba(255,243,184,.09),rgba(255,243,184,.03));
   border:1px solid rgba(245,200,76,.3);transition:all .2s var(--ease)}
@@ -1740,19 +1741,37 @@ addEventListener("popstate", () => {
 });
 
 /* ===================== TRANG CHỦ ===================== */
+/* Trang gốc lấy danh sách từ MÁY CHỦ, không lấy từ máy này — mọi máy mở app
+   đều thấy đúng một nội dung. Dự án chỉ có trên máy này (chưa đẩy lên) là bản
+   nháp của người quản trị nên chỉ hiện khi đã mở khoá quản trị. */
 function renderRoot(){
-  const serv = (SRV.projects || []).filter(x => !projBySlug(x.slug));
-  const mine = IDX.list.map(m => {
-    const c = get(P_PRE + m.id + ":c") || {};
-    const nq = (c.prizes || []).length, ns = (c.prizes || []).reduce((a,p) => a + (+p.qty||0), 0);
-    return '<button type="button" class="pjcard" data-slug="'+esc(m.slug)+'"><b>'+esc(m.name)+'</b>'
-      + '<i>' + (nq ? nq + ' giải · ' + ns + ' suất quà' : 'chưa có phần quà nào') + '</i>'
-      + '<span class="tag">/'+esc(m.slug)+'</span></button>';
-  }).join("");
-  const other = serv.map(x =>
-    '<button type="button" class="pjcard" data-pull="'+esc(x.slug)+'"><b>'+esc(x.name)+'</b>'
-    + '<i>trên máy chủ — bấm để tải về máy này</i><span class="tag">/'+esc(x.slug)+'</span></button>').join("");
-  $("projGrid").innerHTML = (mine + other) || '<p class="sumline" style="text-align:center">Chưa có dự án nào.</p>';
+  const ps = SRV.projects || [];
+  const card = (ten, sl, mo, nq, ns, nhap) =>
+    '<button type="button" class="pjcard" data-' + mo + '="' + esc(sl) + '"><b>' + esc(ten) + '</b>'
+    + '<i>' + (nhap ? 'bản nháp trên máy này — chưa đẩy lên máy chủ'
+        : (nq ? nq + ' giải · ' + ns + ' suất quà' : 'chưa có phần quà nào')) + '</i></button>';
+  const tren = ps.map(x => card(x.name, x.slug, "pull", x.nq, x.ns, false)).join("");
+  let nhap = "";
+  if(!admLocked()){
+    nhap = IDX.list.filter(m => !ps.some(x => x.slug === m.slug))
+      .filter(m => ((get(P_PRE + m.id + ":c") || {}).prizes || []).length)
+      .map(m => card(m.name, m.slug, "slug", 0, 0, true)).join("");
+  }
+  /* Mất mạng giữa buổi tiệc thì vẫn phải chạy được: dùng bản đã lưu ở máy này. */
+  if(!SRV.on){
+    const cuu = IDX.list.filter(m => ((get(P_PRE + m.id + ":c") || {}).prizes || []).length)
+      .map(m => { const c = get(P_PRE + m.id + ":c") || {};
+        return card(m.name, m.slug, "slug", (c.prizes||[]).length,
+          (c.prizes||[]).reduce((a,x) => a + (+x.qty||0), 0), false); }).join("");
+    $("projGrid").innerHTML = cuu
+      ? '<p class="sumline" style="grid-column:1/-1;text-align:center">Chưa kết nối được máy chủ — đang dùng bản đã lưu ở máy này.</p>' + cuu
+      : '<p class="sumline" style="text-align:center">Chưa kết nối được máy chủ và máy này cũng chưa có dự án nào.</p>';
+    $("rNew").hidden = admLocked();
+    startGreet(); return;
+  }
+  $("projGrid").innerHTML = (tren + nhap)
+    || '<p class="sumline" style="text-align:center">Chưa có dự án nào trên máy chủ. Người quản trị vào <b>Quản trị → Đồng bộ</b> để đẩy dự án lên.</p>';
+  $("rNew").hidden = admLocked();
   startGreet();
 }
 function renderHome(){
@@ -2770,6 +2789,11 @@ async function srvState(){
     const j = await r.json();
     if(typeof j.hasKey !== "boolean") throw 0;
     SRV = {on:true, used:j.used||0, media:j.media||{}, maxFile:j.maxFile||0, projects:j.projects||[]};
+    /* khoá quản trị theo máy chủ, kể cả khi chưa mở dự án nào */
+    if(j.adm && typeof j.adm.on === "boolean"
+       && (PREF.adm.on !== j.adm.on || PREF.adm.h !== (j.adm.h||""))){
+      PREF.adm = {on:j.adm.on, h:j.adm.h || ""}; admOk = false; savePref();
+    }
   }catch(e){ SRV = {on:false, used:0, media:{}, maxFile:0, projects:[]}; }
   return SRV.on;
 }
@@ -2806,7 +2830,7 @@ async function srvDel(key){
 function syncPayload(){
   const gm = {}; GID.forEach(g => gm[g] = PREF.gmus[g]);
   return {v:1, cfg:CFG, projName:(projMeta(IDX.cur)||{}).name || "",
-          pref:{snd:PREF.snd, mus:PREF.mus, gmus:gm, dsp:PREF.dsp}};
+          pref:{snd:PREF.snd, mus:PREF.mus, gmus:gm, dsp:PREF.dsp, adm:PREF.adm}};
 }
 async function srvPush(say){
   if(!PREF.sync.key.trim()) throw new Error("chưa dán khoá đẩy");
@@ -2868,8 +2892,14 @@ function applySrv(j, slug){
   if(q.mus) PREF.mus = Object.assign(PREF.mus, q.mus);
   if(q.dsp) PREF.dsp = Object.assign(PREF.dsp, q.dsp);
   if(q.gmus) GID.forEach(g => { if(q.gmus[g]) PREF.gmus[g] = Object.assign(PREF.gmus[g], q.gmus[g]); });
+  /* khoá quản trị lấy theo máy chủ để máy nào cũng cần mật khẩu như nhau */
+  if(q.adm && typeof q.adm.on === "boolean"){
+    const doi = PREF.adm.h !== q.adm.h || PREF.adm.on !== q.adm.on;
+    PREF.adm = {on:q.adm.on, h:q.adm.h || ""};
+    if(doi) admOk = false;                     /* đổi mật khẩu -> khoá lại ngay */
+  }
   const mm = projMeta(IDX.cur); if(mm){ mm.rev = j.rev || 0; writeIdx(); }
-  savePref();                                  /* adm và khoá đẩy giữ nguyên của máy này */
+  savePref();                                  /* khoá đẩy vẫn giữ riêng của máy này */
   setSound(PREF.snd.on); setFx(PREF.dsp.fx); celeOn = PREF.dsp.cele;
   applyDisplay(); auCur = null; ypId = null;
 }
@@ -3115,11 +3145,26 @@ function saveSet(){
   readPrefs();
   projRename(IDX.cur, $("fProj").value.trim());
   saveCfg(); $("sModal").removeAttribute("open"); render();
+  /* Lưu xong là đẩy luôn lên máy chủ để mọi máy thấy ngay, khỏi phải nhớ bấm
+     thêm nút. Chưa dán khoá đẩy thì chỉ lưu ở máy này và nói rõ ra. */
+  if(PREF.sync.key.trim()) tuDongDay();
+  else alertBar("Đã lưu ở máy này. Muốn mọi máy cùng thấy thì vào <b>Quản trị → Đồng bộ</b> dán khoá đẩy.", 7000);
   alertBar("Đã lưu dự án <b>" + esc((projMeta(IDX.cur)||{}).name || "") + "</b>.", 3500);
 }
 $("bSet").onclick = () => { if(admLocked()) askPw(); else openSet("proj"); };
 $("sCancel").onclick = () => $("sModal").removeAttribute("open");
 $("sSave").onclick = saveSet;
+async function tuDongDay(){
+  alertBar("Đang đẩy cài đặt lên máy chủ…", 20000);
+  try{
+    await srvPush(t => alertBar(esc(t), 20000));
+    alertBar("Đã đẩy lên máy chủ — mọi máy mở link sẽ thấy bản này.", 4500);
+  }catch(e){
+    alertBar("Lưu ở máy này rồi, nhưng <b>chưa đẩy lên được máy chủ</b>: " + esc(e.message || e)
+      + ". Vào <b>Quản trị → Đồng bộ</b> để thử lại.", 9000);
+  }
+  fillSync();
+}
 function openProj(sl){
   ATROOT = false; VIEW = "home";
   history.pushState({v:"home"}, "", "/" + sl);
@@ -3128,16 +3173,15 @@ function openProj(sl){
 $("projGrid").onclick = async e => {
   const b = e.target.closest(".pjcard"); if(!b) return;
   const sl = b.getAttribute("data-slug"), pl = b.getAttribute("data-pull");
-  if(sl){
+  if(sl){                                   /* bản nháp chỉ có ở máy này */
     const m = projBySlug(sl); if(!m) return;
     projOpen(m.id); openProj(sl);
-    srvPull(false).then(got => { if(got){ render(); syncMusic(true); } });
     return;
   }
   if(pl){
-    b.disabled = true; b.querySelector("i").textContent = "đang tải về…";
-    const ok = await srvPull(true, pl);
-    if(!ok){ b.disabled = false; b.querySelector("i").textContent = "không tải được — thử lại"; return; }
+    b.disabled = true; b.querySelector("i").textContent = "đang mở…";
+    const ok = await srvPull(true, pl);     /* luôn lấy bản mới nhất trên máy chủ */
+    if(!ok){ b.disabled = false; b.querySelector("i").textContent = "không mở được — thử lại"; return; }
     openProj(pl);
   }
 };
@@ -3501,6 +3545,19 @@ updMusBtn();
 measureAbove(); setTimeout(measureAbove, 400);
 setTimeout(probeFps, 2500);
 /* máy chủ có bản cài đặt mới hơn thì nhận về ngay, để máy nào vào cũng giống nhau */
+/* Giữ mọi máy khớp nhau: quay lại tab hoặc cứ mỗi phút thì hỏi lại máy chủ.
+   Chỉ nhận khi máy chủ có bản mới hơn, và không đụng vào lúc đang quay. */
+let lamMoiT = 0;
+async function lamMoi(){
+  if(busy || ATROOT || document.hidden || $("sModal").hasAttribute("open")) return;
+  const got = await srvPull(false);
+  if(got){ render(); syncMusic(true); updMusBtn();
+    alertBar("Đã cập nhật cài đặt mới nhất từ máy chủ.", 3500); }
+}
+addEventListener("visibilitychange", () => { if(!document.hidden) lamMoi(); });
+addEventListener("focus", () => lamMoi());
+clearInterval(lamMoiT); lamMoiT = setInterval(lamMoi, 60000);
+
 (async function bootProject(){
   if(ATROOT){                       /* trang gốc: chưa mở dự án nào, chỉ liệt kê */
     await srvState();
@@ -3512,16 +3569,14 @@ setTimeout(probeFps, 2500);
   if(want && want !== curSlug()){
     const m = projBySlug(want);
     if(m){ projOpen(m.id); render(); }
-    else {
-      const got = await srvPull(false, want);
-      if(!got){
-        alertBar("Không tìm thấy dự án <b>" + esc(want) + "</b> trên máy chủ — đang mở dự án "
-          + esc((projMeta(IDX.cur)||{}).name || "") + ".", 6000);
-        setUrl(VIEW);
-      }
-    }
   }
-  const got = await srvPull(false);
+  /* Máy chủ là nguồn gốc: luôn ép lấy bản trên đó, kể cả máy này đã có sẵn. */
+  const got = await srvPull(true, want || undefined);
+  if(want && !got && !projBySlug(want)){
+    alertBar("Không tìm thấy dự án <b>" + esc(want) + "</b> trên máy chủ.", 6000);
+    ATROOT = true; setUrl("home"); history.replaceState({v:"home"}, "", "/");
+    await srvState();
+  }
   if(got && VIEW !== "home" && CFG.g[GAME] && CFG.g[GAME].rounds){
     selRound = 1;
     for(let i=1;i<=CFG.g[GAME].rounds;i++) if(!(RES[GAME].rounds||{})[i]){ selRound = i; break; }
