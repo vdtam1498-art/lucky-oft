@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-07 15:20 UTC -->
+<!-- build: 2026-12-08 00:59 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -2033,6 +2033,7 @@ function speakTTS(str, onEnd){
 }
 /* Đọc số. done() chạy khi đọc xong (hoặc khi không đọc được / quá lâu) để
    nơi gọi biết lúc nào được phép hiện con số ra. */
+const SAY_LEAD = .5;   /* giây: hiện số trước khi tiếng đọc dứt hẳn */
 function speakNumber(t, done){
   let called = false;
   const fin = () => { if(called) return; called = true; if(done) done(); };
@@ -2040,7 +2041,19 @@ function speakNumber(t, done){
   const str = String(t).trim();
   stopVoice();
   tryAudio(audioNames(str), 0, (ok, a) => {
-    if(ok && a){ a.onended = fin; a.onpause = fin; }
+    if(ok && a){
+      /* Hiện số sớm hơn lúc dứt hẳn tiếng đọc một nhịp (SAY_LEAD giây) cho đỡ
+         hẫng; nếu không biết độ dài file thì vẫn đợi đọc xong như cũ. */
+      let t = null;
+      const arm = () => {
+        if(called || !isFinite(a.duration) || a.duration <= 0) return;
+        clearTimeout(t);
+        t = setTimeout(fin, Math.max(0, (a.duration - a.currentTime - SAY_LEAD) * 1000));
+      };
+      ["loadedmetadata", "durationchange", "canplay", "playing"].forEach(e => a.addEventListener(e, arm));
+      arm();
+      a.onended = fin; a.onpause = fin;
+    }
     else speakTTS(str, fin);
   });
   if(done) setTimeout(fin, 7000);   /* phòng khi trình duyệt không báo kết thúc */
