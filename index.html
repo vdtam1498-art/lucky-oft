@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-08 00:59 UTC -->
+<!-- build: 2026-12-08 03:19 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -1069,7 +1069,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
           </div>
           <p class="sumline" id="sumMus"></p>
           <p class="msg">Dán link YouTube thì máy chạy tiệc phải có mạng, và video phải cho phép nhúng — vài video bị chủ kênh chặn nhúng sẽ không phát được, khi đó hãy tải file nhạc lên. YouTube có thể chèn quảng cáo trước khi nhạc nổi. Zing MP3 và NhacCuaTui không cho nhúng nên chỉ dùng được nếu bạn có link file .mp3 trực tiếp.</p>
-          <p class="msg" style="margin-bottom:0">Nhạc tải lên được lưu ngay trong trình duyệt của máy này, không đẩy lên máy chủ và không đi kèm file cài đặt. Trình duyệt chặn tự phát nhạc cho tới khi bạn bấm vào trang một lần — nếu nhạc chưa chạy, bấm nút loa trên thanh đầu trang.</p>
+          <p class="msg" style="margin-bottom:0">Nhạc tải lên nằm trong trình duyệt máy này; bấm <b>ĐẨY CÀI ĐẶT LÊN MÁY CHỦ</b> ở mục Đồng bộ thì nhạc được đưa lên máy chủ và máy nào mở link cũng nghe được. Nhạc trên máy chủ dùng chung cho mọi dự án, xem và xoá ở mục Đồng bộ. Trình duyệt chặn tự phát nhạc cho tới khi bạn bấm vào trang một lần — nếu nhạc chưa chạy, bấm nút loa trên thanh đầu trang.</p>
         </div>
         <div class="sect">
           <h4 id="gmH">Nhạc riêng cho trò này</h4>
@@ -1154,6 +1154,7 @@ body.nofx .sun,body.lowfx .sun{animation:none}
           </div>
           <p class="sumline" id="syMsg" style="min-height:18px"></p>
           <div id="syList"></div>
+          <div id="syMedia"></div>
           <p class="msg">Mỗi dự án có <b>link riêng</b> và được lưu riêng trên máy chủ. Setup xong thì bấm <b>ĐẨY CÀI ĐẶT LÊN MÁY CHỦ</b>, rồi gửi link cho ai cần — mở link đó là ra đúng dự án, đúng danh sách quà, cài đặt trò và nhạc. Nhạc đang để "Tải file lên máy này" sẽ được đưa lên máy chủ luôn trong lúc đẩy.</p>
           <p class="msg">Đổi tên dự án thì link đổi theo, nhưng sau lần đẩy đầu tiên link được giữ cố định để không làm hỏng link đã gửi đi.</p>
           <p class="msg" style="margin-bottom:0">Kết quả đã quay <b>không</b> đồng bộ — mỗi máy giữ kết quả của riêng mình, để máy chiếu quay không bị máy khác làm loạn. Khoá đẩy chỉ lưu trong trình duyệt máy này, không gửi cho ai khác.</p>
@@ -2932,6 +2933,20 @@ async function fillSync(){
   $("syLinkWrap").hidden = false;
   $("syLink").value = location.origin + projPath("home").replace(/\/$/, "");
   const ps = SRV.projects || [];
+  /* nhạc đang nằm trên máy chủ: cho xem, nghe thử và xoá từng file */
+  const tenNhac = k => k === "bgm" ? "Nhạc nền chung"
+    : "Nhạc trò " + ((GAMES.find(x => x.id === k.slice(4)) || {}).n || k.slice(4));
+  const mk = Object.keys(SRV.media || {}).filter(k => !k.endsWith(".type")).sort();
+  $("syMedia").innerHTML = !mk.length
+    ? '<p class="sumline" style="margin:4px 0 10px">Chưa có file nhạc nào trên máy chủ.</p>'
+    : '<p class="sumline" style="margin-bottom:4px">Nhạc đang để trên máy chủ (dùng chung cho mọi dự án):</p>'
+      + '<div class="syRows">' + mk.map(k =>
+          '<div class="syRow"><b>' + esc(tenNhac(k)) + '</b>'
+          + '<code>' + esc(k) + '</code>'
+          + '<span>' + mb(SRV.media[k]) + '</span>'
+          + '<button class="tb" data-mplay="' + esc(k) + '" type="button">Nghe thử</button>'
+          + '<button class="tb" data-mdel="' + esc(k) + '" type="button">Xoá khỏi máy chủ</button></div>').join("")
+      + '</div>';
   $("syList").innerHTML = !ps.length ? "" :
     '<p class="sumline" style="margin-bottom:4px">Các dự án đang có trên máy chủ:</p>'
     + '<div class="syRows">' + ps.map(x =>
@@ -2966,6 +2981,42 @@ $("syList").onclick = async e => {
     const ok = await srvDelProj(dl);
     syBusy = false;
     syMsg(ok ? "Đã xoá dự án khỏi máy chủ (bản trên máy này vẫn còn)." : "Không xoá được — kiểm tra lại khoá đẩy.");
+    await fillSync();
+  }
+};
+/* nghe thử và xoá từng file nhạc trên máy chủ */
+let mAu = null;
+$("syMedia").onclick = async e => {
+  const b = e.target.closest("button"); if(!b || syBusy) return;
+  const pl = b.getAttribute("data-mplay"), dl = b.getAttribute("data-mdel");
+  if(pl){
+    if(mAu){ mAu.pause(); mAu = null; }
+    if(b.dataset.on === "1"){ b.dataset.on = ""; b.textContent = "Nghe thử"; return; }
+    [...$("syMedia").querySelectorAll("button[data-mplay]")].forEach(x => { x.dataset.on = ""; x.textContent = "Nghe thử"; });
+    musicPause(); auCur = null;
+    mAu = new Audio("/api/media/" + pl); mAu.volume = .6;
+    mAu.onended = () => { b.dataset.on = ""; b.textContent = "Nghe thử"; };
+    mAu.play().then(() => { b.dataset.on = "1"; b.textContent = "Dừng"; })
+      .catch(() => syMsg("Không phát được file này."));
+    return;
+  }
+  if(dl){
+    if(b.dataset.armed !== "1"){ b.dataset.armed = "1"; b.textContent = "Chắc chứ?";
+      setTimeout(() => { if(b.isConnected){ b.dataset.armed = ""; b.textContent = "Xoá khỏi máy chủ"; } }, 4000); return; }
+    if(mAu){ mAu.pause(); mAu = null; }
+    syBusy = true;
+    const ok = await srvDel(dl);
+    /* trò nào đang lấy nhạc từ máy chủ thì chuyển về "không dùng nhạc" cho khỏi câm lặng khó hiểu */
+    if(ok){
+      for(const w of MUSW){
+        const c = trackOf(w);
+        if(c && c.kind === "srv" && idbKey(w) === dl){ c.kind = "none"; c.fileName = ""; }
+      }
+      savePref(); fillPrefs(); fillGameMus(); musicPause(); auCur = null; syncMusic(true);
+    }
+    syBusy = false;
+    syMsg(ok ? "Đã xoá file nhạc khỏi máy chủ. Nhớ bấm ĐẨY CÀI ĐẶT LÊN MÁY CHỦ để các máy khác biết."
+             : "Không xoá được — kiểm tra lại khoá đẩy.");
     await fillSync();
   }
 };
