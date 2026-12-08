@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: 2026-12-08 05:07 UTC -->
+<!-- build: 2026-12-08 06:21 UTC -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -1808,12 +1808,30 @@ $("bHome").onclick = () => {
 $("bReady").onclick = () => { readyG.add(VIEW); $("ready").hidden = true; syncMusic(true); render(); };
 
 /* ===================== RENDER CHUNG ===================== */
+/* Ô chọn dự án trên thanh công cụ lấy danh sách từ máy chủ, giống trang gốc,
+   để không lòi ra dự án nháp của riêng máy đó. */
+function fillPSel(){
+  const ps = (SRV.projects || []), cur = curSlug();
+  const coQua = m => ((get(P_PRE + m.id + ":c") || {}).prizes || []).length;
+  let ds;
+  if(SRV.on && ps.length){
+    ds = ps.map(x => ({sl:x.slug, n:x.name}));
+    if(!admLocked()) IDX.list.filter(m => !ps.some(x => x.slug === m.slug) && coQua(m))
+      .forEach(m => ds.push({sl:m.slug, n:m.name + " (nháp)"}));
+  } else {
+    ds = IDX.list.filter(coQua).map(m => ({sl:m.slug, n:m.name}));
+  }
+  if(cur && !ds.some(o => o.sl === cur))
+    ds.unshift({sl:cur, n:(projMeta(IDX.cur) || {}).name || cur});
+  $("pSel").innerHTML = ds.map(o => '<option value="' + esc(o.sl) + '"'
+    + (o.sl === cur ? " selected" : "") + '>' + esc(o.n) + '</option>').join("");
+}
 function render(){
   document.body.classList.toggle("v-root", ATROOT);
   document.body.classList.toggle("v-home", VIEW === "home" && !ATROOT);
   document.body.classList.toggle("ingame", VIEW !== "home");
   requestAnimationFrame(measureAbove);
-  $("pSel").innerHTML = IDX.list.map(x => '<option value="'+x.id+'"'+(x.id===IDX.cur?" selected":"")+'>'+esc(x.name)+'</option>').join("");
+  fillPSel();
   $("hTitle").textContent = CFG.title;
   $("hSub").textContent = CFG.sub;
   if(ATROOT){ document.body.classList.remove("notready"); $("vRoot").hidden = false; $("vHome").hidden = true;
@@ -2789,8 +2807,10 @@ async function srvState(){
     const j = await r.json();
     if(typeof j.hasKey !== "boolean") throw 0;
     SRV = {on:true, used:j.used||0, media:j.media||{}, maxFile:j.maxFile||0, projects:j.projects||[]};
-    /* khoá quản trị theo máy chủ, kể cả khi chưa mở dự án nào */
-    if(j.adm && typeof j.adm.on === "boolean"
+    /* khoá quản trị theo máy chủ, kể cả khi chưa mở dự án nào.
+       Đang đẩy lên thì bỏ qua, nếu không bản cũ trên máy chủ sẽ đè lại mật
+       khẩu vừa đặt rồi chính nó được đẩy lên. */
+    if(!dangDay && j.adm && typeof j.adm.on === "boolean"
        && (PREF.adm.on !== j.adm.on || PREF.adm.h !== (j.adm.h||""))){
       PREF.adm = {on:j.adm.on, h:j.adm.h || ""}; admOk = false; savePref();
     }
@@ -2832,8 +2852,11 @@ function syncPayload(){
   return {v:1, cfg:CFG, projName:(projMeta(IDX.cur)||{}).name || "",
           pref:{snd:PREF.snd, mus:PREF.mus, gmus:gm, dsp:PREF.dsp, adm:PREF.adm}};
 }
+let dangDay = false;
 async function srvPush(say){
   if(!PREF.sync.key.trim()) throw new Error("chưa dán khoá đẩy");
+  dangDay = true;
+  try{
   if(!(await srvCaps())) throw new Error("máy chủ chưa cập nhật. Chạy trên VPS: cd /opt/lucky-oft && git pull && bash deploy/install-sync.sh");
   const meta = projMeta(IDX.cur) || {};
   for(const w of MUSW){
@@ -2861,8 +2884,10 @@ async function srvPush(say){
   const j = await r.json();
   meta.rev = j.rev || 0; meta.pinned = true;    /* link đã chia ra ngoài, giữ nguyên slug */
   writeIdx(); savePref();
+  dangDay = false;
   await srvState();
   return j.rev;
+  }finally{ dangDay = false; }
 }
 async function srvDelProj(slug){
   if(!PREF.sync.key) return false;
@@ -3190,9 +3215,13 @@ $("rNew").onclick = () => {
   openProj(curSlug());
   alertBar("Đã tạo dự án mới. Vào <b>Quản trị → Giải thưởng</b> để nhập quà.", 5000);
 };
-$("pSel").onchange = e => { if(busy){ e.target.value = IDX.cur; return; }
-  projOpen(e.target.value); setUrl(VIEW); render(); syncMusic(true);
-  srvPull(false).then(got => { if(got){ render(); syncMusic(true); } });
+$("pSel").onchange = async e => {
+  if(busy){ e.target.value = curSlug(); return; }
+  const sl = e.target.value, m = projBySlug(sl);
+  if(m) projOpen(m.id);
+  const ok = await srvPull(true, sl);          /* luôn lấy bản trên máy chủ */
+  if(!m && !ok){ alertBar("Không mở được dự án này từ máy chủ.", 5000); fillPSel(); return; }
+  setUrl(VIEW); render(); syncMusic(true);
 };
 $("pNew").onclick = () => {
   const nm = ($("fProj").value.trim() && IDX.list.length === 0) ? $("fProj").value.trim() : "Dự án " + (IDX.list.length + 1);
@@ -3551,6 +3580,7 @@ let lamMoiT = 0;
 async function lamMoi(){
   if(busy || ATROOT || document.hidden || $("sModal").hasAttribute("open")) return;
   const got = await srvPull(false);
+  srvState().then(() => fillPSel());
   if(got){ render(); syncMusic(true); updMusBtn();
     alertBar("Đã cập nhật cài đặt mới nhất từ máy chủ.", 3500); }
 }
@@ -3571,6 +3601,7 @@ clearInterval(lamMoiT); lamMoiT = setInterval(lamMoi, 60000);
     if(m){ projOpen(m.id); render(); }
   }
   /* Máy chủ là nguồn gốc: luôn ép lấy bản trên đó, kể cả máy này đã có sẵn. */
+  srvState().then(() => fillPSel());
   const got = await srvPull(true, want || undefined);
   if(want && !got && !projBySlug(want)){
     alertBar("Không tìm thấy dự án <b>" + esc(want) + "</b> trên máy chủ.", 6000);
